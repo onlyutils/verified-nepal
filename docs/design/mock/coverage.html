@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: coverage by ward (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Record tables on the three public-record pages (ledger, audit, coverage). */
+.showing { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .75rem; }
+.mock-states .table-wrap { background: var(--bg); }
+.explain { max-width: 52rem; }
+.explain th { width: 15rem; }
+/* One tbody per palika: its name is a heading row above its wards. */
+.grp th { background: var(--paper); font-weight: 700; }
+.table tbody + tbody .grp th { border-top: 1px solid var(--line); }
+.grp small { font-size: .875rem; font-weight: 400; color: var(--muted); }
+.cover { max-width: 60rem; }
+@media (max-width: 47.99rem) {
+  /* Phone: the column name sits beside its value, so one ward takes half the height. */
+  .table-stack td[data-label] { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: .75rem; align-items: baseline; justify-items: start; }
+  .table-stack td.num { text-align: start; }
+  .explain th { width: auto; }
+  .table-stack tr.grp { padding: 0; }
+  .table-stack tr.grp th { padding: .625rem 1rem; }
+}
+/* A4 portrait is narrower than the 48rem stacking breakpoint in vn.css, so the record prints in landscape to stay a table. */
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  /* A4, black and white: black rules, no tints, a status reads as an outlined word. */
+  .table-wrap, .table th, .table td, .table tbody + tbody .grp th { border-color: #000; }
+  .table thead th, .grp th { background: none; color: #000; }
+  .table tr { break-inside: avoid; }
+  .table .badge { background: none; color: #000; border: 1px solid #000; }
+  .muted, .src, .lead, .grp small { color: #000; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back no-print" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="वडा अनुसार पहुँच">Coverage by ward</h1>
+        <p class="lead" data-ne="सहयोग कहाँ पुग्यो र कहाँ पुगेको छैन। सार्वजनिक रजिस्टरबाट प्रत्येक पाँच मिनेटमा अद्यावधिक।">Where help has reached and where it has not. Updated every five minutes from the public register.</p>
+      </div>
+      <div class="page-actions no-print">
+        <a class="btn btn-quiet" href="#" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="3W डाउनलोड · CSV (HXL)">Download 3W · CSV (HXL)</span></a>
+        <a class="btn btn-quiet" href="#" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="3W डाउनलोड · GeoJSON">Download 3W · GeoJSON</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <form class="filters no-print" aria-label="Choose a disaster and a district">
+      <div class="field">
+        <label for="coverage-incident" data-ne="विपद्">Disaster</label>
+        <select class="input" id="coverage-incident"><option value="bhote-koshi-2026" data-ne="भोटेकोशी बाढी">Bhote Koshi flash flood</option></select>
+      </div>
+      <div class="field">
+        <label for="coverage-district" data-ne="जिल्ला">District</label>
+        <select class="input" id="coverage-district"><option value="" data-ne="सबै जिल्ला">All districts</option></select>
+      </div>
+    </form>
+
+    <p class="showing"><strong data-ne="भोटेकोशी बाढी · सबै जिल्ला">Bhote Koshi flash flood · All districts</strong></p>
+
+    <div class="empty">
+      <strong data-ne="यस विपद्का लागि अहिलेसम्म कुनै अनुरोध छैन।">No requests recorded for this disaster yet.</strong>
+      <p data-ne="जाँच गरिएको अनुरोध सूचीमा आएपछि त्यसको वडा यहाँ देखिन्छ। अझै नपुगिएका वडा सबैभन्दा पहिले देखिन्छन्।">A ward appears here once a checked request is listed for it. Wards that have not been reached yet are listed first.</p>
+      <a class="btn btn-quiet no-print" href="give-help.html"><span data-ne="जाँच गरिएका अनुरोध हेर्नुहोस्">See checked requests</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <p class="src" style="margin-top:.75rem" data-ne="१५ मंसिर २०८३, २१:४५ मा तयार">Generated 1 Dec 2026, 21:45 NPT</p>
+
+    <section class="stack" style="--gap:1rem; margin-top:3.5rem" aria-labelledby="explain-title">
+      <h2 class="h2" id="explain-title" data-ne="तालिका कसरी पढ्ने">How to read the table</h2>
+      <div class="table-wrap explain">
+        <table class="table table-stack">
+          <tbody>
+            <tr><th scope="row" data-ne="खुला">Open</th><td data-ne="जाँच भइसकेका, तर अझै कसैले जिम्मा नलिएका अनुरोध।">Checked requests that no one has taken yet.</td></tr>
+            <tr><th scope="row" data-ne="चलिरहेको">In progress</th><td data-ne="सहयोगी, समूह वा संस्थाले जिम्मा लिएका, तर अझै नपुर्‍याइएका अनुरोध।">Requests taken by a helper, a group or an organization, not delivered yet.</td></tr>
+            <tr><th scope="row" data-ne="पुर्‍याइयो">Delivered</th><td data-ne="हस्तान्तरण भएका र लेजरमा लेखिएका अनुरोध।">Requests handed over and written to the ledger.</td></tr>
+            <tr><th scope="row" data-ne="अन्तिम डेलिभरी">Last delivery</th><td data-ne="त्यो वडामा अन्तिम पटक सहयोग पुगेको कति दिन भयो। “कहिल्यै छैन” भनेको त्यहाँ अझै कुनै सहयोग पुगेको छैन।">Days since help last reached that ward. “Never” means no delivery has reached it yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="max-width:52rem" data-ne="3W भनेको कसले, के, कहाँ गर्दैछ भन्ने फाइल हो। राहत समन्वय गर्ने संस्थाले यो प्रयोग गर्छन्।">3W is the who-does-what-where file. Organizations that coordinate relief use it.</p>
+    </section>
+
+    <section class="panel panel-paper no-print" style="margin-top:3rem; max-width:52rem" aria-labelledby="ddmc-title">
+      <h2 class="h3" id="ddmc-title" data-ne="DDMC दैनिक लग">DDMC daily log</h2>
+      <p style="margin-top:.375rem" data-ne="छानिएको जिल्ला र मितिका लागि हरेक वितरण र वडाको एक पङ्क्ति डाउनलोड गर्नुहोस्।">For the District Disaster Management Committee. Download one row per distribution and ward for a district and a date.</p>
+      <form class="filters" style="margin-top:1rem; margin-bottom:0" aria-labelledby="ddmc-title">
+        <div class="field">
+          <label for="ddmc-district" data-ne="जिल्ला">District</label>
+          <select class="input" id="ddmc-district"><option value="" data-ne="जिल्ला छान्नुहोस्">Select district</option><option value="Rasuwa" data-ne="रसुवा">Rasuwa</option><option value="Nuwakot" data-ne="नुवाकोट">Nuwakot</option><option value="Sindhupalchok" data-ne="सिन्धुपाल्चोक">Sindhupalchok</option><option value="Achham" data-ne="अछाम">Achham</option><option value="Arghakhanchi" data-ne="अर्घाखाँची">Arghakhanchi</option><option value="Baglung" data-ne="बागलुङ">Baglung</option><option value="Baitadi" data-ne="बैतडी">Baitadi</option><option value="Bajhang" data-ne="बझाङ">Bajhang</option><option value="Bajura" data-ne="बाजुरा">Bajura</option><option value="Banke" data-ne="बाँके">Banke</option><option value="Bara" data-ne="बारा">Bara</option><option value="Bardiya" data-ne="बर्दिया">Bardiya</option><option value="Bhaktapur" data-ne="भक्तपुर">Bhaktapur</option><option value="Bhojpur" data-ne="भोजपुर">Bhojpur</option><option value="Chitwan" data-ne="चितवन">Chitwan</option><option value="Dadeldhura" data-ne="डडेल्धुरा">Dadeldhura</option><option value="Dailekh" data-ne="दैलेख">Dailekh</option><option value="Dang" data-ne="दाङ">Dang</option><option value="Darchula" data-ne="दार्चुला">Darchula</option><option value="Dhading" data-ne="धादिङ">Dhading</option><option value="Dhankuta" data-ne="धनकुटा">Dhankuta</option><option value="Dhanusha" data-ne="धनुषा">Dhanusha</option><option value="Dolakha" data-ne="दोलखा">Dolakha</option><option value="Dolpa" data-ne="डोल्पा">Dolpa</option><option value="Doti" data-ne="डोटी">Doti</option><option value="Gorkha" data-ne="गोरखा">Gorkha</option><option value="Gulmi" data-ne="गुल्मी">Gulmi</option><option value="Humla" data-ne="हुम्ला">Humla</option><option value="Ilam" data-ne="इलाम">Ilam</option><option value="Jajarkot" data-ne="जाजरकोट">Jajarkot</option><option value="Jhapa" data-ne="झापा">Jhapa</option><option value="Jumla" data-ne="जुम्ला">Jumla</option><option value="Kailali" data-ne="कैलाली">Kailali</option><option value="Kalikot" data-ne="कालिकोट">Kalikot</option><option value="Kanchanpur" data-ne="कञ्चनपुर">Kanchanpur</option><option value="Kapilvastu" data-ne="कपिलवस्तु">Kapilvastu</option><option value="Kaski" data-ne="कास्की">Kaski</option><option value="Kathmandu" data-ne="काठमाडौं">Kathmandu</option><option value="Kavrepalanchok" data-ne="काभ्रेपलाञ्चोक">Kavrepalanchok</option><option value="Khotang" data-ne="खोटाङ">Khotang</option><option value="Lalitpur" data-ne="ललितपुर">Lalitpur</option><option value="Lamjung" data-ne="लमजुङ">Lamjung</option><option value="Mahottari" data-ne="महोत्तरी">Mahottari</option><option value="Makwanpur" data-ne="मकवानपुर">Makwanpur</option><option value="Manang" data-ne="मनाङ">Manang</option><option value="Morang" data-ne="मोरङ">Morang</option><option value="Mugu" data-ne="मुगु">Mugu</option><option value="Mustang" data-ne="मुस्ताङ">Mustang</option><option value="Myagdi" data-ne="म्याग्दी">Myagdi</option><option value="Nawalpur" data-ne="नवलपुर">Nawalpur</option><option value="NawalparasiWest" data-ne="नवलपरासी (बर्दघाट सुस्ता पश्चिम)">Nawalparasi West</option><option value="Okhaldhunga" data-ne="ओखलढुङ्गा">Okhaldhunga</option><option value="Palpa" data-ne="पाल्पा">Palpa</option><option value="Panchthar" data-ne="पाँचथर">Panchthar</option><option value="Parbat" data-ne="पर्वत">Parbat</option><option value="Parsa" data-ne="पर्सा">Parsa</option><option value="Pyuthan" data-ne="प्यूठान">Pyuthan</option><option value="Ramechhap" data-ne="रामेछाप">Ramechhap</option><option value="Rautahat" data-ne="रौतहट">Rautahat</option><option value="Rolpa" data-ne="रोल्पा">Rolpa</option><option value="RukumEast" data-ne="रुकुम (पूर्व)">Rukum East</option><option value="RukumWest" data-ne="रुकुम (पश्चिम)">Rukum West</option><option value="Rupandehi" data-ne="रुपन्देही">Rupandehi</option><option value="Salyan" data-ne="सल्यान">Salyan</option><option value="Sankhuwasabha" data-ne="सङ्खुवासभा">Sankhuwasabha</option><option value="Saptari" data-ne="सप्तरी">Saptari</option><option value="Sarlahi" data-ne="सर्लाही">Sarlahi</option><option value="Sindhuli" data-ne="सिन्धुली">Sindhuli</option><option value="Siraha" data-ne="सिराहा">Siraha</option><option value="Solukhumbu" data-ne="सोलुखुम्बु">Solukhumbu</option><option value="Sunsari" data-ne="सुनसरी">Sunsari</option><option value="Surkhet" data-ne="सुर्खेत">Surkhet</option><option value="Syangja" data-ne="स्याङ्जा">Syangja</option><option value="Tanahun" data-ne="तनहुँ">Tanahun</option><option value="Taplejung" data-ne="ताप्लेजुङ">Taplejung</option><option value="Tehrathum" data-ne="तेह्रथुम">Tehrathum</option><option value="Udayapur" data-ne="उदयपुर">Udayapur</option></select>
+        </div>
+        <div class="field">
+          <label for="ddmc-date" data-ne="मिति">Date</label>
+          <input class="input" id="ddmc-date" type="date" value="2026-12-01">
+        </div>
+        <button class="btn btn-quiet" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="CSV डाउनलोड">Download CSV</span></button>
+      </form>
+      <p class="hint" data-ne="पहिले जिल्ला छान्नुहोस्">Select a district first</p>
+    </section>
+  </div>
+</main>
+
+<section class="mock-states">
+  <div class="wrap">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div>
+      <h2 class="h3">With requests recorded</h2>
+      <p class="showing" style="margin-top:1rem"><strong data-ne="भोटेकोशी बाढी · सबै जिल्ला">Bhote Koshi flash flood · All districts</strong><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+      <div class="table-wrap cover">
+        <table class="table table-stack">
+          <thead>
+            <tr>
+              <th scope="col" data-ne="वडा">Ward</th>
+              <th scope="col" class="num" data-ne="खुला">Open</th>
+              <th scope="col" class="num" data-ne="चलिरहेको">In progress</th>
+              <th scope="col" class="num" data-ne="पुर्‍याइयो">Delivered</th>
+              <th scope="col" data-ne="अन्तिम डेलिभरी">Last delivery</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><th colspan="5" scope="colgroup"><span lang="en">Gosaikunda <small>Rasuwa</small></span><span lang="ne">गोसाईकुण्ड <small>रसुवा</small></span></th></tr>
+            <tr><th scope="row" data-ne="वडा ५">Ward 5</th><td class="num" data-ne="३">3</td><td class="num" data-ne="०">0</td><td class="num" data-ne="०">0</td><td><span class="badge is-bad" data-ne="कहिल्यै छैन">Never</span></td></tr>
+            <tr><th scope="row" data-ne="वडा ६">Ward 6</th><td class="num" data-ne="२">2</td><td class="num" data-ne="१">1</td><td class="num" data-ne="०">0</td><td><span class="badge is-bad" data-ne="कहिल्यै छैन">Never</span></td></tr>
+            <tr><th scope="row" data-ne="वडा ४">Ward 4</th><td class="num" data-ne="१">1</td><td class="num" data-ne="२">2</td><td class="num" data-ne="६">6</td><td data-ne="२ दिन अघि">2 days ago</td></tr>
+            <tr><th scope="row" data-ne="वडा ३">Ward 3</th><td class="num" data-ne="०">0</td><td class="num" data-ne="१">1</td><td class="num" data-ne="४">4</td><td data-ne="आज">Today</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grp"><th colspan="5" scope="colgroup"><span lang="en">Uttargaya <small>Rasuwa</small></span><span lang="ne">उत्तरगया <small>रसुवा</small></span></th></tr>
+            <tr><th scope="row" data-ne="वडा २">Ward 2</th><td class="num" data-ne="२">2</td><td class="num" data-ne="०">0</td><td class="num" data-ne="०">0</td><td><span class="badge is-bad" data-ne="कहिल्यै छैन">Never</span></td></tr>
+            <tr><th scope="row" data-ne="वडा १">Ward 1</th><td class="num" data-ne="१">1</td><td class="num" data-ne="०">0</td><td class="num" data-ne="३">3</td><td><span class="badge is-wait" data-ne="९ दिन अघि">9 days ago</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grp"><th colspan="5" scope="colgroup"><span lang="en">Palika not recorded <small>Rasuwa</small></span><span lang="ne">पालिका उल्लेख छैन <small>रसुवा</small></span></th></tr>
+            <tr><th scope="row" data-ne="वडा ४">Ward 4</th><td class="num" data-ne="१">1</td><td class="num" data-ne="०">0</td><td class="num" data-ne="०">0</td><td><span class="badge is-bad" data-ne="कहिल्यै छैन">Never</span></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="grp"><th colspan="5" scope="colgroup"><span lang="en">Kispang <small>Nuwakot</small></span><span lang="ne">किस्पाङ <small>नुवाकोट</small></span></th></tr>
+            <tr><th scope="row" data-ne="वडा ३">Ward 3</th><td class="num" data-ne="०">0</td><td class="num" data-ne="२">2</td><td class="num" data-ne="५">5</td><td data-ne="३ दिन अघि">3 days ago</td></tr>
+            <tr><th scope="row" data-ne="वडा १">Ward 1</th><td class="num" data-ne="०">0</td><td class="num" data-ne="०">0</td><td class="num" data-ne="२">2</td><td data-ne="५ दिन अघि">5 days ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="src" style="margin-top:.75rem" data-ne="१५ मंसिर २०८३, २१:४५ मा तयार">Generated 1 Dec 2026, 21:45 NPT</p>
+    </div>
+
+    <div>
+      <h2 class="h3">DDMC daily log, district and date chosen</h2>
+      <form class="filters" style="margin-top:1rem; margin-bottom:0">
+        <div class="field">
+          <label for="ddmc-district-2" data-ne="जिल्ला">District</label>
+          <select class="input" id="ddmc-district-2"><option data-ne="रसुवा">Rasuwa</option></select>
+        </div>
+        <div class="field">
+          <label for="ddmc-date-2" data-ne="मिति">Date</label>
+          <input class="input" id="ddmc-date-2" type="date" value="2026-12-01">
+        </div>
+        <a class="btn btn-quiet" href="#" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="CSV डाउनलोड">Download CSV</span></a>
+      </form>
+    </div>
+
+    <div>
+      <h2 class="h3">Coverage could not load</h2>
+      <div class="alert is-bad" style="margin-top:1rem; max-width:46rem" role="alert">
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><span data-ne="तपाईं अफलाइन देखिनुहुन्छ। जडान जाँच गरी फेरि प्रयास गर्नुहोस्।">You appear to be offline. Check your connection and try again.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

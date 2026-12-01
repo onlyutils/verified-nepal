@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: post a project update (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* File picker: the whole dashed box is the control. Built on .empty. */
+.drop { position: relative; display: block; cursor: pointer; }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop:hover { background: var(--paper); }
+.drop:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.drop .i { margin: 0 auto .5rem; width: 1.5rem; height: 1.5rem; color: var(--blue); }
+/* Selected files: name left, remove right. */
+.files { border-top: 1px solid var(--line); }
+.files li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .375rem; padding-bottom: .375rem; border-bottom: 1px solid var(--line); }
+.files li > span { min-width: 0; overflow-wrap: anywhere; }
+.files .btn { flex: none; white-space: nowrap; }
+progress { display: block; width: 100%; height: .5rem; accent-color: var(--blue); }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <a class="back" href="projects.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="परियोजनाहरूमा फर्कनुहोस्">Back to projects</span></a>
+    <h1 data-ne="परियोजना अपडेट पोस्ट गर्नुहोस्">Post a project update</h1>
+    <p class="lead" data-ne="परियोजना लिङ्क वा ID र अपडेट कोड राखेर प्रगति साझा गर्नुहोस्। डाटा बचत गर्न फोटो अपलोडअघि सानो बनाइन्छ।">Share progress with the project link or ID and its update code. Photos are resized before upload to save data.</p>
+  </div>
+
+  <div class="wrap wrap-narrow page-body">
+    <form class="form">
+      <div class="field">
+        <label for="u-project" data-ne="परियोजना ID वा लिङ्क">Project ID or link</label>
+        <input class="input" id="u-project" autocomplete="off" spellcheck="false" required>
+        <p class="hint" data-ne="जस्तै proj_abc वा https://verifiednepal.com/projects/proj_abc">e.g. proj_abc or https://verifiednepal.com/projects/proj_abc</p>
+      </div>
+      <div class="field">
+        <label for="u-code" data-ne="अपडेट कोड">Update code</label>
+        <input class="input input-code" id="u-code" autocomplete="off" spellcheck="false" placeholder="TR9-6H3W" maxlength="12" required>
+        <p class="hint" data-ne="परियोजना दर्ता गर्दा एक पटक देखाइएको कोड।">The code shown once when the project was registered.</p>
+      </div>
+      <div class="field">
+        <label for="u-text" data-ne="अपडेट पाठ">Update text</label>
+        <textarea class="input" id="u-text" rows="7" maxlength="2000" required></textarea>
+      </div>
+      <div class="field">
+        <label for="u-spent"><span lang="en">Amount spent (NPR) <span class="opt">optional</span></span><span lang="ne">खर्च रकम (रू) <span class="opt">वैकल्पिक</span></span></label>
+        <input class="input" id="u-spent" type="number" inputmode="decimal" min="0">
+      </div>
+      <div class="field">
+        <span class="label"><span lang="en">Photos <span class="opt">optional</span></span><span lang="ne">तस्बिरहरू <span class="opt">वैकल्पिक</span></span></span>
+        <label class="empty drop">
+          <svg class="i" aria-hidden="true"><use href="#i-image"/></svg>
+          <strong data-ne="फाइलहरू यहाँ छोड्नुहोस् वा छान्न ट्याप गर्नुहोस्">Drop files here or tap to choose</strong>
+          <span data-ne="JPEG, PNG वा WebP। अपलोडअघि १६००px मा सानो बनाइन्छ; बढीमा पाँच राखिन्छ।">JPEG, PNG or WebP. Photos are resized to 1600px before upload; up to five are kept.</span>
+          <input type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Photos">
+        </label>
+        <ul class="files" style="margin-top:.75rem">
+          <li><span>wall-east-side.jpg · 840 KB</span><button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></li>
+          <li><span>wall-from-above.jpg · 1210 KB</span><button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></li>
+          <li><span>trail-cleared.jpg · 655 KB</span><button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></li>
+        </ul>
+      </div>
+      <button class="btn btn-lg btn-block" type="submit"><span data-ne="अपडेट पोस्ट गर्नुहोस्">Post update</span><svg class="i i-go"><use href="#i-arrow"/></svg></button>
+    </form>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">No photos chosen</h2>
+        <p class="muted" style="margin-top:.75rem" data-ne="कुनै तस्बिर छानिएको छैन">No photos selected</p>
+      </div>
+
+      <div>
+        <h2 class="h3">Uploading</h2>
+        <div class="stack" style="margin-top:.75rem">
+          <p role="status" aria-live="polite"><span lang="en">Uploading: 2/3</span><span lang="ne">अपलोड हुँदै: २/३</span></p>
+          <progress max="3" value="2" aria-label="Uploading"></progress>
+          <button class="btn btn-lg btn-block" type="button" disabled data-ne="पोस्ट गर्दै…">Posting…</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Success</h2>
+        <div class="alert is-ok" style="margin-top:.75rem" role="status">
+          <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+          <p data-ne="अपडेट बुझाइयो — सार्वजनिक हुनुअघि मोडरेटरले समीक्षा गर्नेछ।">Update submitted. A moderator will review it before it appears publicly.</p>
+          <p><a class="link" href="project.html"><span data-ne="परियोजना हेर्नुहोस्">View project</span><svg class="i"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Wrong project or code</h2>
+        <div class="alert is-bad" style="margin-top:.75rem" role="alert">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne="अपडेट पोस्ट गर्न सकिएन। परियोजना ID र कोड जाँच्नुहोस्।">Could not post the update. Check the project ID and code.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Offline</h2>
+        <div class="alert is-bad" style="margin-top:.75rem" role="alert">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne="तपाईं अफलाइन देखिनुहुन्छ — अपडेट पोस्ट गर्न अनलाइन हुनुहोस्।">You appear to be offline. Connect to the internet before posting an update.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

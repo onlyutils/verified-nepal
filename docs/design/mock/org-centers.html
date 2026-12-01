@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: My organization, drop centres (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level additions (not in vn.css). Top bar: on a phone the organization moves to its own line and the account shows as an icon. */
+.app-top .org { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; }
+.app-top .acct { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-left: .5rem; font-size: .9375rem; font-weight: 600; }
+@media (max-width: 47.99rem) {
+  .app-top .org { order: 3; flex-basis: 100%; padding-bottom: .625rem; }
+  .app-top .acct span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The hidden chip checkbox keeps its default margin in vn.css; without it the tap area fills the chip. */
+.chips input { margin: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+<a class="skip" href="#main" data-ne="मुख्य सामग्रीमा जानुहोस्">Skip to main content</a>
+<header class="app-top">
+  <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="" width="32" height="32"><span data-ne="मेरो संस्था">My organization</span></a>
+  <p class="org">
+    <strong data-ne="उदाहरण राहत समूह">Example Relief Group</strong>
+    <span class="badge is-ok" data-ne="प्रमाणित — जमानत प्राप्त">Verified — vouched</span>
+    <span class="tag-example" data-ne="उदाहरण">Example</span>
+  </p>
+  <div class="tools">
+    <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+    <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+    <span class="acct"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Sita R.</span></span>
+  </div>
+</header>
+<div class="app-body">
+  <nav class="app-nav" aria-label="My organization">
+    <a href="org.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-ne="अवलोकन">Overview</span></a>
+    <a href="org-needs.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="आवश्यकता">Needs</span></a>
+    <a href="org-centers.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="सङ्कलन केन्द्र">Drop centres</span></a>
+    <a href="org-center-ledger.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="केन्द्रको लेजर">Centre ledger</span></a>
+    <a href="org-distributions.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="वितरणहरू">Distributions</span></a>
+    <a href="org-team.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="टोली">Team</span></a>
+  </nav>
+  <main class="app-main" id="main">
+<div class="page-head-row">
+  <div>
+    <h1 data-ne="ड्रप सेन्टरहरू">Drop centres</h1>
+    <p class="muted" data-ne="खुला स्थिति, स्वीकार गरिने सामान र प्रत्येक केन्द्रको लेजर व्यवस्थापन गर्नुहोस्।">Manage opening status, accepted goods and each centre’s ledger.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="#add"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="ड्रप सेन्टर थप्नुहोस्">Add drop centre</span></a>
+  </div>
+</div>
+
+<section class="panel" aria-label="Drop centres">
+  <ul class="rows" style="border-top:0">
+    <li class="row-split" style="padding-top:0">
+      <div class="stack" style="--gap:.5rem">
+        <p class="row-title" data-ne="धुन्चे उदाहरण केन्द्र">Dhunche example centre</p>
+        <p class="row-meta"><span class="badge is-ok" data-ne="खुला">Open</span><span data-ne="रसुवा · वडा ६">Rasuwa · Ward 6</span><span data-ne="समय: हरेक दिन ०७:००–१८:००">Hours: 07:00–18:00, every day</span></p>
+        <p class="cluster" style="--gap:.375rem"><span class="small muted" data-ne="स्वीकार गरिने">Accepts</span><span class="tag" data-ne="चामल">Rice</span><span class="tag" data-ne="दाल">Lentils</span><span class="tag" data-ne="पिउने पानी">Drinking water</span><span class="tag" data-ne="त्रिपाल">Tarpaulin</span><span class="tag" data-ne="कम्बल">Blanket</span><span class="tag" data-ne="सरसफाइ किट">Hygiene kit</span></p>
+      </div>
+      <div class="row-side">
+        <a class="btn btn-quiet btn-sm" href="#centre" aria-expanded="true" data-ne="विवरण लुकाउनुहोस्">Hide details</a>
+        <a class="btn btn-sm" href="org-center-ledger.html"><span data-ne="लेजर खोल्नुहोस्">Open ledger</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </li>
+    <li class="row-split">
+      <div class="stack" style="--gap:.5rem">
+        <p class="row-title" data-ne="बेत्रावती उदाहरण केन्द्र">Betrawati example centre</p>
+        <p class="row-meta"><span class="badge is-wait" data-ne="अस्थायी बन्द">Paused</span><span data-ne="रसुवा · वडा १">Rasuwa · Ward 1</span><span data-ne="समय: ०९:००–१६:००">Hours: 09:00–16:00</span></p>
+        <p class="cluster" style="--gap:.375rem"><span class="small muted" data-ne="स्वीकार गरिने">Accepts</span><span class="tag" data-ne="चामल">Rice</span><span class="tag" data-ne="सुक्खा खाना">Dry food</span><span class="tag" data-ne="कम्बल">Blanket</span></p>
+      </div>
+      <div class="row-side">
+        <button class="btn btn-quiet btn-sm" type="button" aria-expanded="false" data-ne="विवरण देखाउनुहोस्">Show details</button>
+        <a class="btn btn-sm" href="org-center-ledger.html"><span data-ne="लेजर खोल्नुहोस्">Open ledger</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </li>
+    <li class="row-split" style="border-bottom:0;padding-bottom:0">
+      <div class="stack" style="--gap:.5rem">
+        <p class="row-title" data-ne="विदुर उदाहरण केन्द्र">Bidur example centre</p>
+        <p class="row-meta"><span class="badge is-off" data-ne="बन्द">Closed</span><span data-ne="नुवाकोट · वडा २">Nuwakot · Ward 2</span></p>
+        <p class="cluster" style="--gap:.375rem"><span class="small muted" data-ne="स्वीकार गरिने">Accepts</span><span class="tag" data-ne="लुगा">Clothing</span><span class="tag" data-ne="भाँडाकुँडा">Utensils</span></p>
+      </div>
+      <div class="row-side">
+        <button class="btn btn-quiet btn-sm" type="button" aria-expanded="false" data-ne="विवरण देखाउनुहोस्">Show details</button>
+        <a class="btn btn-sm" href="org-center-ledger.html"><span data-ne="लेजर खोल्नुहोस्">Open ledger</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="stack" id="centre" aria-labelledby="centreName">
+  <div class="page-head-row">
+    <div>
+      <h2 class="h2" id="centreName" data-ne="धुन्चे उदाहरण केन्द्र">Dhunche example centre</h2>
+      <p class="row-meta"><span class="badge is-ok" data-ne="खुला">Open</span><span data-ne="रसुवा · वडा ६">Rasuwa · Ward 6</span></p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-quiet btn-sm" href="#qr"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="दाताका लागि QR प्रिन्ट गर्नुहोस्">Print QR for donors</span></a>
+      <a class="btn btn-quiet btn-sm" href="#add"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="केन्द्र सम्पादन">Edit centre</span></a>
+    </div>
+  </div>
+  <div class="split split-even">
+    <div class="panel stack" style="--gap:1.25rem">
+      <div class="field" style="max-width:16rem">
+        <label for="centreStatus" data-ne="स्थिति अपडेट गर्नुहोस्">Update status</label>
+        <select class="input" id="centreStatus">
+          <option selected data-ne="खुला">Open</option>
+          <option data-ne="अस्थायी बन्द">Paused</option>
+          <option data-ne="बन्द">Closed</option>
+        </select>
+      </div>
+      <dl class="kv">
+        <div><dt data-ne="जिल्ला">District</dt><dd data-ne="रसुवा">Rasuwa</dd></div>
+        <div><dt data-ne="नगरपालिका / गाउँपालिका">Municipality / Palika</dt><dd data-ne="गोसाईकुण्ड (गाउँपालिका)">Gosaikunda (Rural Municipality)</dd></div>
+        <div><dt data-ne="वडा">Ward</dt><dd class="num" data-ne="६">6</dd></div>
+        <div><dt data-ne="ठेगाना">Address</dt><dd data-ne="उदाहरण मार्ग, धुन्चे बजार">Example road, Dhunche bazaar</dd></div>
+        <div><dt data-ne="अक्षांश, देशान्तर">Latitude, longitude</dt><dd class="num">28.1128, 85.2961</dd></div>
+        <div><dt data-ne="समय">Hours</dt><dd data-ne="हरेक दिन ०७:००–१८:००">07:00–18:00, every day</dd></div>
+        <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd class="num">98XXXXXXXX</dd></div>
+        <div><dt data-ne="स्वीकार गरिने">Accepts</dt><dd style="font-weight:400"><span class="cluster" style="--gap:.375rem"><span class="tag" data-ne="चामल">Rice</span><span class="tag" data-ne="दाल">Lentils</span><span class="tag" data-ne="पिउने पानी">Drinking water</span><span class="tag" data-ne="त्रिपाल">Tarpaulin</span><span class="tag" data-ne="कम्बल">Blanket</span><span class="tag" data-ne="सरसफाइ किट">Hygiene kit</span></span></dd></div>
+        <div><dt data-ne="नोट">Notes</dt><dd style="font-weight:400" data-ne="सामान छेउको ढोकामा ल्याउनुहोस्। कर्मचारीले तपाईंसँगै तौल र गन्ती गर्छन्।">Bring goods to the side gate. Staff weigh and count them with you.</dd></div>
+      </dl>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="h3" data-ne="मौज्दात">Stock on hand</h3>
+        <a class="link" href="org-center-ledger.html"><span data-ne="लेजर खोल्नुहोस्">Open ledger</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th data-ne="श्रेणी">Category</th><th data-ne="एकाइ">Unit</th><th class="num" data-ne="मौज्दात">On hand</th></tr></thead>
+          <tbody>
+            <tr><td data-ne="चामल">Rice</td><td data-ne="केजी">kg</td><td class="num"><strong data-ne="४२०">420</strong></td></tr>
+            <tr><td data-ne="दाल">Lentils</td><td data-ne="केजी">kg</td><td class="num"><strong data-ne="८५">85</strong></td></tr>
+            <tr><td data-ne="पिउने पानी">Drinking water</td><td data-ne="लिटर">litres</td><td class="num"><strong data-ne="१,२००">1,200</strong></td></tr>
+            <tr><td data-ne="त्रिपाल">Tarpaulin</td><td data-ne="थान">pieces</td><td class="num"><strong data-ne="३८">38</strong></td></tr>
+            <tr><td data-ne="कम्बल">Blanket</td><td data-ne="थान">pieces</td><td class="num"><strong data-ne="११२">112</strong></td></tr>
+            <tr><td data-ne="सरसफाइ किट">Hygiene kit</td><td data-ne="किट">kits</td><td class="num"><strong data-ne="२४">24</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" data-ne="तथ्याङ्क संस्थाकै कर्मचारीले प्रविष्ट गरेका हुन्। मौज्दात = प्राप्त − वितरण − पठाइएको।">Figures are logged by the organization’s staff. Stock on hand = received − distributed − sent out.</p>
+    </div>
+  </div>
+</section>
+
+<p class="small muted" data-ne="स्वयंसेवकले चलाएको स्वतन्त्र साइट। यो सरकारी वेबसाइट होइन।">An independent site run by volunteers. It is not a government website.</p>
+
+<section class="mock-states">
+  <div class="wrap" style="padding:0;margin:0;max-width:46rem">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div class="stack" id="add">
+      <h2 class="h3">Add drop centre (dialog)</h2>
+      <div class="dialog" role="dialog" aria-labelledby="dlgAdd" style="max-width:42rem">
+        <h3 class="h3" id="dlgAdd" data-ne="ड्रप सेन्टर थप्नुहोस्">Add drop centre</h3>
+        <p class="hint" data-ne="मानिसहरूले केन्द्र भेट्टाउन र प्रयोग गर्न आवश्यक सार्वजनिक विवरण भर्नुहोस्।">Add the public details people need to find and use this centre.</p>
+        <form class="stack" style="--gap:1.125rem;margin-top:1.25rem" onsubmit="return false">
+          <div class="field">
+            <label for="cName" data-ne="सेन्टरको नाम *">Centre name *</label>
+            <input class="input" id="cName" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cDistrict" data-ne="जिल्ला *">District *</label>
+              <select class="input" id="cDistrict" required>
+                <option value="" data-ne="जिल्ला छान्नुहोस्">Select district</option>
+                <option data-ne="रसुवा">Rasuwa</option>
+                <option data-ne="नुवाकोट">Nuwakot</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cPalika" data-ne="नगरपालिका / गाउँपालिका">Municipality / Palika</label>
+              <select class="input" id="cPalika" disabled>
+                <option data-ne="जिल्ला छान्नुहोस्">Select district</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="max-width:12rem">
+            <label for="cWard"><span lang="en">Ward <span class="opt">(optional)</span></span><span lang="ne">वडा <span class="opt">(वैकल्पिक)</span></span></label>
+            <input class="input" id="cWard" type="number" inputmode="numeric" min="1" max="33" step="1">
+          </div>
+          <div class="field">
+            <label for="cAddress" data-ne="ठेगाना *">Address *</label>
+            <textarea class="input" id="cAddress" rows="2" style="min-height:4.5rem" required></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cLat"><span lang="en">Latitude <span class="opt">(optional)</span></span><span lang="ne">अक्षांश <span class="opt">(वैकल्पिक)</span></span></label>
+              <input class="input" id="cLat" type="number" inputmode="decimal" step="0.0001">
+            </div>
+            <div class="field">
+              <label for="cLng"><span lang="en">Longitude <span class="opt">(optional)</span></span><span lang="ne">देशान्तर <span class="opt">(वैकल्पिक)</span></span></label>
+              <input class="input" id="cLng" type="number" inputmode="decimal" step="0.0001">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cHours"><span lang="en">Opening hours <span class="opt">(optional)</span></span><span lang="ne">खुल्ने समय <span class="opt">(वैकल्पिक)</span></span></label>
+              <input class="input" id="cHours" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="cPhone" data-ne="सम्पर्क फोन *">Contact phone *</label>
+              <input class="input" id="cPhone" type="tel" inputmode="tel" required>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend class="label" data-ne="स्वीकार गर्ने सामान *">Accepts *</legend>
+            <div class="chips">
+              <label><input type="checkbox" checked><span data-ne="चामल">Rice</span></label>
+              <label><input type="checkbox" checked><span data-ne="दाल">Lentils</span></label>
+              <label><input type="checkbox"><span data-ne="पीठो">Flour</span></label>
+              <label><input type="checkbox"><span data-ne="खाने तेल">Cooking oil</span></label>
+              <label><input type="checkbox"><span data-ne="नुन / चिनी">Salt / sugar</span></label>
+              <label><input type="checkbox"><span data-ne="सुक्खा खाना">Dry food</span></label>
+              <label><input type="checkbox" checked><span data-ne="पिउने पानी">Drinking water</span></label>
+              <label><input type="checkbox"><span data-ne="त्रिपाल">Tarpaulin</span></label>
+              <label><input type="checkbox"><span data-ne="पाल">Tent</span></label>
+              <label><input type="checkbox"><span data-ne="कम्बल">Blanket</span></label>
+              <label><input type="checkbox"><span data-ne="गद्दा">Mattress</span></label>
+              <label><input type="checkbox"><span data-ne="लुगा">Clothing</span></label>
+              <label><input type="checkbox"><span data-ne="सरसफाइ किट">Hygiene kit</span></label>
+              <label><input type="checkbox"><span data-ne="स्यानिटरी प्याड">Sanitary pads</span></label>
+              <label><input type="checkbox"><span data-ne="साबुन">Soap</span></label>
+              <label><input type="checkbox"><span data-ne="औषधि">Medicine</span></label>
+              <label><input type="checkbox"><span data-ne="प्राथमिक उपचार किट">First-aid kit</span></label>
+              <label><input type="checkbox"><span data-ne="भाँडाकुँडा">Utensils</span></label>
+              <label><input type="checkbox"><span data-ne="सोलार बत्ती">Solar light</span></label>
+              <label><input type="checkbox"><span data-ne="अन्य">Other</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="cNotes"><span lang="en">Notes <span class="opt">(optional)</span></span><span lang="ne">नोट <span class="opt">(वैकल्पिक)</span></span></label>
+            <textarea class="input" id="cNotes" rows="2" style="min-height:4.5rem" maxlength="500"></textarea>
+          </div>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+            <button class="btn" type="submit" data-ne="सेन्टर बनाउनुहोस्">Create centre</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Add drop centre: fields need attention</h2>
+      <div class="dialog" style="max-width:42rem">
+        <div class="field-row">
+          <div class="field">
+            <label for="eLat"><span lang="en">Latitude <span class="opt">(optional)</span></span><span lang="ne">अक्षांश <span class="opt">(वैकल्पिक)</span></span></label>
+            <input class="input" id="eLat" value="28.1128" aria-invalid="true" aria-describedby="eLatErr">
+            <p class="err" id="eLatErr"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="अक्षांश र देशान्तर दुवै दिनुहोस् वा कुनै पनि नदिनुहोस्।">Provide both latitude and longitude, or neither.</span></p>
+          </div>
+          <div class="field">
+            <label for="ePhone" data-ne="सम्पर्क फोन *">Contact phone *</label>
+            <input class="input" id="ePhone" value="98XX" aria-invalid="true" aria-describedby="ePhoneErr">
+            <p class="err" id="ePhoneErr"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="सम्पर्क फोन ७–१५ अङ्कको हुनुपर्छ।">Contact phone must be 7–15 digits.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack" id="qr">
+      <h2 class="h3">Print QR for donors (dialog)</h2>
+      <div class="dialog" role="dialog" aria-labelledby="dlgQr">
+        <h3 class="h3" id="dlgQr" data-ne="दाताका लागि QR">QR for donors</h3>
+        <p class="hint" data-ne="दाताले केन्द्रमा यो स्क्यान गर्नुहोस् — यसले “मैले यहाँ सामान छोडेँ” खोल्छ।">Donors scan this at the centre — it opens “I dropped something here”.</p>
+        <div class="ph" style="aspect-ratio:1;max-width:15rem;margin:1.25rem auto" data-ne="दाताको ड्रपका लागि QR कोड">QR code for donor drops</div>
+        <p class="small"><span class="muted" data-ne="लिङ्क">Link</span><br><span style="overflow-wrap:anywhere">https://verifiednepal.com/drop-centers/EXMPLCTR4D7H?drop=1</span></p>
+        <div class="dialog-actions">
+          <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट गर्नुहोस्">Print</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">No centres yet</h2>
+      <div class="empty">
+        <strong data-ne="अझै कुनै ड्रप सेन्टर छैन।">No drop centres yet.</strong>
+        <span data-ne="सामान लिन सुरु गर्न एउटा थप्नुहोस्।">Add one to start receiving goods.</span>
+        <div><button class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="ड्रप सेन्टर थप्नुहोस्">Add drop centre</span></button></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Signed in as staff, not the owner</h2>
+      <p class="alert is-info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><strong data-ne="मालिकले मात्र सम्पादन गर्न सक्छ।">Only the owner can edit this.</strong></p>
+    </div>
+  </div>
+</section>
+  </main>
+</div>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

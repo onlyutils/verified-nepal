@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: My organization, team (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level additions (not in vn.css). Top bar: on a phone the organization moves to its own line and the account shows as an icon. */
+.app-top .org { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; }
+.app-top .acct { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-left: .5rem; font-size: .9375rem; font-weight: 600; }
+@media (max-width: 47.99rem) {
+  .app-top .org { order: 3; flex-basis: 100%; padding-bottom: .625rem; }
+  .app-top .acct span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Stacked table rows on a phone: label and value share one line, so an entry stays short. */
+@media (max-width: 47.99rem) {
+  .table-stack td[data-label] { display: flex; align-items: baseline; gap: .75rem; }
+  .table-stack td[data-label]::before { flex: 0 0 6rem; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<a class="skip" href="#main" data-ne="मुख्य सामग्रीमा जानुहोस्">Skip to main content</a>
+<header class="app-top">
+  <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="" width="32" height="32"><span data-ne="मेरो संस्था">My organization</span></a>
+  <p class="org">
+    <strong data-ne="उदाहरण राहत समूह">Example Relief Group</strong>
+    <span class="badge is-ok" data-ne="प्रमाणित — जमानत प्राप्त">Verified — vouched</span>
+    <span class="tag-example" data-ne="उदाहरण">Example</span>
+  </p>
+  <div class="tools">
+    <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+    <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+    <span class="acct"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Sita R.</span></span>
+  </div>
+</header>
+<div class="app-body">
+  <nav class="app-nav" aria-label="My organization">
+    <a href="org.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-ne="अवलोकन">Overview</span></a>
+    <a href="org-needs.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="आवश्यकता">Needs</span></a>
+    <a href="org-centers.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="सङ्कलन केन्द्र">Drop centres</span></a>
+    <a href="org-center-ledger.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="केन्द्रको लेजर">Centre ledger</span></a>
+    <a href="org-distributions.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="वितरणहरू">Distributions</span></a>
+    <a href="org-team.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="टोली">Team</span></a>
+  </nav>
+  <main class="app-main" id="main">
+<div>
+  <h1 data-ne="कर्मचारी">Staff</h1>
+  <p class="muted" data-ne="कर्मचारीलाई निम्तो पठाउनुहोस् र संस्था व्यवस्थापन गर्ने मानिसको विवरण अद्यावधिक राख्नुहोस्।">Invite staff and keep the people managing this organization up to date.</p>
+</div>
+
+<p class="alert is-info"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><strong data-ne="मालिकले मात्र सम्पादन गर्न सक्छ।">Only the owner can edit this.</strong><span style="grid-column:2;color:var(--ink)" data-ne="मालिक स्थायी हो: यहाँबाट बदल्न वा हटाउन मिल्दैन।">The owner is fixed: it cannot be changed or removed here.</span></p>
+
+<section class="stack" style="--gap:.75rem" aria-labelledby="members">
+    <h2 class="h3" id="members" data-ne="कर्मचारी">Staff</h2>
+    <div class="table-wrap" style="background:var(--bg)">
+      <table class="table table-stack">
+        <thead>
+          <tr>
+            <th data-ne="इमेल">Email</th>
+            <th data-ne="नाम">Name</th>
+            <th data-ne="भूमिका">Role</th>
+            <th data-ne="स्थिति">Status</th>
+            <th data-ne="थपिएको मिति">Added</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" style="overflow-wrap:anywhere">sita@example.org</th>
+            <td>Sita R.</td>
+            <td data-ne="मालिक">Owner</td>
+            <td><span class="badge is-ok" data-ne="सदस्य">Member</span></td>
+            <td data-ne="२६ असोज २०८३">12 Oct 2026</td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="row" style="overflow-wrap:anywhere">hari@example.org</th>
+            <td>Hari T.</td>
+            <td data-ne="कर्मचारी">Staff</td>
+            <td><span class="badge is-ok" data-ne="सदस्य">Member</span></td>
+            <td data-ne="१६ कात्तिक २०८३">2 Nov 2026</td>
+            <td><a class="btn btn-quiet btn-sm" href="#remove" data-ne="हटाउनुहोस्">Remove</a></td>
+          </tr>
+          <tr>
+            <th scope="row" style="overflow-wrap:anywhere">maya@example.org</th>
+            <td>Maya G.</td>
+            <td data-ne="कर्मचारी">Staff</td>
+            <td><span class="badge is-ok" data-ne="सदस्य">Member</span></td>
+            <td data-ne="२ मंसिर २०८३">18 Nov 2026</td>
+            <td><a class="btn btn-quiet btn-sm" href="#remove" data-ne="हटाउनुहोस्">Remove</a></td>
+          </tr>
+          <tr>
+            <th scope="row" style="overflow-wrap:anywhere">bikash@example.org</th>
+            <td class="muted" data-ne="उपलब्ध छैन">Not available</td>
+            <td data-ne="कर्मचारी">Staff</td>
+            <td><span class="badge is-wait" data-ne="निम्तो पठाइएको">Invited</span></td>
+            <td data-ne="१४ मंसिर २०८३">30 Nov 2026</td>
+            <td><a class="btn btn-quiet btn-sm" href="#remove" data-ne="हटाउनुहोस्">Remove</a></td>
+          </tr>
+          <tr>
+            <th scope="row" style="overflow-wrap:anywhere">pemba@example.org</th>
+            <td class="muted" data-ne="उपलब्ध छैन">Not available</td>
+            <td data-ne="कर्मचारी">Staff</td>
+            <td><span class="badge is-off" data-ne="अस्वीकृत">Declined</span></td>
+            <td data-ne="८ मंसिर २०८३">24 Nov 2026</td>
+            <td><a class="btn btn-quiet btn-sm" href="#remove" data-ne="हटाउनुहोस्">Remove</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+</section>
+
+<section class="panel" style="max-width:40rem" aria-labelledby="invite">
+  <h2 class="h3" id="invite" data-ne="निम्तो पठाउनुहोस्">Invite</h2>
+  <form style="margin-top:1rem" onsubmit="return false">
+    <div class="field">
+      <label for="inviteEmail" data-ne="इमेलबाट निम्तो गर्नुहोस्">Invite by email</label>
+      <div class="cluster">
+        <input class="input" id="inviteEmail" type="email" inputmode="email" autocomplete="off" required style="flex:1 1 14rem;width:auto" placeholder="colleague@example.com" data-ne-placeholder="सहकर्मी@example.com">
+        <button class="btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="निम्तो पठाउनुहोस्">Invite</span></button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<p class="small muted" data-ne="स्वयंसेवकले चलाएको स्वतन्त्र साइट। यो सरकारी वेबसाइट होइन।">An independent site run by volunteers. It is not a government website.</p>
+
+<section class="mock-states">
+  <div class="wrap" style="padding:0;margin:0;max-width:46rem">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div class="stack" id="remove">
+      <h2 class="h3">Remove a staff member (confirm)</h2>
+      <div class="dialog" role="dialog" aria-labelledby="dlgRemove">
+        <h3 class="h3" id="dlgRemove" data-ne="कर्मचारी हटाउने?">Remove staff member?</h3>
+        <p style="margin-top:.75rem" data-ne="hari@example.org लाई यो संस्थाबाट हटाउने?">Remove hari@example.org from this organization?</p>
+        <div class="dialog-actions">
+          <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+          <button class="btn btn-danger" type="button" data-ne="हटाउनुहोस्">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">After inviting</h2>
+      <p class="alert is-ok" role="status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><strong data-ne="निम्तो पठाइयो — उनीहरूले यही Google इमेलबाट साइन इन गर्दा जोडिनेछन्">Invited — they join once they accept the invitation from their dashboard</strong></p>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Invite: email not valid</h2>
+      <div class="panel" style="max-width:24rem">
+        <div class="field">
+          <label for="inviteBad" data-ne="इमेलबाट निम्तो गर्नुहोस्">Invite by email</label>
+          <input class="input" id="inviteBad" type="email" value="bikash@" aria-invalid="true" aria-describedby="inviteErr">
+          <p class="err" id="inviteErr"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="मान्य इमेल लेख्नुहोस्।">Enter a valid email.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Signed in as staff, not the owner</h2>
+      <div class="panel"><p class="muted" data-ne="मालिकले मात्र सम्पादन गर्न सक्छ।">Only the owner can edit this.</p></div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">No staff yet</h2>
+      <div class="empty"><strong data-ne="अझै कुनै कर्मचारी छैन।">No staff yet.</strong></div>
+    </div>
+  </div>
+</section>
+  </main>
+</div>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

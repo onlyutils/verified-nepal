@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: drop centres (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Generated from src/data/relief-centers.json (names, districts, hours, phone numbers). */
+.checked { max-width: 52rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.filters { grid-template-columns: 1fr 1fr; }
+.dir { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.dir-count { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin-bottom: .5rem; }
+.dir-count p { padding: .25rem 0; }
+.c-group { padding-top: clamp(1.5rem, 3vw, 2.25rem); }
+.c-what { margin: .375rem 0 1rem; max-width: 62ch; color: var(--muted); }
+/* One centre: the name, then the phone numbers, then the detail. On wide screens the numbers sit to the right. */
+.center .row-title { font-size: 1.25rem; }
+.c-alt { font-size: .875rem; color: var(--muted); }
+.c-head .row-meta { margin-top: .5rem; }
+.c-hours { display: inline-flex; align-items: center; gap: .375rem; color: var(--ink); font-weight: 600; }
+.c-hours .i, .c-nomap .i { width: 1rem; height: 1rem; }
+.contacts li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+.contacts li:first-child { border-top: 1px solid var(--line); }
+.c-nomap { display: flex; align-items: center; gap: .375rem; min-height: 2.75rem; }
+.c-more > * + * { margin-top: .5rem; }
+.fact { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .5rem; }
+.fact .tag { color: var(--ink); }
+/* Map block: the real page draws a Leaflet map here. */
+.map-block .ph { gap: .75rem; align-content: center; }
+.map-block figcaption { margin-top: .75rem; }
+.map-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.portal { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.portal small { font-family: var(--mono); font-size: .875rem; color: var(--muted); }
+.fold summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-weight: 700; font-size: 1.125rem; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary .i { transition: transform .2s; }
+.fold[open] summary .i { transform: rotate(180deg); }
+.venues { margin-top: 1rem; border-top: 1px solid var(--line); }
+.venues li { padding: .5rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.tail > * + * { margin-top: 2rem; }
+@media (max-width: 47.99rem) {
+  .page-actions { display: none; }
+}
+@media (min-width: 40rem) {
+  .filters { grid-template-columns: repeat(2, minmax(11rem, 16rem)); }
+  .venues { columns: 2; column-gap: 2rem; border-top: 0; }
+}
+@media (min-width: 64rem) {
+  .rows > li.center { grid-template-columns: minmax(0, 1fr) 17rem; grid-template-rows: auto 1fr; }
+  .c-side { grid-column: 2; grid-row: 1 / span 2; }
+  .venues { columns: 3; }
+  .to-map { display: none; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="सामग्री सङ्कलन केन्द्रहरू">Drop centres</h1>
+        <p class="lead" data-ne="कम्बल, खाना, पाल र अन्य राहत सामग्री बुझाउने स्थान खोज्नुहोस्। यात्रा गर्नुअघि फोन गर्नुहोस्, विशेष गरी नक्सामा पुष्टि नभएको स्थानमा।">Find places to drop off blankets, food, tents and other relief goods. Call before travelling, especially when a location has no confirmed map point.</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-quiet" href="donation.html"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="ड्रप कोड जाँच्नुहोस्">Check a drop code</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="alert is-wait checked">
+      <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+      <p><strong><span lang="en">This list was last checked on 8 September 2026 (23 Bhadra 2083).</span><span lang="ne">यो सूची पछिल्लो पटक २३ भदौ २०८३ मा जाँच गरिएको हो।</span></strong> <span lang="en">Call before you travel.</span><span lang="ne">जानुअघि फोन गर्नुहोस्।</span></p>
+    </div>
+  </div>
+
+  <div class="wrap split dir">
+    <div>
+      <form class="filters" id="filters">
+        <div class="field">
+          <label for="f-district" data-ne="जिल्लाअनुसार">By district</label>
+          <select class="input" id="f-district">
+            <option value="" data-ne="सबै जिल्लाहरू">All districts</option>
+            <option value="Bhaktapur" data-ne="भक्तपुर">Bhaktapur</option>
+            <option value="Chitwan" data-ne="चितवन">Chitwan</option>
+            <option value="Dhading" data-ne="धादिङ">Dhading</option>
+            <option value="Kathmandu" data-ne="काठमाडौँ">Kathmandu</option>
+            <option value="Lalitpur" data-ne="ललितपुर">Lalitpur</option>
+            <option value="Nuwakot" data-ne="नुवाकोट">Nuwakot</option>
+            <option value="Rasuwa" data-ne="रसुवा">Rasuwa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-category" data-ne="प्रकारअनुसार">By category</label>
+          <select class="input" id="f-category">
+            <option value="" data-ne="सबै प्रकार">All categories</option>
+            <option value="public_dropoff" data-ne="सार्वजनिक सङ्कलन केन्द्र">Public drop-off</option>
+            <option value="coordinating_office" data-ne="समन्वय कार्यालय">Coordinating office</option>
+            <option value="incoming_international_staging" data-ne="सार्वजनिक रूपमा हिँडेर बुझाउने स्थान होइन">Not a public walk-in</option>
+            <option value="volunteer_dropoff" data-ne="नागरिक स्वयंसेवक स्थान (अनौपचारिक)">Citizen volunteer point (unofficial)</option>
+          </select>
+        </div>
+      </form>
+      <div class="dir-count" role="status">
+        <p><strong><span lang="en"><span class="js-n">16</span> centers shown</span><span lang="ne"><span class="js-n">१६</span> केन्द्र देखाइएका</span></strong></p>
+        <p class="muted" id="nomap-line"><span lang="en"><span class="js-nomap">5</span> centers have no confirmed map location yet.</span><span lang="ne"><span class="js-nomap">५</span> केन्द्रको नक्सा स्थान अझै पुष्टि भएको छैन।</span></p>
+        <a class="link to-map" href="#map"><span data-ne="नक्सा देखाउनुहोस्">Show map</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+      </div>
+
+    <section class="c-group" aria-labelledby="g-public_dropoff">
+      <h2 class="h2" id="g-public_dropoff"><span lang="en">Public drop-off</span><span lang="ne">सार्वजनिक सङ्कलन केन्द्र</span> <span class="num muted"><span lang="en">5</span><span lang="ne">५</span></span></h2>
+      <p class="c-what"><span lang="en">Anyone can hand goods in here.</span><span lang="ne">यहाँ जो कोहीले सामान बुझाउन सक्छ।</span></p>
+      <ul class="rows">
+      <li class="center" data-district="Kathmandu" data-category="public_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Nepal Police Disaster Response &amp; Training Center, Samakhusi</span><span lang="ne">नेपाल प्रहरी विपद् प्रतिकार्य तथा तालिम केन्द्र, सामाखुसी</span></h3>
+          <p class="c-alt"><span lang="en">नेपाल प्रहरी विपद् प्रतिकार्य तथा तालिम केन्द्र, सामाखुसी</span><span lang="ne">Nepal Police Disaster Response &amp; Training Center, Samakhusi</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span><span class="c-hours"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">24 hours</span><span lang="ne">२४ घण्टा</span></span></p>
+        </div>
+        <div class="c-side"><ul class="contacts"><li><span>Duty Police Inspector</span><a class="tel" href="tel:+977-9851283611"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9851283611</a></li></ul><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.7354592,85.3236677" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        <div class="c-more"><p class="fact"><span class="muted"><span lang="en">Accepts</span><span lang="ne">स्वीकार गरिने सामग्री</span></span> <span class="tag"><span lang="en">Food</span><span lang="ne">खाना</span></span> <span class="tag"><span lang="en">Clothing</span><span lang="ne">लुगा</span></span> <span class="tag"><span lang="en">Blankets</span><span lang="ne">कम्बल</span></span> <span class="tag"><span lang="en">Tents</span><span lang="ne">पाल</span></span> <span class="tag"><span lang="en">Hygiene kits</span><span lang="ne">सरसफाइ किट</span></span> <span class="tag"><span lang="en">Kitchen sets</span><span lang="ne">भान्साको सेट</span></span></p><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Kathmandu District Administration Office (one-door collection system)</span><span lang="ne">जिल्ला प्रशासन कार्यालय, काठमाडौँ (एकद्वार सङ्कलन प्रणाली)</span></p></div>
+      </li>
+      <li class="center" data-district="Kathmandu" data-category="public_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Radha Swami Satsang Beas Nepal, Basundhara/Gongabu</span><span lang="ne">राधास्वामी सत्सङ्ग व्यास नेपाल, वसुन्धरा</span></h3>
+          <p class="c-alt"><span lang="en">राधास्वामी सत्सङ्ग व्यास नेपाल, वसुन्धरा</span><span lang="ne">Radha Swami Satsang Beas Nepal, Basundhara/Gongabu</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span><span class="c-hours"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">24 hours</span><span lang="ne">२४ घण्टा</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.7362946,85.3214221" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        <div class="c-more"><p class="fact"><span class="muted"><span lang="en">Accepts</span><span lang="ne">स्वीकार गरिने सामग्री</span></span> <span class="tag"><span lang="en">Food</span><span lang="ne">खाना</span></span> <span class="tag"><span lang="en">Clothing</span><span lang="ne">लुगा</span></span> <span class="tag"><span lang="en">Blankets</span><span lang="ne">कम्बल</span></span> <span class="tag"><span lang="en">Tents</span><span lang="ne">पाल</span></span> <span class="tag"><span lang="en">Hygiene kits</span><span lang="ne">सरसफाइ किट</span></span> <span class="tag"><span lang="en">Kitchen sets</span><span lang="ne">भान्साको सेट</span></span></p><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Kathmandu District Administration Office (one-door collection system)</span><span lang="ne">जिल्ला प्रशासन कार्यालय, काठमाडौँ (एकद्वार सङ्कलन प्रणाली)</span></p></div>
+      </li>
+      <li class="center" data-district="Chitwan" data-category="public_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Bharatpur Metropolitan City Relief Collection Room</span><span lang="ne">भरतपुर महानगरपालिका राहत सङ्कलन कक्ष</span></h3>
+          <p class="c-alt"><span lang="en">भरतपुर महानगरपालिका राहत सङ्कलन कक्ष</span><span lang="ne">Bharatpur Metropolitan City Relief Collection Room</span></p>
+          <p class="row-meta"><span><span lang="en">Chitwan</span><span lang="ne">चितवन</span></span><span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+        </div>
+        <div class="c-side"><ul class="contacts"><li><span>Bharatpur Metropolitan City Office</span><a class="tel" href="tel:+977-56-597004"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-56-597004</a></li></ul><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.677,84.434" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        <div class="c-more"><p class="fact"><span class="muted"><span lang="en">Accepts</span><span lang="ne">स्वीकार गरिने सामग्री</span></span> <span class="tag"><span lang="en">Food</span><span lang="ne">खाना</span></span> <span class="tag"><span lang="en">Clothing</span><span lang="ne">लुगा</span></span> <span class="tag"><span lang="en">Blankets</span><span lang="ne">कम्बल</span></span> <span class="tag"><span lang="en">Hygiene kits</span><span lang="ne">सरसफाइ किट</span></span></p><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Bharatpur Metropolitan City</span><span lang="ne">भरतपुर महानगरपालिका</span></p><p class="row-text"><span lang="en">Local collection point for donors in the Chitwan area, separate from the Kathmandu, Nuwakot and Dhading chain. The exact address is not independently verified, so call ahead.</span><span lang="ne">चितवन क्षेत्रका दाताका लागि स्थानीय सङ्कलन स्थान। काठमाडौँ, नुवाकोट र धादिङको शृङ्खलाभन्दा अलग। ठ्याक्कै ठेगाना स्वतन्त्र रूपमा पुष्टि भएको छैन, त्यसैले पहिले फोन गर्नुहोस्।</span></p></div>
+      </li>
+      <li class="center" data-district="Nuwakot" data-category="public_dropoff" data-nomap>
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Nepali Army Maithili Barracks, Battar</span><span lang="ne">नेपाली सेनाको मैथिली ब्यारेक, बट्टार</span></h3>
+          <p class="c-alt"><span lang="en">नेपाली सेनाको मैथिली ब्यारेक, बट्टार</span><span lang="ne">Nepali Army Maithili Barracks, Battar</span></p>
+          <p class="row-meta"><span><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span></span><span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+        </div>
+        <div class="c-side"><ul class="contacts"><li><span>Dipendra Poudel</span><a class="tel" href="tel:+977-9856067770"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9856067770</a></li><li><span>Prakash Dhungana</span><a class="tel" href="tel:+977-9860659938"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9860659938</a></li><li><span>Shyam Babu Kattel</span><a class="tel" href="tel:+977-9846046000"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9846046000</a></li><li><span>Yubaraj Bhandari</span><a class="tel" href="tel:+977-9846106929"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9846106929</a></li><li><span>Shekhar Babu Thokar</span><a class="tel" href="tel:+977-9854045497"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9854045497</a></li><li><span>Abhiskar (Nepali Army)</span><a class="tel" href="tel:+977-9851234324"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9851234324</a></li></ul><p class="muted small c-nomap"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">No confirmed map location</span><span lang="ne">नक्सा स्थान पुष्टि भएको छैन</span></p></div>
+        <div class="c-more"><p class="fact"><span class="muted"><span lang="en">Serves</span><span lang="ne">सेवा क्षेत्र</span></span> <span class="tag"><span lang="en">Rasuwa</span><span lang="ne">रसुवा</span></span> <span class="tag"><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span></span></p><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Nepali Army / NDRRMA</span><span lang="ne">नेपाली सेना / NDRRMA</span></p></div>
+      </li>
+      <li class="center" data-district="Dhading" data-category="public_dropoff" data-nomap>
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Nepali Army Barracks, Baireni</span><span lang="ne">नेपाली सेनाको ब्यारेक, बैरेनी</span></h3>
+          <p class="c-alt"><span lang="en">नेपाली सेनाको ब्यारेक, बैरेनी</span><span lang="ne">Nepali Army Barracks, Baireni</span></p>
+          <p class="row-meta"><span><span lang="en">Dhading</span><span lang="ne">धादिङ</span></span><span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+        </div>
+        <div class="c-side"><ul class="contacts"><li><span>Dilip Ghale</span><a class="tel" href="tel:+977-9851154226"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9851154226</a></li></ul><p class="muted small c-nomap"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">No confirmed map location</span><span lang="ne">नक्सा स्थान पुष्टि भएको छैन</span></p></div>
+        <div class="c-more"><p class="fact"><span class="muted"><span lang="en">Serves</span><span lang="ne">सेवा क्षेत्र</span></span> <span class="tag"><span lang="en">Dhading</span><span lang="ne">धादिङ</span></span></p><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Nepali Army / NDRRMA</span><span lang="ne">नेपाली सेना / NDRRMA</span></p></div>
+      </li>
+      </ul>
+    </section>
+    <section class="c-group" aria-labelledby="g-coordinating_office">
+      <h2 class="h2" id="g-coordinating_office"><span lang="en">Coordinating office</span><span lang="ne">समन्वय कार्यालय</span> <span class="num muted"><span lang="en">4</span><span lang="ne">४</span></span></h2>
+      <p class="c-what"><span lang="en">For organizations and groups that run their own collection. These offices send relief onward.</span><span lang="ne">आफ्नै सङ्कलन चलाउने संस्था र समूहका लागि। यी कार्यालयले राहत अगाडि पठाउँछन्।</span></p>
+      <ul class="rows">
+      <li class="center" data-district="Kathmandu" data-category="coordinating_office">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Kathmandu District Administration Office (CDO), Babarmahal</span><span lang="ne">जिल्ला प्रशासन कार्यालय, काठमाडौं (बबरमहल)</span></h3>
+          <p class="c-alt"><span lang="en">जिल्ला प्रशासन कार्यालय, काठमाडौं (बबरमहल)</span><span lang="ne">Kathmandu District Administration Office (CDO), Babarmahal</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span><span class="c-hours"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">Sun–Fri 9:00–17:00</span><span lang="ne">आइत–शुक्र ९:००–१७:००</span></span></p>
+        </div>
+        <div class="c-side"><ul class="contacts"><li><span>Sujan Kumari Bardewa — relief coordinator</span><a class="tel" href="tel:+977-9841798542"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9841798542</a></li><li><span>Main line</span><a class="tel" href="tel:+977-1-4262478"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-1-4262478</a></li></ul><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.6936481,85.3255831" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        <div class="c-more"><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Government of Nepal</span><span lang="ne">नेपाल सरकार</span></p><p class="row-text"><span lang="en">Organizations, companies and clubs running their own collection drives are asked to coordinate and hand over through this office. It took goods from the public round the clock in the first days after the flood, before Samakhusi and Basundhara became the dedicated sites.</span><span lang="ne">आफ्नै सङ्कलन अभियान चलाउने संस्था, कम्पनी र क्लबलाई यही कार्यालयमार्फत समन्वय गर्न र सामान बुझाउन भनिएको छ। बाढीपछिका सुरुका दिनमा यहाँ २४ घण्टा सर्वसाधारणबाट सामान लिइएको थियो; पछि सामाखुसी र वसुन्धरा मुख्य सङ्कलन स्थान बने।</span></p></div>
+      </li>
+      <li class="center" data-district="Nuwakot" data-category="coordinating_office" data-nomap>
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">District Coordination Committee Hall, Bidur</span><span lang="ne">जिल्ला समन्वय समिति हल, विदुर</span></h3>
+          <p class="c-alt"><span lang="en">जिल्ला समन्वय समिति हल, विदुर</span><span lang="ne">District Coordination Committee Hall, Bidur</span></p>
+          <p class="row-meta"><span><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span></span><span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><p class="muted small c-nomap"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">No confirmed map location</span><span lang="ne">नक्सा स्थान पुष्टि भएको छैन</span></p></div>
+        <div class="c-more"><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Government of Nepal</span><span lang="ne">नेपाल सरकार</span></p><p class="row-text"><span lang="en">Onward routing point inside Nuwakot for relief already collected in the Kathmandu Valley. The exact location is not confirmed.</span><span lang="ne">काठमाडौँ उपत्यकामा सङ्कलन भइसकेको राहत नुवाकोटभित्र अगाडि पठाउने स्थान। ठ्याक्कै स्थान पुष्टि भएको छैन।</span></p></div>
+      </li>
+      <li class="center" data-district="Nuwakot" data-category="coordinating_office" data-nomap>
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Bidur Municipality Office</span><span lang="ne">विदुर नगरपालिका कार्यालय</span></h3>
+          <p class="c-alt"><span lang="en">विदुर नगरपालिका कार्यालय</span><span lang="ne">Bidur Municipality Office</span></p>
+          <p class="row-meta"><span><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span></span><span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><p class="muted small c-nomap"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">No confirmed map location</span><span lang="ne">नक्सा स्थान पुष्टि भएको छैन</span></p></div>
+        <div class="c-more"><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Government of Nepal</span><span lang="ne">नेपाल सरकार</span></p><p class="row-text"><span lang="en">Onward routing point inside Nuwakot for relief already collected in the Kathmandu Valley. The exact location is not confirmed.</span><span lang="ne">काठमाडौँ उपत्यकामा सङ्कलन भइसकेको राहत नुवाकोटभित्र अगाडि पठाउने स्थान। ठ्याक्कै स्थान पुष्टि भएको छैन।</span></p></div>
+      </li>
+      <li class="center" data-district="Rasuwa" data-category="coordinating_office" data-nomap>
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">District Administration Office, Dhunche</span><span lang="ne">जिल्ला प्रशासन कार्यालय, धुन्चे, रसुवा</span></h3>
+          <p class="c-alt"><span lang="en">जिल्ला प्रशासन कार्यालय, धुन्चे, रसुवा</span><span lang="ne">District Administration Office, Dhunche</span></p>
+          <p class="row-meta"><span><span lang="en">Rasuwa</span><span lang="ne">रसुवा</span></span><span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><p class="muted small c-nomap"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">No confirmed map location</span><span lang="ne">नक्सा स्थान पुष्टि भएको छैन</span></p></div>
+        <div class="c-more"><p class="fact"><span class="muted"><span lang="en">Serves</span><span lang="ne">सेवा क्षेत्र</span></span> <span class="tag"><span lang="en">Rasuwa</span><span lang="ne">रसुवा</span></span></p><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">Government of Nepal</span><span lang="ne">नेपाल सरकार</span></p><p class="row-text"><span lang="en">Last distribution point into the worst-hit district. Named in one official notice and not confirmed elsewhere.</span><span lang="ne">सबैभन्दा बढी प्रभावित जिल्लाभित्र राहत पुर्‍याउने अन्तिम वितरण स्थान। एउटा आधिकारिक सूचनामा मात्र नाम उल्लेख छ, अन्यत्रबाट पुष्टि भएको छैन।</span></p></div>
+      </li>
+      </ul>
+    </section>
+    <section class="c-group" aria-labelledby="g-incoming_international_staging">
+      <h2 class="h2" id="g-incoming_international_staging"><span lang="en">Not a public walk-in</span><span lang="ne">सार्वजनिक रूपमा हिँडेर बुझाउने स्थान होइन</span> <span class="num muted"><span lang="en">1</span><span lang="ne">१</span></span></h2>
+      <p class="c-what"><span lang="en">Do not take goods here yourself. Relief that arrives from abroad is held here.</span><span lang="ne">यहाँ आफैं सामान नलैजानुहोस्। विदेशबाट आएको राहत यहाँ राखिन्छ।</span></p>
+      <ul class="rows">
+      <li class="center" data-district="Kathmandu" data-category="incoming_international_staging">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Tribhuvan International Airport – National Emergency Warehouse</span><span lang="ne">त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल, राष्ट्रिय आपत्कालीन गोदामघर</span></h3>
+          <p class="c-alt"><span lang="en">त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल, राष्ट्रिय आपत्कालीन गोदामघर</span><span lang="ne">Tribhuvan International Airport – National Emergency Warehouse</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span></p>
+        </div>
+        <div class="c-side"><ul class="contacts"><li><span>Purushottam Bhandari</span><a class="tel" href="tel:+977-9851147494"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9851147494</a></li><li><span>Chandra Bahadur Thapa</span><a class="tel" href="tel:+977-9851084220"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9851084220</a></li><li><span>Niranjan Niraula</span><a class="tel" href="tel:+977-9843468991"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9843468991</a></li><li><span>Shraddha Bhattarai (WFP)</span><a class="tel" href="tel:+977-9841879222"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-9841879222</a></li></ul><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.6991915,85.3566744" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+        <div class="c-more"><p><span class="muted"><span lang="en">Run by:</span><span lang="ne">सञ्चालक:</span></span> <span lang="en">NDRRMA / Government of Nepal</span><span lang="ne">NDRRMA / नेपाल सरकार</span></p><p class="row-text"><span lang="en">Staging point for relief flown in from abroad and redistributed by the government. It is not meant as a walk-in drop point for individual donors.</span><span lang="ne">विदेशबाट हवाईमार्गबाट आएको राहत राखेर सरकारले पुनः वितरण गर्ने स्थान। व्यक्तिगत दाताले हिँडेर सामान बुझाउने ठाउँ होइन।</span></p></div>
+      </li>
+      </ul>
+    </section>
+    <section class="c-group" aria-labelledby="g-volunteer_dropoff">
+      <h2 class="h2" id="g-volunteer_dropoff"><span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> <span class="num muted"><span lang="en">6</span><span lang="ne">६</span></span></h2>
+      <p class="c-what"><span lang="en">An informal citizen relief network, not verified by the government. It is focused on Rasuwa and sends cash offers to the official Prime Minister Disaster Relief Fund. Run by an independent citizen volunteer group.</span><span lang="ne">नागरिकको अनौपचारिक राहत सञ्जाल, सरकारले प्रमाणित नगरेको। रसुवामा केन्द्रित छ र नगद दिन चाहनेलाई प्रधानमन्त्री विपद् राहत कोषमा पठाउँछ। स्वतन्त्र नागरिक स्वयंसेवक समूहले चलाएको।</span> <span class="badge is-wait"><span lang="en">Medium confidence</span><span lang="ne">मध्यम विश्वसनीयता</span></span></p>
+      <ul class="rows">
+      <li class="center" data-district="Kathmandu" data-category="volunteer_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Techspire College</span><span lang="ne">टेक्स्पायर कलेज</span></h3>
+          <p class="c-alt"><span lang="en">टेक्स्पायर कलेज</span><span lang="ne">Techspire College</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.687439,85.3350387" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </li>
+      <li class="center" data-district="Kathmandu" data-category="volunteer_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Mirai Global Education and Visa Services</span><span lang="ne">मिराई ग्लोबल एजुकेसन एण्ड भिजा सर्भिसेज</span></h3>
+          <p class="c-alt"><span lang="en">मिराई ग्लोबल एजुकेसन एण्ड भिजा सर्भिसेज</span><span lang="ne">Mirai Global Education and Visa Services</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.6925186,85.3365383" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </li>
+      <li class="center" data-district="Kathmandu" data-category="volunteer_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Cafe De Mandala, Boudha</span><span lang="ne">कफे डे मण्डला, बौद्ध</span></h3>
+          <p class="c-alt"><span lang="en">कफे डे मण्डला, बौद्ध</span><span lang="ne">Cafe De Mandala, Boudha</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.7213763,85.363079" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </li>
+      <li class="center" data-district="Kathmandu" data-category="volunteer_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Eco Sathi Nepal</span><span lang="ne">इको साथी नेपाल</span></h3>
+          <p class="c-alt"><span lang="en">इको साथी नेपाल</span><span lang="ne">Eco Sathi Nepal</span></p>
+          <p class="row-meta"><span><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.6944342,85.3226683" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </li>
+      <li class="center" data-district="Lalitpur" data-category="volunteer_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">The Yellow House</span><span lang="ne">द येलो हाउस</span></h3>
+          <p class="c-alt"><span lang="en">द येलो हाउस</span><span lang="ne">The Yellow House</span></p>
+          <p class="row-meta"><span><span lang="en">Lalitpur</span><span lang="ne">ललितपुर</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.6823689,85.3058992" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </li>
+      <li class="center" data-district="Bhaktapur" data-category="volunteer_dropoff">
+        <div class="c-head">
+          <h3 class="row-title"><span lang="en">Mandap and Moments</span><span lang="ne">मण्डप एण्ड मोमेन्ट्स</span></h3>
+          <p class="c-alt"><span lang="en">मण्डप एण्ड मोमेन्ट्स</span><span lang="ne">Mandap and Moments</span></p>
+          <p class="row-meta"><span><span lang="en">Bhaktapur</span><span lang="ne">भक्तपुर</span></span></p>
+        </div>
+        <div class="c-side"><p class="muted small"><span lang="en">No phone number is listed.</span><span lang="ne">फोन नम्बर सूचीमा छैन।</span></p><a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=27.6633361,85.375403" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Get directions</span><span lang="ne">दिशानिर्देशन लिनुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </li>
+      </ul>
+    </section>
+
+      <div class="empty" id="no-centers" hidden style="margin-top:1.5rem">
+        <strong data-ne="यी फिल्टरसँग कुनै राहत केन्द्र मिलेन।">No relief centers match these filters.</strong>
+        <span data-ne="अर्को जिल्ला वा प्रकार रोज्नुहोस्।">Try another district or category.</span>
+      </div>
+    </div>
+
+    <aside class="sticky">
+      <figure class="map-block" id="map">
+        <div class="ph">
+          <span data-ne="केन्द्रहरूको नक्सा">Map of the centres</span>
+          <button class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-ne="नक्सा देखाउनुहोस्">Show map</span></button>
+        </div>
+        <figcaption class="src"><span lang="en">Relief drop-off locations with confirmed coordinates. 5 centers are not shown; see the list download. Map data © OpenStreetMap contributors.</span><span lang="ne">पुष्टि भएका स्थानसहितका राहत सामग्री बुझाउने केन्द्र। ५ केन्द्र नक्सामा देखाइएका छैनन्; सूची डाउनलोड हेर्नुहोस्। नक्सा डेटा © OpenStreetMap योगदानकर्ताहरू।</span></figcaption>
+        <div class="map-tools">
+          <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="सूची डाउनलोड गर्नुहोस्">Download list</span></button>
+          <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span data-ne="नक्सा डाउनलोड गर्नुहोस्">Download map</span></button>
+        </div>
+        <div class="share" style="margin-top:.5rem" data-share="https://verifiednepal.com/drop-centers" data-share-text="verifiedNepal"></div>
+      </figure>
+    </aside>
+  </div>
+
+  <section class="sec-tight sec-paper" aria-labelledby="items-title">
+    <div class="wrap wrap-mid">
+      <h2 class="h-sec" id="items-title" data-ne="अझै आवश्यक सामग्री">Items still needed</h2>
+      <p class="lead" data-ne="सामग्री तयार गर्दा यो सूचीलाई सन्दर्भका रूपमा प्रयोग गर्नुहोस्।">Use this list as a reference when preparing goods for drop-off.</p>
+      <dl class="kv" style="margin-top:1.5rem">
+        <div><dt><span lang="en">Shelter</span><span lang="ne">आश्रय</span></dt><dd><span lang="en">Tents, Tarpaulin, Rope, Blankets, Black plastic sheeting, Sleeping bags, Sleeping mats</span><span lang="ne">पाल, त्रिपाल, डोरी, कम्बल, कालो प्लास्टिक, स्लिपिङ ब्याग, सुत्ने म्याट</span></dd></div>
+        <div><dt><span lang="en">Kitchen</span><span lang="ne">भान्सा</span></dt><dd><span lang="en">Kitchen sets, Cooking gas + cylinder, Plastic buckets, Plastic mugs, Water containers</span><span lang="ne">भान्साको सेट, खाना पकाउने ग्यास र सिलिन्डर, प्लास्टिकको बाल्टिन, प्लास्टिकको मग, पानी राख्ने भाँडा</span></dd></div>
+        <div><dt><span lang="en">Hygiene</span><span lang="ne">सरसफाइ</span></dt><dd><span lang="en">Baby kits (0–2y, 3–5y), Dignity/adolescent kits, Slippers, Basic clothing, Hygiene kits, Soap/laundry soap, Sanitary pads, Toothbrush/toothpaste, Towels, Medicine</span><span lang="ne">शिशु किट (०–२ वर्ष, ३–५ वर्ष), डिग्निटी / किशोरी किट, चप्पल, आधारभूत लुगा, सरसफाइ किट, साबुन / लुगा धुने साबुन, स्यानिटरी प्याड, दाँत माझ्ने ब्रस / मन्जन, तौलिया, औषधि</span></dd></div>
+        <div><dt><span lang="en">Light and power</span><span lang="ne">बत्ती र ऊर्जा</span></dt><dd><span lang="en">Solar panels, Solar lights, Batteries</span><span lang="ne">सोलार प्यानल, सोलार बत्ती, ब्याट्री</span></dd></div>
+        <div><dt><span lang="en">Food</span><span lang="ne">खाना</span></dt><dd><span lang="en">High-energy biscuits, Ready-to-eat meals, Rice, Lentils, Potatoes, Cooking oil, Salt, Soybean, Beaten rice (chiura), Dried fruit</span><span lang="ne">उच्च ऊर्जायुक्त बिस्कुट, तयारी खाना, चामल, दाल, आलु, खाने तेल, नुन, भटमास, चिउरा, सुकेका फल</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-labelledby="cash-title">
+    <div class="wrap split split-even">
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h-sec" id="cash-title" data-ne="आधिकारिक पोर्टलबाट नगद सहयोग गर्नुहोस्">Give cash through the official portal</h2>
+        <p data-ne="नगद सहयोग यो एपबाट व्यवस्थापन हुँदैन। आधिकारिक पोर्टल मात्र प्रयोग गर्नुहोस्। बैंक खाता नम्बर र सहयोगको कुल रकम दिनहुँ बदलिन्छ, त्यसैले यहाँ जानाजान राखिएको छैन।">Cash donations are handled outside this app. Use the official portal only. Bank account numbers and donation totals change daily, so they are deliberately left out here.</p>
+        <div class="alert is-wait">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="नक्कली QR चेतावनी">Fake QR warning</strong></p>
+          <p><span lang="en">Nepal Police have warned about fake QR codes circulating on social media that claim to collect for flood victims. Before you scan any QR, check that the payee name reads exactly “Prime Minister Disaster Relief Fund”.</span><span lang="ne">सामाजिक सञ्जालमा बाढीपीडितका लागि भन्दै फैलिएका नक्कली QR कोडबारे नेपाल प्रहरीले चेतावनी दिएको छ। कुनै पनि QR स्क्यान गर्नुअघि रकम पाउनेको नाम ठ्याक्कै “Prime Minister Disaster Relief Fund” छ कि छैन जाँच्नुहोस्।</span></p>
+        </div>
+        <p class="portal"><a class="btn btn-lg" href="https://donate.gov.np" rel="noopener noreferrer"><span data-ne="आधिकारिक नगद सहयोग पोर्टल खोल्नुहोस्">Open official cash-donation portal</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><small>donate.gov.np</small></p>
+      </div>
+      <div class="stack" style="--gap:2rem">
+        <div>
+          <h2 class="h2" data-ne="मद्दत गर्ने अन्य तरिका">Other ways to help</h2>
+          <ul class="rows" style="margin-top:1rem">
+            <li>
+              <h3 class="row-title" data-ne="नेपाल रेडक्रस सोसाइटी">Nepal Red Cross Society</h3>
+              <p class="row-text" data-ne="नगद सहयोग र स्वयंसेवक समन्वय। २०० भन्दा बढी कर्मचारी त्रिपाल, कम्बल, सुत्ने म्याट, प्राथमिक उपचार किट र पिउने पानीसहित परिचालित छन्।">Cash donations and volunteer coordination. More than 200 staff are already deployed with tarpaulins, blankets, sleeping mats, first aid kits and drinking water.</p>
+              <p><a class="link" href="https://donation.nrcs.org/" rel="noopener noreferrer">donation.nrcs.org<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+            </li>
+          </ul>
+        </div>
+        <div class="panel panel-blue">
+          <h2 class="h2" data-ne="तपाईंको सहयोग">Your drop</h2>
+          <p style="margin-top:.5rem" data-ne="दर्ता भएको संस्थाको केन्द्रमा सामान छोड्नुभयो? आफ्नो ड्रप कोडबाट जाँच्नुहोस्।">Left goods at a centre run by a registered organization? Check them with your drop code.</p>
+          <form class="portal" action="donation.html" style="margin-top:1rem">
+            <label class="sr-only" for="drop-code" data-ne="ड्रप कोड लेख्नुहोस्">Enter drop code</label>
+            <input class="input input-code" id="drop-code" autocomplete="off" spellcheck="false" maxlength="12" placeholder="DK4-9T2H" style="flex:1 1 9rem;width:auto">
+            <button class="btn" type="submit" data-ne="जाँच गर्नुहोस्">Check</button>
+          </form>
+          <p style="margin-top:1rem"><span data-ne="दर्ता भएका संस्थाका केन्द्रले मौज्दातको सार्वजनिक अभिलेख राख्छन्।">Centres run by registered organizations keep a public stock record.</span> <a class="link" href="drop-center.html"><span data-ne="उदाहरण केन्द्र हेर्नुहोस्">See an example centre</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap page-body tail">
+    <details class="fold">
+      <summary><span lang="en">Nuwakot holding centers</span><span lang="ne">नुवाकोटका राहत भण्डारण केन्द्र</span> <span class="num muted"><span lang="en">18</span><span lang="ne">१८</span></span><svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+      <p class="c-what" data-ne="यी नुवाकोटभित्रका राहत वितरणका स्थान हुन्, काठमाडौंका दाताले सामग्री बुझाउने स्थान होइनन्। तपाईं सिधै नुवाकोट जाँदै हुनुहुन्छ भने मात्र काम लाग्छन्।">These are redistribution sites inside Nuwakot, not Kathmandu donor drop-off points. They matter only if you are already travelling to Nuwakot.</p>
+      <ul class="venues"><li>Tribhuvan Secondary School</li><li>Karki Manakamana Basic School, Karkigaun</li><li>Tupchetar Health Post &amp; Library</li><li>Sulakshan Secondary School</li><li>Sundari Kyaurini Secondary School</li><li>Indrayani Basic School, Bidur-1</li><li>Trishuli Basic School</li><li>Bidur Covered Hall</li><li>Health Post, Bidur-2</li><li>Nuwakot Durbar (palace grounds)</li><li>Colony Covered Hall</li><li>Bhairab Secondary School</li><li>Kriyaputri Bhawan</li><li>Tamang Plaza, Battar</li><li>Chandrajyoti Secondary School</li><li>Ayurveda Alternative Hospital/Clinic</li><li>Ranbhuwaneshwari Secondary School and Ward Office</li><li>Mahadev Secondary School (Belkotgadhi Municipality)</li></ul>
+    </details>
+    <p class="src"><strong><span lang="en">Source and disclaimer:</span><span lang="ne">स्रोत र अस्वीकरण:</span></strong> <span lang="en">Compiled by volunteers for the Trishuli flash flood of 26 August 2026 (10 Bhadra 2083), from Nepali government notices, news reporting and a citizen relief effort organized on social media. It is not an official government source. Call ahead before travelling with a large donation. Some points may wind down as needs shift.</span><span lang="ne">स्वयंसेवकले १० भदौ २०८३ को त्रिशूली आकस्मिक बाढीका लागि नेपाल सरकारका सूचना, समाचार र सामाजिक सञ्जालमार्फत सङ्गठित नागरिक राहत अभियानबाट स्वतन्त्र रूपमा तयार पारेको सूची। यो सरकारी आधिकारिक स्रोत होइन। धेरै सामान लिएर जानुअघि फोन गर्नुहोस्। आवश्यकता बदलिँदै जाँदा केही स्थान बन्द हुन सक्छन्।</span></p>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3">No centre matches the filters</h2>
+        <div class="empty">
+          <strong data-ne="यी फिल्टरसँग कुनै राहत केन्द्र मिलेन।">No relief centers match these filters.</strong>
+          <span data-ne="अर्को जिल्ला वा प्रकार रोज्नुहोस्।">Try another district or category.</span>
+        </div>
+      </div>
+      <div class="stack">
+        <h2 class="h3">The image could not be saved (Download map, Download list)</h2>
+        <div class="alert is-bad"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="तपाईंको ब्राउजरले तस्बिर सेभ गर्न सकेन। कृपया फेरि प्रयास गर्नुहोस्।">Your browser could not save the image. Please try again.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// The two filters hide rows, hide a kind with no rows left, and keep the counts right in both languages.
+(() => {
+  const district = document.getElementById("f-district");
+  const category = document.getElementById("f-category");
+  const rows = [...document.querySelectorAll(".center")];
+  const ne = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+  const put = (cls, n) => document.querySelectorAll(cls).forEach((el) => { el.textContent = el.parentElement.lang === "ne" ? ne(n) : n; });
+  function apply() {
+    let shown = 0;
+    let noMap = 0;
+    rows.forEach((row) => {
+      const on = (!district.value || row.dataset.district === district.value) && (!category.value || row.dataset.category === category.value);
+      row.hidden = !on;
+      if (on) { shown += 1; if ("nomap" in row.dataset) noMap += 1; }
+    });
+    document.querySelectorAll(".c-group").forEach((group) => { group.hidden = !group.querySelector(".center:not([hidden])"); });
+    document.getElementById("no-centers").hidden = shown > 0;
+    document.getElementById("nomap-line").hidden = noMap === 0;
+    put(".js-n", shown);
+    put(".js-nomap", noMap);
+  }
+  district.addEventListener("change", apply);
+  category.addEventListener("change", apply);
+})();
+</script>
+</body>
+</html>

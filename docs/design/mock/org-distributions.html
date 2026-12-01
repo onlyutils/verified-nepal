@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: My organization, distributions (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level additions (not in vn.css). Top bar: on a phone the organization moves to its own line and the account shows as an icon. */
+.app-top .org { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; }
+.app-top .acct { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-left: .5rem; font-size: .9375rem; font-weight: 600; }
+@media (max-width: 47.99rem) {
+  .app-top .org { order: 3; flex-basis: 100%; padding-bottom: .625rem; }
+  .app-top .acct span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The hidden chip checkbox keeps its default margin in vn.css; without it the tap area fills the chip. */
+.chips input { margin: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+<a class="skip" href="#main" data-ne="मुख्य सामग्रीमा जानुहोस्">Skip to main content</a>
+<header class="app-top">
+  <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="" width="32" height="32"><span data-ne="मेरो संस्था">My organization</span></a>
+  <p class="org">
+    <strong data-ne="उदाहरण राहत समूह">Example Relief Group</strong>
+    <span class="badge is-ok" data-ne="प्रमाणित — जमानत प्राप्त">Verified — vouched</span>
+    <span class="tag-example" data-ne="उदाहरण">Example</span>
+  </p>
+  <div class="tools">
+    <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+    <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+    <span class="acct"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Sita R.</span></span>
+  </div>
+</header>
+<div class="app-body">
+  <nav class="app-nav" aria-label="My organization">
+    <a href="org.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-ne="अवलोकन">Overview</span></a>
+    <a href="org-needs.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="आवश्यकता">Needs</span></a>
+    <a href="org-centers.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="सङ्कलन केन्द्र">Drop centres</span></a>
+    <a href="org-center-ledger.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="केन्द्रको लेजर">Centre ledger</span></a>
+    <a href="org-distributions.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="वितरणहरू">Distributions</span></a>
+    <a href="org-team.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="टोली">Team</span></a>
+  </nav>
+  <main class="app-main" id="main">
+<div class="page-head-row">
+  <div>
+    <h1 data-ne="एकद्वार वितरण">One-door distributions</h1>
+    <p class="muted" data-ne="योजना गरिएको राहत ढुवानी दर्ता गरी जिल्ला कार्यालयलाई जानकारी दिनुहोस्।">File planned relief movements and keep the district office informed.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="#file"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="वितरण दर्ता गर्नुहोस्">File a distribution</span></a>
+  </div>
+</div>
+
+<div class="split">
+  <section class="panel" aria-label="Distributions">
+    <ul class="rows" style="border-top:0">
+      <li style="padding-top:0">
+        <div class="panel-head" style="margin-bottom:0">
+          <h2 class="row-title" data-ne="१९ मंसिर २०८३ · उत्तरगया">5 Dec 2026 · Uttargaya</h2>
+          <span class="badge is-wait" data-ne="योजना गरिएको">Planned</span>
+        </div>
+        <p class="row-meta"><span data-ne="वडाहरू: १, २">Wards: 1, 2</span><span data-ne="ढुवानी: भरिया">Transport: Porter</span></p>
+        <p><span lang="en"><span class="muted">Items:</span> Family kit × 25; Blanket 50 pieces</span><span lang="ne"><span class="muted">सामान:</span> पारिवारिक किट × २५; कम्बल ५० थान</span></p>
+        <p class="small muted" data-ne="स्वीकृत भएको छैन">Not acknowledged</p>
+        <div class="row-side">
+          <a class="btn btn-sm" href="#complete"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="पूरा भयो">Complete</span></a>
+          <a class="btn btn-quiet btn-sm" href="#cancel" data-ne="वितरण रद्द गर्नुहोस्">Cancel distribution</a>
+        </div>
+      </li>
+      <li>
+        <div class="panel-head" style="margin-bottom:0">
+          <h2 class="row-title" data-ne="१७ मंसिर २०८३ · गोसाईकुण्ड">3 Dec 2026 · Gosaikunda</h2>
+          <span class="badge is-info" data-ne="स्वीकृत">Acknowledged</span>
+        </div>
+        <p class="row-meta"><span data-ne="वडाहरू: ४, ५, ६">Wards: 4, 5, 6</span><span data-ne="ढुवानी: सवारी">Transport: Vehicle</span></p>
+        <p><span lang="en"><span class="muted">Items:</span> Family kit × 40; Drinking water 600 litres</span><span lang="ne"><span class="muted">सामान:</span> पारिवारिक किट × ४०; पिउने पानी ६०० लिटर</span></p>
+        <p class="small muted" data-ne="मोडरेटर ले स्वीकृत गर्नुभयो · १४ मंसिर, १२:१०">Acknowledged by moderator · 30 Nov, 12:10</p>
+        <div class="row-side">
+          <a class="btn btn-sm" href="#complete"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="पूरा भयो">Complete</span></a>
+          <a class="btn btn-quiet btn-sm" href="#cancel" data-ne="वितरण रद्द गर्नुहोस्">Cancel distribution</a>
+        </div>
+      </li>
+      <li>
+        <div class="panel-head" style="margin-bottom:0">
+          <h2 class="row-title" data-ne="१२ मंसिर २०८३ · विदुर">28 Nov 2026 · Bidur</h2>
+          <span class="badge is-ok" data-ne="पूरा भएको">Completed</span>
+        </div>
+        <p class="row-meta"><span data-ne="वडाहरू: २, ३">Wards: 2, 3</span><span data-ne="ढुवानी: सवारी">Transport: Vehicle</span></p>
+        <p><span lang="en"><span class="muted">Items:</span> Hygiene parcel × 60</span><span lang="ne"><span class="muted">सामान:</span> सरसफाइ पार्सल × ६०</span></p>
+        <p class="small muted" data-ne="प्रशासक ले स्वीकृत गर्नुभयो">Acknowledged by admin</p>
+        <p><strong data-ne="पुगेका घरधुरी: ५८">Households reached: 58</strong> <span class="small muted" data-ne="· १२ मंसिर, १६:३०">· 28 Nov, 16:30</span></p>
+      </li>
+      <li style="border-bottom:0;padding-bottom:0">
+        <div class="panel-head" style="margin-bottom:0">
+          <h2 class="row-title" data-ne="१० मंसिर २०८३ · कालिका">26 Nov 2026 · Kalika</h2>
+          <span class="badge is-off" data-ne="रद्द भएको">Cancelled</span>
+        </div>
+        <p class="row-meta"><span data-ne="वडाहरू: १">Wards: 1</span><span data-ne="ढुवानी: हेलिकप्टर">Transport: Helicopter</span></p>
+        <p><span lang="en"><span class="muted">Items:</span> Rice 500 kg</span><span lang="ne"><span class="muted">सामान:</span> चामल ५०० केजी</span></p>
+        <p class="small muted" data-ne="स्वीकृत भएको छैन">Not acknowledged</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel" id="file" aria-labelledby="fileTitle">
+    <div class="panel-head"><h2 class="h3" id="fileTitle" data-ne="वितरण दर्ता गर्नुहोस्">File a distribution</h2></div>
+    <form class="stack" style="--gap:1.125rem" onsubmit="return false">
+      <div class="field">
+        <label for="dIncident" data-ne="विपद् *">Disaster *</label>
+        <select class="input" id="dIncident">
+          <option value="" data-ne="विपद् छान्नुहोस्">Select disaster</option>
+          <option selected data-ne="त्रिशूली आकस्मिक बाढी">Trishuli flash flood</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="dDistrict" data-ne="जिल्ला *">District *</label>
+          <select class="input" id="dDistrict">
+            <option value="" data-ne="जिल्ला छान्नुहोस्">Select district</option>
+            <option selected data-ne="रसुवा">Rasuwa</option>
+            <option data-ne="नुवाकोट">Nuwakot</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dPalika" data-ne="पालिका">Palika</label>
+          <select class="input" id="dPalika">
+            <option value="" data-ne="पालिका छान्नुहोस्">Select palika</option>
+            <option data-ne="आमाछोदिङमो (गाउँपालिका)">Aamachhodingmo (Rural)</option>
+            <option selected data-ne="गोसाईकुण्ड (गाउँपालिका)">Gosaikunda (Rural)</option>
+            <option data-ne="कालिका (गाउँपालिका)">Kalika (Rural)</option>
+            <option data-ne="नौकुण्ड (गाउँपालिका)">Naukunda (Rural)</option>
+            <option data-ne="उत्तरगया (गाउँपालिका)">Uttargaya (Rural)</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend class="label" data-ne="वडाहरू *">Wards *</legend>
+        <div class="chips">
+          <label><input type="checkbox"><span class="num" data-ne="१">1</span></label>
+          <label><input type="checkbox"><span class="num" data-ne="२">2</span></label>
+          <label><input type="checkbox"><span class="num" data-ne="३">3</span></label>
+          <label><input type="checkbox" checked><span class="num" data-ne="४">4</span></label>
+          <label><input type="checkbox" checked><span class="num" data-ne="५">5</span></label>
+          <label><input type="checkbox" checked><span class="num" data-ne="६">6</span></label>
+        </div>
+      </fieldset>
+      <div class="field-row">
+        <div class="field">
+          <label for="dDate" data-ne="योजना मिति *">Planned date *</label>
+          <input class="input" id="dDate" type="date" value="2026-12-03">
+        </div>
+        <div class="field">
+          <label for="dTransport" data-ne="ढुवानी *">Transport *</label>
+          <select class="input" id="dTransport">
+            <option selected data-ne="सवारी">Vehicle</option>
+            <option data-ne="ड्रोन">Drone</option>
+            <option data-ne="भरिया">Porter</option>
+            <option data-ne="हेलिकप्टर">Helicopter</option>
+            <option data-ne="अन्य">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend class="label" data-ne="सामान *">Items *</legend>
+        <ul class="rows">
+          <li>
+            <div class="field-row">
+              <div class="field">
+                <label for="i1Mode" data-ne="सामानको प्रकार">Item type</label>
+                <select class="input" id="i1Mode"><option selected data-ne="मानक किट">Standard kit</option><option data-ne="श्रेणी">Category</option></select>
+              </div>
+              <div class="field">
+                <label for="i1Kit" data-ne="मानक किट">Standard kit</label>
+                <select class="input" id="i1Kit"><option selected data-ne="पारिवारिक किट">Family kit</option><option data-ne="सरसफाइ पार्सल">Hygiene parcel</option><option data-ne="भान्साको सेट">Kitchen set</option></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="i1House" data-ne="घरधुरी">Households</label>
+                <input class="input num" id="i1House" type="number" inputmode="numeric" min="1" value="40">
+              </div>
+            </div>
+            <div><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></div>
+          </li>
+          <li style="border-bottom:0;padding-bottom:0">
+            <div class="field-row">
+              <div class="field">
+                <label for="i2Mode" data-ne="सामानको प्रकार">Item type</label>
+                <select class="input" id="i2Mode"><option data-ne="मानक किट">Standard kit</option><option selected data-ne="श्रेणी">Category</option></select>
+              </div>
+              <div class="field">
+                <label for="i2Cat" data-ne="श्रेणी">Category</label>
+                <select class="input" id="i2Cat"><option data-ne="चामल">Rice</option><option selected data-ne="पिउने पानी">Drinking water</option><option data-ne="कम्बल">Blanket</option></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="i2Qty" data-ne="परिमाण">Quantity</label>
+                <input class="input num" id="i2Qty" type="number" inputmode="numeric" min="1" value="600">
+              </div>
+              <div class="field">
+                <label for="i2Unit" data-ne="एकाइ">Unit</label>
+                <input class="input" id="i2Unit" value="litre">
+              </div>
+            </div>
+            <div><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></div>
+          </li>
+        </ul>
+        <div style="margin-top:.75rem"><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="सामान थप्नुहोस्">Add item</span></button></div>
+      </fieldset>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="dStaff" data-ne="कर्मचारी संख्या">Staff count</label>
+          <input class="input num" id="dStaff" type="number" inputmode="numeric" min="0" max="500" value="6">
+        </div>
+        <div class="field">
+          <label for="dPhone" data-ne="सम्पर्क फोन *">Contact phone *</label>
+          <input class="input num" id="dPhone" type="tel" inputmode="tel" value="98XXXXXXXX" aria-describedby="dPhoneHint">
+        </div>
+      </div>
+      <p class="hint" id="dPhoneHint" style="margin-top:.375rem" data-ne="सम्पर्क फोन गोप्य रहन्छ। सार्वजनिक वितरण सूचीमा यो देखिँदैन।">The contact phone is private. Public distribution lists do not show it.</p>
+      <div class="field">
+        <label for="dNotes" data-ne="टिप्पणी">Notes</label>
+        <textarea class="input" id="dNotes" style="min-height:4.5rem" placeholder="Route, timing or coordination notes" data-ne-placeholder="बाटो, समय वा समन्वयका टिप्पणी"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn" type="submit" data-ne="वितरण दर्ता गर्नुहोस्">File distribution</button>
+        <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<p class="small muted" data-ne="स्वयंसेवकले चलाएको स्वतन्त्र साइट। यो सरकारी वेबसाइट होइन।">An independent site run by volunteers. It is not a government website.</p>
+
+<section class="mock-states">
+  <div class="wrap" style="padding:0;margin:0;max-width:46rem">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div class="stack" id="complete">
+      <h2 class="h3">Mark completed (dialog)</h2>
+      <div class="dialog" role="dialog" aria-labelledby="dlgComplete">
+        <h3 class="h3" id="dlgComplete" data-ne="पूरा भयो">Complete</h3>
+        <p class="hint" data-ne="१७ मंसिर २०८३ · गोसाईकुण्ड · वडाहरू: ४, ५, ६">3 Dec 2026 · Gosaikunda · Wards: 4, 5, 6</p>
+        <div class="stack" style="--gap:1.125rem;margin-top:1.25rem">
+          <div class="field" style="max-width:14rem">
+            <label for="cHouse" data-ne="पुगेका घरधुरी">Households reached</label>
+            <input class="input num" id="cHouse" type="number" inputmode="numeric" min="1" value="38">
+          </div>
+          <div class="field">
+            <label for="cNote" data-ne="समापन टिप्पणी">Completion note</label>
+            <textarea class="input" id="cNote" style="min-height:4.5rem"></textarea>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+          <button class="btn" type="button" data-ne="समापन सुरक्षित गर्नुहोस्">Save completion</button>
+        </div>
+      </div>
+      <p class="alert is-ok" role="status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><strong data-ne="वितरण अद्यावधिक भयो।">Distribution updated.</strong></p>
+    </div>
+
+    <div class="stack" id="cancel">
+      <h2 class="h3">Before cancelling a distribution: confirm</h2>
+      <div class="dialog" role="dialog" aria-labelledby="dlgCancel">
+        <h3 class="h3" id="dlgCancel" data-ne="यो वितरण रद्द गर्ने?">Cancel this distribution?</h3>
+        <p style="margin-top:.75rem"><strong data-ne="१९ मंसिर २०८३ · उत्तरगया">5 Dec 2026 · Uttargaya</strong> · <span data-ne="वडाहरू: १, २">Wards: 1, 2</span></p>
+        <div class="dialog-actions">
+          <button class="btn btn-quiet" type="button" data-ne="बन्द गर्नुहोस्">Close</button>
+          <button class="btn btn-danger" type="button" data-ne="वितरण रद्द गर्नुहोस्">Cancel distribution</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">After filing, and a form that is not complete</h2>
+      <p class="alert is-ok" role="status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><strong data-ne="वितरण दर्ता भयो।">Distribution filed.</strong></p>
+      <p class="alert is-bad" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><strong data-ne="आवश्यक विवरण भर्नुहोस् र कम्तीमा एउटा वडा र सामान छान्नुहोस्।">Complete the required fields and select at least one ward and item.</strong></p>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">No distributions yet</h2>
+      <div class="empty">
+        <strong data-ne="अहिलेसम्म कुनै वितरण दर्ता छैन।">No distributions filed yet.</strong>
+        <div><a class="btn" href="#file"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="वितरण दर्ता गर्नुहोस्">File a distribution</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+</div>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

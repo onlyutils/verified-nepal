@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: write an article (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Title field: reads like the headline it will become, and wraps on a phone. */
+textarea.title-input { min-height: 3.5rem; field-sizing: content; resize: none; font-size: clamp(1.375rem, 2.6vw, 1.875rem); line-height: 1.3; font-weight: 700; }
+html[lang="ne"] textarea.title-input { line-height: 1.5; }
+/* Article blocks: ruled rows with the block type on the left and its tools on the right. */
+.blocks { border-bottom: 1px solid var(--line); }
+.blk { padding-top: .75rem; padding-bottom: 1.25rem; border-top: 1px solid var(--line); }
+.blk-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+.blk-head b { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.blk-tools { display: flex; gap: .25rem; }
+.blk > * + * { margin-top: .75rem; }
+.blk textarea.one { min-height: 2.75rem; font-size: 1.125rem; font-weight: 700; }
+.icon { min-width: 2.75rem; padding-left: 0; padding-right: 0; }
+.icon .up { transform: rotate(180deg); }
+/* File picker: the whole dashed box is the control. Built on .empty. */
+.drop { position: relative; display: block; cursor: pointer; }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop:hover { background: var(--paper); }
+.drop:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.drop .i { margin: 0 auto .5rem; width: 1.5rem; height: 1.5rem; color: var(--blue); }
+/* The browser's default checkbox margin makes the hidden input shorter than its 44px chip. */
+.chips input { margin: 0; }
+progress { display: block; width: 100%; height: .5rem; accent-color: var(--blue); }
+.reason { color: var(--red); max-width: 60ch; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="articles.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="लेखहरूमा फर्कनुहोस्">Back to articles</span></a>
+    <h1 data-ne="लेख लेख्नुहोस्">Write an article</h1>
+    <p class="lead" data-ne="तपाईंले लेखिरहेका ड्राफ्ट र पठाइएका लेखहरू यहाँ राखिन्छन्।">Drafts and submitted articles you are writing are kept here.</p>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <section aria-labelledby="mine-title">
+      <div class="panel-head">
+        <h2 class="h2" id="mine-title" data-ne="तपाईंका लेखहरू">Your articles</h2>
+        <a class="btn" href="#editor"><svg class="i"><use href="#i-plus"/></svg><span data-ne="नयाँ लेख">New article</span></a>
+      </div>
+      <p style="margin-bottom:.75rem"><span class="tag-example" data-ne="उदाहरण, वास्तविक लेख होइनन्">Examples, not real articles</span></p>
+      <ul class="rows">
+        <li class="row-split">
+          <div class="stack" style="--gap:.375rem">
+            <h3 class="row-title" data-ne="बाढीपछि गोरेटो बाटोको मर्मत">Repairing the foot trail after the flood</h3>
+            <p><span class="badge is-off" data-ne="ड्राफ्ट">Draft</span></p>
+          </div>
+          <div class="row-side">
+            <a class="btn btn-quiet btn-sm" href="#editor"><svg class="i"><use href="#i-edit"/></svg><span data-ne="सम्पादन">Edit</span></a>
+            <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-x"/></svg><span data-ne="मेटाउनुहोस्">Delete</span></button>
+          </div>
+        </li>
+        <li class="row-split">
+          <div class="stack" style="--gap:.375rem">
+            <h3 class="row-title" data-ne="हिमताल भनेको के हो, र किन निगरानी गरिन्छ">What a glacial lake is, and why it is watched</h3>
+            <p><span class="badge is-wait" data-ne="समीक्षामा">Pending</span></p>
+          </div>
+          <div class="row-side">
+            <a class="btn btn-quiet btn-sm" href="article.html" data-ne="हेर्नुहोस्">View</a>
+            <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-x"/></svg><span data-ne="मेटाउनुहोस्">Delete</span></button>
+          </div>
+        </li>
+        <li class="row-split">
+          <div class="stack" style="--gap:.375rem">
+            <h3 class="row-title" data-ne="विद्यालय फेरि खुलेको पहिलो दिन">The first day the school reopened</h3>
+            <p class="row-meta"><span class="badge is-ok" data-ne="प्रकाशित">Published</span><span class="num" data-ne="५२ हेराइ · ७ लाइक · २ सेयर">52 views · 7 likes · 2 shares</span></p>
+          </div>
+          <div class="row-side">
+            <a class="btn btn-quiet btn-sm" href="article.html" data-ne="हेर्नुहोस्">View</a>
+          </div>
+        </li>
+        <li class="row-split">
+          <div class="stack" style="--gap:.375rem">
+            <h3 class="row-title" data-ne="पहिरोपछिको पहिलो हप्ता">The first week after the landslide</h3>
+            <p><span class="badge is-bad" data-ne="अस्वीकृत">Rejected</span></p>
+            <p class="reason"><span lang="en"><strong>Reason from the moderator:</strong> The cover photo has no source. Say where the photo came from and send it again.</span><span lang="ne"><strong>मोडरेटरको कारण:</strong> मुख्य तस्वीरको स्रोत छैन। तस्वीर कहाँबाट आयो लेखेर फेरि पठाउनुहोस्।</span></p>
+          </div>
+          <div class="row-side">
+            <a class="btn btn-quiet btn-sm" href="#editor"><svg class="i"><use href="#i-edit"/></svg><span data-ne="सम्पादन">Edit</span></a>
+            <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-x"/></svg><span data-ne="मेटाउनुहोस्">Delete</span></button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="editor" aria-labelledby="editor-title" style="margin-top:clamp(2.5rem, 6vw, 4rem)">
+      <div class="panel-head">
+        <h2 class="h2" id="editor-title" data-ne="सम्पादन">Edit</h2>
+        <p class="row-meta" role="status"><span class="badge is-off" data-ne="ड्राफ्ट">Draft</span><span data-ne="सेभ भयो · अन्तिम सेभ: १२ मंसिर २०८३, १४:०५">Saved · Last saved: 28 Nov 2026, 14:05</span></p>
+      </div>
+
+      <form class="split split-aside">
+        <div class="stack" style="--gap:1.75rem">
+          <div class="field">
+            <label for="a-title" data-ne="शीर्षक">Title</label>
+            <textarea class="input title-input" id="a-title" rows="1" maxlength="200" placeholder="Give your article a clear title" data-ne-placeholder="लेखको स्पष्ट शीर्षक लेख्नुहोस्" data-ne="बाढीपछि गोरेटो बाटोको मर्मत">Repairing the foot trail after the flood</textarea>
+          </div>
+
+          <div class="stack" style="--gap:.75rem">
+            <div class="panel-head" style="margin-bottom:0">
+              <h3 class="h3" data-ne="मुख्य तस्वीर">Cover image</h3>
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-image"/></svg><span data-ne="तस्वीर बदल्नुहोस्">Change image</span></button>
+            </div>
+            <div class="ph" data-ne="कभर तस्बिर: बगेको बाटो">Cover photo: the washed-out trail</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="a-cover-source" data-ne="मुख्य तस्वीरको स्रोत">Cover source</label>
+                <input class="input" id="a-cover-source" maxlength="200" value="Sita R." required>
+              </div>
+              <div class="field">
+                <label for="a-cover-caption"><span lang="en">Cover caption <span class="opt">optional</span></span><span lang="ne">मुख्य तस्वीरको क्याप्सन <span class="opt">वैकल्पिक</span></span></label>
+                <input class="input" id="a-cover-caption" maxlength="300">
+              </div>
+            </div>
+          </div>
+
+          <ol class="blocks">
+            <li class="blk">
+              <div class="blk-head">
+                <b data-ne="अनुच्छेद">Paragraph</b>
+                <div class="blk-tools">
+                  <button class="btn btn-quiet btn-sm icon" type="button" disabled><svg class="i up"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक माथि सार्नुहोस्">Move block up</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक तल सार्नुहोस्">Move block down</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-x"/></svg><span class="sr-only" data-ne="ब्लक मेटाउनुहोस्">Delete block</span></button>
+                </div>
+              </div>
+              <textarea class="input" rows="4" maxlength="5000" aria-label="Paragraph" placeholder="Start writing…" data-ne-placeholder="लेख्न सुरु गर्नुहोस्…" data-ne="बाढीले माथिल्लो गाउँ र विद्यालय बीचको गोरेटो बाटोको एक भाग बगायो। मर्मत नभएसम्म केटाकेटी डाँडाको लामो बाटो हिँड्छन्।">The flood washed away a stretch of the foot trail between the upper village and the school. Until it is repaired, children walk a longer way along the ridge.</textarea>
+            </li>
+            <li class="blk">
+              <div class="blk-head">
+                <b data-ne="उपशीर्षक">Heading</b>
+                <div class="blk-tools">
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i up"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक माथि सार्नुहोस्">Move block up</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक तल सार्नुहोस्">Move block down</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-x"/></svg><span class="sr-only" data-ne="ब्लक मेटाउनुहोस्">Delete block</span></button>
+                </div>
+              </div>
+              <textarea class="input one" rows="1" maxlength="5000" aria-label="Heading" placeholder="Section heading" data-ne-placeholder="खण्डको उपशीर्षक" data-ne="मर्मतका लागि के चाहिन्छ">What the repair needs</textarea>
+            </li>
+            <li class="blk">
+              <div class="blk-head">
+                <b data-ne="तस्वीर">Image</b>
+                <div class="blk-tools">
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i up"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक माथि सार्नुहोस्">Move block up</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक तल सार्नुहोस्">Move block down</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-x"/></svg><span class="sr-only" data-ne="ब्लक मेटाउनुहोस्">Delete block</span></button>
+                </div>
+              </div>
+              <div class="ph" data-ne="तस्बिर: पर्खाल लगाउँदै">Photo: building the wall</div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="b3-source" data-ne="स्रोत">Source</label>
+                  <input class="input" id="b3-source" maxlength="200" value="Sita R." required>
+                </div>
+                <div class="field">
+                  <label for="b3-caption"><span lang="en">Caption <span class="opt">optional</span></span><span lang="ne">क्याप्सन <span class="opt">वैकल्पिक</span></span></label>
+                  <input class="input" id="b3-caption" maxlength="300">
+                </div>
+              </div>
+            </li>
+            <li class="blk">
+              <div class="blk-head">
+                <b data-ne="भिडियो">Video</b>
+                <div class="blk-tools">
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i up"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक माथि सार्नुहोस्">Move block up</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button" disabled><svg class="i"><use href="#i-down"/></svg><span class="sr-only" data-ne="ब्लक तल सार्नुहोस्">Move block down</span></button>
+                  <button class="btn btn-quiet btn-sm icon" type="button"><svg class="i"><use href="#i-x"/></svg><span class="sr-only" data-ne="ब्लक मेटाउनुहोस्">Delete block</span></button>
+                </div>
+              </div>
+              <label class="empty drop">
+                <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>
+                <strong data-ne="भिडियो">Video</strong>
+                <span data-ne="MP4 वा WebM १०० MB सम्म">MP4 or WebM up to 100 MB</span>
+                <input type="file" accept="video/mp4,video/webm" aria-label="Video">
+              </label>
+              <div class="field-row">
+                <div class="field">
+                  <label for="b4-source" data-ne="स्रोत">Source</label>
+                  <input class="input" id="b4-source" maxlength="200" aria-invalid="true" aria-describedby="b4-source-err" required>
+                  <p class="err" id="b4-source-err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="स्रोत आवश्यक छ">Source is required</span></p>
+                </div>
+                <div class="field">
+                  <label for="b4-caption"><span lang="en">Caption <span class="opt">optional</span></span><span lang="ne">क्याप्सन <span class="opt">वैकल्पिक</span></span></label>
+                  <input class="input" id="b4-caption" maxlength="300">
+                </div>
+              </div>
+            </li>
+          </ol>
+
+          <div>
+            <h3 class="h3" data-ne="ब्लक थप्नुहोस्">Add block</h3>
+            <div class="cluster" style="margin-top:.625rem;--gap:.5rem">
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-ne="अनुच्छेद">Paragraph</span></button>
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-ne="उपशीर्षक">Heading</span></button>
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-ne="उद्धरण">Quote</span></button>
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-ne="तस्वीर">Image</span></button>
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-ne="भिडियो">Video</span></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel panel-paper sticky stack" style="--gap:1.125rem">
+          <div class="field">
+            <label for="a-name" data-ne="देखाउने नाम">Display name</label>
+            <input class="input" id="a-name" value="Sita R." placeholder="How should readers know you?" data-ne-placeholder="पाठकले तपाईंलाई कसरी चिन्ने?">
+          </div>
+          <div class="field">
+            <label for="a-place"><span lang="en">Place <span class="opt">optional</span></span><span lang="ne">स्थान <span class="opt">वैकल्पिक</span></span></label>
+            <input class="input" id="a-place">
+          </div>
+          <div class="field">
+            <span class="label" id="lang-label" data-ne="भाषा">Language</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lang-label" style="background:var(--bg)">
+              <label><input type="radio" name="a-lang" checked><span data-ne="नेपाली">Nepali</span></label>
+              <label><input type="radio" name="a-lang"><span data-ne="अङ्ग्रेजी">English</span></label>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend class="label" data-ne="ट्यागहरू">Tags</legend>
+            <div class="chips" style="clear:both">
+              <label style="background:var(--bg)"><input type="checkbox"><span data-ne="जलवायु">Climate</span></label>
+              <label style="background:var(--bg)"><input type="checkbox"><span data-ne="हिमाल">Mountains</span></label>
+              <label><input type="checkbox" checked><span data-ne="बाढी">Floods</span></label>
+              <label style="background:var(--bg)"><input type="checkbox"><span data-ne="पहिरो">Landslides</span></label>
+              <label style="background:var(--bg)"><input type="checkbox"><span data-ne="हिमनदी">Glaciers</span></label>
+              <label><input type="checkbox" checked><span data-ne="समुदाय">Community</span></label>
+              <label style="background:var(--bg)"><input type="checkbox"><span data-ne="कथा">Story</span></label>
+            </div>
+            <p class="hint" data-ne="३ वटासम्म छान्नुहोस्">Choose up to 3</p>
+          </fieldset>
+          <div class="stack" style="--gap:.5rem;padding-top:.5rem">
+            <button class="btn btn-lg btn-block" type="button"><span data-ne="समीक्षाका लागि पठाउनुहोस्">Submit for review</span><svg class="i i-go"><use href="#i-arrow"/></svg></button>
+            <button class="btn btn-quiet btn-block" type="button" data-ne="पूर्वावलोकन">Preview</button>
+          </div>
+        </aside>
+      </form>
+    </section>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">Signed out: the page is replaced by this</h2>
+        <div class="panel panel-blue" style="margin-top:.75rem">
+          <h3 class="h2" data-ne="लेख लेख्न साइन इन गर्नुहोस्">Sign in to write an article</h3>
+          <p style="margin-top:.5rem" data-ne="ड्राफ्ट सेभ गर्न, पछि फर्किन र समीक्षा लागि लेख पठाउन Google बाट साइन इन गर्नुहोस्।">Sign in with Google to save drafts, return later and submit your article for review.</p>
+          <div class="form-actions" style="margin-top:1.25rem">
+            <a class="btn" href="sign-in.html"><svg class="i"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <a class="link" href="index.html" data-ne="गृहपृष्ठमा जानुहोस्">Go to home page</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">No articles started</h2>
+        <div class="empty" style="margin-top:.75rem">
+          <strong data-ne="तपाईंले अहिलेसम्म कुनै लेख सुरु गर्नुभएको छैन।">You have not started any articles yet.</strong>
+          <button class="btn" type="button"><svg class="i"><use href="#i-plus"/></svg><span data-ne="नयाँ लेख">New article</span></button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Cover not chosen yet, then uploading, then failed</h2>
+        <div class="stack" style="margin-top:.75rem">
+          <label class="empty drop">
+            <svg class="i" aria-hidden="true"><use href="#i-image"/></svg>
+            <strong data-ne="तस्वीर यहाँ राख्नुहोस् वा फाइल छान्नुहोस्">Drop an image here, or choose a file</strong>
+            <span data-ne="JPEG, PNG वा WebP १० MB सम्म">JPEG, PNG or WebP up to 10 MB</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="Cover image">
+          </label>
+          <progress max="100" value="60" aria-label="Cover image"></progress>
+          <p class="err" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="अपलोड असफल भयो।">Upload failed.</span></p>
+          <p><button class="btn btn-quiet btn-sm" type="button" data-ne="फेरि अपलोड गर्नुहोस्">Retry upload</button></p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Saving, and save failed</h2>
+        <p class="muted" role="status" style="margin-top:.75rem" data-ne="सेभ हुँदैछ…">Saving…</p>
+        <p role="status" style="margin-top:.25rem;color:var(--red);font-weight:600" data-ne="सेभ भएन — फेरि प्रयास हुँदैछ">Not saved: retrying</p>
+      </div>
+
+      <div>
+        <h2 class="h3">Submit pressed with things missing</h2>
+        <div class="alert is-bad" style="margin-top:.75rem" role="alert">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="अझै आवश्यक">Still needed</strong></p>
+          <ul style="grid-column:2;list-style:disc;padding-left:1.25rem;color:var(--ink)">
+            <li data-ne="मुख्य तस्वीरको स्रोत">a cover source</li>
+            <li data-ne="मिडिया ब्लक ४ को स्रोत">a source for media block 4</li>
+            <li data-ne="१–३ ट्याग">1–3 tags</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Sent for review, or published: read only</h2>
+        <div class="alert is-info" style="margin-top:.75rem">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          <p data-ne="यो लेख समीक्षा हुँदैछ वा प्रकाशित छ। यो स्थितिमा सम्पादन गर्न मिल्दैन।">This article is under review or published. Editing is unavailable while it has this status.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Changed on another device</h2>
+        <div class="alert is-wait" style="margin-top:.75rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne="यो लेख अर्को ठाउँमा परिवर्तन भयो। पछिल्लो संस्करण लोड गरिएको छ।">This article changed elsewhere. The latest version has been loaded.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Delete, asked first</h2>
+        <div class="dialog" role="alertdialog" aria-labelledby="del-title" style="margin-top:.75rem">
+          <h3 class="h3" id="del-title" data-ne="यो लेख मेटाउने? यो फिर्ता गर्न सकिँदैन।">Delete this article? This cannot be undone.</h3>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+            <button class="btn btn-danger" type="button" data-ne="मेटाउनुहोस्">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

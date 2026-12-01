@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: Desk, print claim list and paper sync (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Desk: the work surface is paper-coloured, so tables need a white ground. */
+.app-main .table-wrap { background: var(--bg); }
+/* The A4 claim sheet, drawn to scale. On a phone it scrolls sideways inside its frame, like the paper it is. */
+.app-main .sheet-frame { padding: 1rem; background: var(--chip); }
+.sheet { display: flex; flex-direction: column; width: 42rem; aspect-ratio: 210 / 297; margin: 0 auto; padding: 2.5rem 2.25rem 1.75rem; background: var(--bg); border: 1px solid var(--line); font-size: .875rem; line-height: 1.4; }
+.sheet-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: .625rem; border-bottom: 2px solid var(--ink); }
+.sheet-head h3 { font-size: 1.25rem; line-height: 1.3; }
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet th, .sheet td { padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--faint); text-align: start; vertical-align: middle; }
+.sheet th { font-size: .75rem; font-weight: 600; color: var(--muted); }
+.sheet .code { font-size: 1rem; }
+.tick { display: block; width: 1.25rem; height: 1.25rem; border: 1.5px solid var(--ink); }
+.qr { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 1px dashed var(--muted); font-size: .6875rem; color: var(--muted); }
+.sign { display: block; width: 9rem; height: 2.25rem; border-bottom: 1px solid var(--ink); }
+.sheet-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: .625rem; border-top: 1px solid var(--faint); font-size: .75rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="skip" href="#main"><span lang="en">Skip to main content</span><span lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+  <header class="app-top">
+    <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="verifiedNepal" width="32" height="32"><span data-ne="डेस्क">Desk</span></a>
+    <span class="badge is-info" data-ne="क्षेत्र: रसुवा, नुवाकोट">Scope: Rasuwa, Nuwakot</span>
+    <a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a>
+    <div class="tools">
+      <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+      <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+      <span class="cluster small" style="--gap:.375rem"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Maya T.</span>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Desk">
+      <span class="group" data-ne="केसहरू">Cases</span>
+      <a href="desk.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="क्यु">Queue</span><span class="num small muted" data-ne="४">4</span></a>
+      <a href="desk-flags.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="फ्ल्याग">Flags</span><span class="num small muted" data-ne="३">3</span></a>
+      <span class="group" data-ne="कागज र बोर्ड">Paper & boards</span>
+      <a href="desk-boards.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="प्रकाशित बोर्ड">Published boards</span></a>
+      <a href="desk-print.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट र कागज सिंक">Print and paper sync</span></a>
+      <span class="group" data-ne="प्रकाशन">Publish</span>
+      <a href="desk-review.html"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span data-ne="समीक्षा">Review</span><span class="num small muted" data-ne="६">6</span></a>
+      <span class="group" data-ne="राहत कार्य">Relief work</span>
+      <a href="desk-orgs.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्थाहरू">Organizations</span><span class="num small muted" data-ne="२">2</span></a>
+      <span class="group" data-ne="प्रशासन">Admin</span>
+      <a href="desk-admin.html"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रशासक">Admin</span></a>
+    </nav>
+    <main class="app-main" id="main">
+      <div class="page-head-row">
+        <div>
+          <h1 data-ne="प्रिन्ट दाबी सूची — कागज तयार पाना">Print claim list — paper-ready sheet</h1>
+          <p class="muted" data-ne="इन्टरनेट नभएको मैदानी वितरणका लागि कागज तयार दाबी पाना बनाउन जिल्ला र वडा छान्नुहोस्।">Pick a district and ward to render a paper-ready claim sheet for field distribution where there's no internet.</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-quiet btn-sm" type="button" data-ne="ताजा गर्नुहोस्">Refresh</button></div>
+      </div>
+
+      <form class="filters" style="margin-bottom:0" onsubmit="return false">
+        <div class="field">
+          <label for="print-district" data-ne="जिल्ला">District</label>
+          <select class="input" id="print-district"><option data-ne="रसुवा">Rasuwa</option><option data-ne="नुवाकोट">Nuwakot</option></select>
+        </div>
+        <div class="field">
+          <label for="print-ward" data-ne="वडा">Ward</label>
+          <select class="input" id="print-ward"><option data-ne="वडा १">Ward 1</option><option data-ne="वडा २">Ward 2</option><option data-ne="वडा ३">Ward 3</option><option selected data-ne="वडा ४">Ward 4</option><option data-ne="वडा ५">Ward 5</option><option data-ne="वडा ६">Ward 6</option></select>
+        </div>
+        <button class="btn btn-quiet" type="button" data-ne="सूची लोड गर्नुहोस्">Load list</button>
+        <button class="btn" type="button" onclick="window.print()"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="यो पाना प्रिन्ट गर्नुहोस्">Print this sheet</span></button>
+      </form>
+
+      <div class="alert is-wait"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="यो पानाको कोड जसले देखाउँछ, सहयोग उसैले पाउँछ। छापिएको पाना उल्टो पारेर बोक्नुहोस्। सार्वजनिक सूचना पाटीका लागि फोटोकपी गर्दा QR र कोडको स्तम्भ खाली राख्नुहोस्। दाबी कोड सार्वजनिक ठाउँमा ठूलो स्वरले नपढ्नुहोस्।">Whoever shows a code on this sheet collects the aid. Carry printed sheets face-down. When you photocopy a sheet for a public noticeboard, leave the QR and code columns blank. Never read a claim code aloud in a public place.</p></div>
+
+      <div>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <div class="table-wrap sheet-frame" style="margin-top:.75rem" tabindex="0" role="region" aria-label="Claim sheet">
+          <div class="sheet">
+            <div class="sheet-head">
+              <div>
+                <h2 class="h3" data-ne="रसुवा · वडा ४">Rasuwa · Ward 4</h2>
+                <p data-ne="दाबी पाना">Claim sheet</p>
+              </div>
+              <p>verifiedNepal</p>
+            </div>
+            <table>
+              <thead><tr><th><span class="sr-only" data-ne="दिइयो">Given</span></th><th data-ne="नाम">Name</th><th data-ne="श्रेणी">Category</th><th data-ne="दाबी कोड">Claim code</th><th>QR</th><th data-ne="हस्ताक्षर">Signature</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tick"></span></td><td><strong>Sita R.</strong></td><td data-ne="सामग्री">Goods</td><td><span class="code">AB2D4FGH</span></td><td><span class="qr">QR</span></td><td><span class="sign"></span></td></tr>
+                <tr><td><span class="tick"></span></td><td><strong>Dawa L.</strong></td><td data-ne="आवास">Shelter</td><td><span class="code">JK3L9MNP</span></td><td><span class="qr">QR</span></td><td><span class="sign"></span></td></tr>
+                <tr><td><span class="tick"></span></td><td><strong>Kamala B.</strong></td><td data-ne="स्वास्थ्य">Medical</td><td><span class="code">QR5T7VWX</span></td><td><span class="qr">QR</span></td><td><span class="sign"></span></td></tr>
+                <tr><td><span class="tick"></span></td><td><strong>Pasang T.</strong></td><td data-ne="सामग्री">Goods</td><td><span class="code">CD6F8HJK</span></td><td><span class="qr">QR</span></td><td><span class="sign"></span></td></tr>
+                <tr><td><span class="tick"></span></td><td><strong>Mina G.</strong></td><td data-ne="सामग्री">Goods</td><td><span class="code">LM2N4PQR</span></td><td><span class="qr">QR</span></td><td><span class="sign"></span></td></tr>
+                <tr><td><span class="tick"></span></td><td><strong>Bir B.</strong></td><td data-ne="यातायात">Transport</td><td><span class="code">ST3V5XYZ</span></td><td><span class="qr">QR</span></td><td><span class="sign"></span></td></tr>
+              </tbody>
+            </table>
+            <div class="sheet-foot">
+              <p data-ne="हरेक कोड एक पटक मात्र चल्छ। यो पाना उल्टो पारेर राख्नुहोस्।">Each code works once. Keep this sheet face-down.</p>
+              <p data-ne="पाना १ / १">Page 1 of 1</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="stack" id="sync" aria-labelledby="sync-h">
+        <h2 class="h2" id="sync-h" data-ne="कागज सिंक — रिडिम भएका कोडहरू">Paper sync — enter redeemed codes</h2>
+        <p class="muted row-text" data-ne="कागजी पानाबाट अफलाइन रिडिम भइसकेका कोडहरू पछि मिलाउनुहोस् — एक–एक लाइनमा कोड राखेर सबैलाई एकैचोटि रिडिम चिन्ह लगाउनुहोस्। एउटै कोडका लागि बोर्डमा भएको रिडिम बटन प्रयोग गर्नुहोस्।">Catch up codes that were redeemed offline off a paper sheet: paste one code per line to mark them all redeemed at once. For a single code, use the Redeem button on Boards instead.</p>
+        <div class="split split-even">
+          <form class="panel stack" onsubmit="return false">
+            <div class="field">
+              <label for="sync-codes" data-ne="दाबी कोड">Claim code</label>
+              <p class="hint" style="margin:0 0 .5rem" data-ne="प्रति लाइन एउटा कोड लेख्नुहोस् (खाली ठाउँपछि नोट थप्न सकिन्छ)। यी प्रिन्टेड पानाबाट अफलाइन रिडिम गरिएको हो।">Type one code per line (optionally add a note after a space). These were redeemed offline from the printed sheet.</p>
+              <textarea class="input input-code" id="sync-codes" rows="8" spellcheck="false" placeholder="e.g.&#10;AB2D4FGH&#10;JK3L9MNP note about distribution" data-ne-placeholder="उदा.&#10;AB2D4FGH&#10;JK3L9MNP वितरण नोट">AB2D4FGH
+JK3L9MNP
+QR5T7VWX
+ZZ9Z9ZZZ</textarea>
+              <p class="hint" data-ne="एक पटकमा बढीमा २०० कोड मात्र राख्नुहोस्।">Enter at most 200 codes at a time.</p>
+            </div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+            <div class="form-actions"><button class="btn" type="button" data-ne="सिंक गर्नुहोस्">Sync</button></div>
+          </form>
+          <div class="stack" role="status">
+            <div class="cluster"><h3 class="h3" data-ne="नतिजा">Results</h3><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+            <dl class="tally">
+              <div><dt data-ne="रिडिम भयो">Redeemed</dt><dd data-ne="२">2</dd></div>
+              <div><dt data-ne="पहिले नै रिडिम गरिएको">Already redeemed</dt><dd data-ne="१">1</dd></div>
+              <div><dt data-ne="अज्ञात कोड">Unknown code</dt><dd data-ne="१">1</dd></div>
+            </dl>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th data-ne="दाबी कोड">Claim code</th><th data-ne="नतिजा">Result</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="code">AB2D4FGH</span></td><td><span class="badge is-ok" data-ne="रिडिम भयो">Redeemed</span></td></tr>
+                  <tr><td><span class="code">JK3L9MNP</span></td><td><span class="badge is-ok" data-ne="रिडिम भयो">Redeemed</span></td></tr>
+                  <tr><td><span class="code">QR5T7VWX</span></td><td><span class="badge is-wait" data-ne="पहिले नै रिडिम गरिएको">Already redeemed</span></td></tr>
+                  <tr><td><span class="code">ZZ9Z9ZZZ</span></td><td><span class="badge is-bad" data-ne="अज्ञात कोड">Unknown code</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note" data-ne="नमुना: यस पृष्ठका अन्य अवस्था">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3" data-ne="यस वडामा दाबी छैन">No claims in this ward</h2>
+        <div class="empty"><strong data-ne="यस वडामा प्रकाशित वा मिलान भएका आवश्यकताका लागि कुनै दाबी छैन।">No claims in this ward for published or matched needs.</strong></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="सूची लोड भएन">The list did not load</h2>
+        <div class="alert is-bad"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="प्रिन्ट सूची लोड हुन सकेन।">Could not load print list.</p></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="केही नलेखी सिंक">Sync with nothing entered</h2>
+        <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="कम्तीमा एउटा कोड लेख्नुहोस्।">Enter at least one code.</span></p>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="२०० भन्दा बढी कोडसहित सिंक">Sync with more than 200 codes</h2>
+        <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="एक पटकमा बढीमा २०० कोड मात्र राख्नुहोस्।">Enter at most 200 codes at a time.</span></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

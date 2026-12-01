@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: Desk, review (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Desk: most values in these lists are 44px phone links, so key-value rows are centred and tighter than the shared .kv. */
+.app-main .kv > div { align-items: center; min-height: 2.75rem; padding-top: .25rem; padding-bottom: .25rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="skip" href="#main"><span lang="en">Skip to main content</span><span lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+  <header class="app-top">
+    <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="verifiedNepal" width="32" height="32"><span data-ne="डेस्क">Desk</span></a>
+    <span class="badge is-info" data-ne="क्षेत्र: रसुवा, नुवाकोट">Scope: Rasuwa, Nuwakot</span>
+    <a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a>
+    <div class="tools">
+      <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+      <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+      <span class="cluster small" style="--gap:.375rem"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Maya T.</span>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Desk">
+      <span class="group" data-ne="केसहरू">Cases</span>
+      <a href="desk.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="क्यु">Queue</span><span class="num small muted" data-ne="४">4</span></a>
+      <a href="desk-flags.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="फ्ल्याग">Flags</span><span class="num small muted" data-ne="३">3</span></a>
+      <span class="group" data-ne="कागज र बोर्ड">Paper & boards</span>
+      <a href="desk-boards.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="प्रकाशित बोर्ड">Published boards</span></a>
+      <a href="desk-print.html"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट र कागज सिंक">Print and paper sync</span></a>
+      <span class="group" data-ne="प्रकाशन">Publish</span>
+      <a href="desk-review.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span data-ne="समीक्षा">Review</span><span class="num small muted" data-ne="६">6</span></a>
+      <span class="group" data-ne="राहत कार्य">Relief work</span>
+      <a href="desk-orgs.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्थाहरू">Organizations</span><span class="num small muted" data-ne="२">2</span></a>
+      <span class="group" data-ne="प्रशासन">Admin</span>
+      <a href="desk-admin.html"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रशासक">Admin</span></a>
+    </nav>
+    <main class="app-main" id="main">
+      <div class="page-head-row">
+        <div>
+          <h1 data-ne="समीक्षा">Review</h1>
+          
+        </div>
+        <div class="page-actions"><button class="btn btn-quiet btn-sm" type="button" data-ne="ताजा गर्नुहोस्">Refresh</button></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Review">
+        <button role="tab" type="button" id="tab-projects" aria-controls="panel-projects" aria-selected="true"><span data-ne="परियोजनाहरू">Projects</span><span class="num" data-ne="२">2</span></button>
+        <button role="tab" type="button" id="tab-articles" aria-controls="panel-articles" aria-selected="false"><span data-ne="लेख">Articles</span><span class="num" data-ne="१">1</span></button>
+        <button role="tab" type="button" id="tab-stories" aria-controls="panel-stories" aria-selected="false"><span data-ne="कथा">Stories</span><span class="num" data-ne="२">2</span></button>
+        <button role="tab" type="button" id="tab-posters" aria-controls="panel-posters" aria-selected="false"><span data-ne="पोस्टरहरू">Posters</span><span class="num" data-ne="१">1</span></button>
+        <button role="tab" type="button" id="tab-disasters" aria-controls="panel-disasters" aria-selected="false"><span data-ne="विपद्">Disasters</span></button>
+      </div>
+
+      <div class="tabpanel stack" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects">
+        <div>
+          <h2 class="h3" data-ne="परियोजना मोडरेसन — पुरानो पहिले">Project moderation — oldest first</h2>
+          <p class="muted row-text" data-ne="परियोजना समितिहरू जाँच्नुहोस् र फोनबाट प्रमाणीकरणपछि मात्र प्रकाशित गर्नुहोस्।">Review project committees and publish only after the verification call.</p>
+        </div>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title" data-ne="विद्यालय जाने बाटो मर्मत, वडा ५">Trail repair to the school, Ward 5</h3>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+              <span class="badge is-off" data-ne="अप्रमाणित">Not verified</span>
+            </div>
+            <p class="row-meta" data-ne="रसुवा · वडा ५ · २ दिन पहिले">Rasuwa · Ward 5 · 2 days ago</p>
+            <p class="row-text" data-ne="पहिरोले चालीस जना बालबालिका विद्यालय जाने गोरेटो बाटो काटेको छ। समितिले ३०० मिटर ढुङ्गाको सिँढी र टेवा पर्खाल फेरि बनाउनेछ।">The landslide cut the footpath that forty children use to reach school. The committee will rebuild 300 metres of stone steps and a retaining wall.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="प्रकार">Type</dt><dd><span data-ne="बाटो">Trail</span></dd></div>
+              <div><dt data-ne="अनुमानित लागत">Estimated cost</dt><dd><span class="num" data-ne="रु ४,५०,०००">NPR 4,50,000</span></dd></div>
+              <div><dt data-ne="स्थान">Location</dt><dd><span data-ne="तल्लो बस्ती र विद्यालयको बीचमा">Between the lower settlement and the school</span></dd></div>
+              <div><dt data-ne="गोप्य समिति सम्पर्क (सम्पादकलाई मात्र)">Private committee contact (moderators only)</dt><dd><span lang="en">Example trail users' committee · Lhakpa T.</span><span lang="ne">उदाहरण बाटो उपभोक्ता समिति · Lhakpa T.</span><br><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem">
+              <button class="btn" type="button" data-ne="समिति प्रमाणित गर्नुहोस्">Verify committee</button>
+              <button class="btn" type="button" disabled data-ne="प्रकाशित गर्नुहोस्">Publish</button>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="सम्पादन गर्नुहोस्">Edit</span></button>
+              <button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button>
+            </div>
+            <p class="hint" data-ne="प्रकाशनका लागि समिति प्रमाणित हुनुपर्छ">Publish requires committee to be verified</p>
+          </li>
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title" data-ne="खानेपानी पाइप मर्मत, वडा २">Drinking water pipe repair, Ward 2</h3>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+              <span class="badge is-ok" data-ne="प्रमाणित">Verified</span>
+            </div>
+            <p class="row-meta" data-ne="रसुवा · वडा २ · ४ दिन पहिले">Rasuwa · Ward 2 · 4 days ago</p>
+            <p class="row-text" data-ne="बाढीले मुहानबाट आउने पाइप भाँचेको छ। साठी घरपरिवारले अहिले खोलाबाट पानी बोक्छन्।">The flood broke the pipe from the spring. Sixty households now carry water from the river.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="प्रकार">Type</dt><dd><span data-ne="पानी">Water</span></dd></div>
+              <div><dt data-ne="अनुमानित लागत">Estimated cost</dt><dd><span class="num" data-ne="रु २,८०,०००">NPR 2,80,000</span></dd></div>
+              <div><dt data-ne="स्थान">Location</dt><dd><span data-ne="मुहानदेखि माथिल्लो बस्तीसम्म">From the spring to the upper settlement</span></dd></div>
+              <div><dt data-ne="गोप्य समिति सम्पर्क (सम्पादकलाई मात्र)">Private committee contact (moderators only)</dt><dd><span lang="en">Example water users' committee · Nima S.</span><span lang="ne">उदाहरण खानेपानी उपभोक्ता समिति · Nima S.</span><br><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem">
+              <button class="btn" type="button" data-ne="प्रकाशित गर्नुहोस्">Publish</button>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="सम्पादन गर्नुहोस्">Edit</span></button>
+              <button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="tabpanel stack" role="tabpanel" id="panel-articles" aria-labelledby="tab-articles" hidden>
+        <div>
+          <h2 class="h3" data-ne="लेख सम्पादन — पुरानो पहिले">Article moderation — oldest first</h2>
+          <p class="muted row-text" data-ne="सामुदायिक लेख सार्वजनिक हुनुअघि जाँच्नुहोस्।">Review community articles before they appear publicly.</p>
+        </div>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title" data-ne="बाढीपछि हाम्रो वडाले एउटा ट्र्याक्टर कसरी बाँड्यो">How our ward shared one tractor after the flood</h3>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="लेखक Nima S. · धुन्चे · हिजो · बाढी, समुदाय">By Nima S. · Dhunche · yesterday · Floods, Community</p>
+            <div class="panel stack" style="--gap:.375rem;max-width:44rem">
+              <h4 class="small muted" data-ne="सार्वजनिक विवरण">Public body</h4>
+              <p class="clamp-3" data-ne="चल्ने ट्र्याक्टर एउटै थियो, र बालुवाले खेत पुरिएका परिवार एघार। हामीले विद्यालयको भित्तामा नाम लेख्यौं र चिट्ठा हालेर पालो मिलायौं, ताकि धनीले आफ्ना साथीलाई पहिले छान्यो भनेर कसैले भन्न नपाओस्।">There was one tractor that still worked, and eleven families with fields under sand. We wrote the names on the school wall and agreed the order by drawing lots, so nobody could say the owner chose his friends first.</p>
+            </div>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="निजी (मोडरेटरलाई मात्र)">Private (moderators only)</dt><dd>nima@example.com<br><span class="small muted" data-ne="कहिल्यै सार्वजनिक हुँदैन। सम्पादकले फलोअप गर्न मात्र प्रयोग गर्नुहुन्छ।">Never public. Used only if a moderator needs to follow up.</span></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="प्रकाशित गर्नुहोस्">Publish</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="tabpanel stack" role="tabpanel" id="panel-stories" aria-labelledby="tab-stories" hidden>
+        <div>
+          <h2 class="h3" data-ne="कथा सम्पादन — पुरानो पहिले">Story moderation — oldest first</h2>
+          <p class="muted row-text" data-ne="सहयोग पाएका वा दिएका मानिसका फोटो वा भिडियो कथा।">Photo or video stories from people who received or gave help.</p>
+        </div>
+        <div class="alert is-wait"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="बालबालिकाको अनुहार, परिचयपत्र र लाभग्राही चिनिने कुरा जाँच्नुहोस्।">Check for faces of children, ID documents and anything that identifies a beneficiary.</p></div>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title">Dawa L.</h3>
+              <span class="tag" data-ne="सहयोग पाएको">Received help</span>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="५ घण्टा पहिले · dawa@example.com">5 hours ago · dawa@example.com</p>
+            <div class="ph" style="max-width:16rem" data-ne="कथाको फोटो">Story photo</div>
+            <p class="row-text" data-ne="तेस्रो दिन कम्बल हामीकहाँ आइपुग्यो। उकालो बोकेर ल्याउने सबैलाई धन्यवाद।">The blankets reached us on the third day. Thank you to the people who carried them up the hill.</p>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="प्रकाशित गर्नुहोस्">Publish</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+          </li>
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title">Pemba S.</h3>
+              <span class="tag" data-ne="सहयोग गरेको">Gave help</span>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="हिजो · pemba@example.com">yesterday · pemba@example.com</p>
+            <div class="ph" style="max-width:16rem" data-ne="कथाको भिडियो">Story video</div>
+            <p class="row-text" data-ne="आज चामल र त्रिपाल लिएर धुन्चे दुई पटक गइयो। पहिलो पुलसम्म बाटो खुला छ।">Two trips to Dhunche today with rice and tarpaulins. The road is open until the first bridge.</p>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="प्रकाशित गर्नुहोस्">Publish</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="tabpanel stack" role="tabpanel" id="panel-posters" aria-labelledby="tab-posters" hidden>
+        <div>
+          <h2 class="h3" data-ne="पोस्टर सम्पादन — पुरानो पहिले">Poster moderation — oldest first</h2>
+          <p class="muted row-text" data-ne="हराएका व्यक्तिको पोस्टर सार्वजनिक हुनुअघि फोटो र विवरण जाँच्नुहोस्। सम्पर्क विवरण मोडरेटरलाई मात्र देखिन्छ।">Verify the photo and details before a missing-person poster becomes public. Contact details are visible to moderators only.</p>
+        </div>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title">Mingma S.</h3>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="रसुवा · ४ घण्टा पहिले">Rasuwa · 4 hours ago</p>
+            <div class="ph ph-tall" style="max-width:10rem" data-ne="पोस्टरको फोटो">Poster photo</div>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="उमेर">Age</dt><dd><span class="num" data-ne="६२">62</span></dd></div>
+              <div><dt data-ne="अन्तिम पटक देखिएको">Last seen</dt><dd><span data-ne="स्याफ्रुबेसी · ३ दिन पहिले">Syaphrubesi · 3 days ago</span></dd></div>
+              <div><dt data-ne="सम्पर्क">Contact</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+            </dl>
+            <div class="alert is-wait"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="सम्भावित दोहोरिएको: उही नाम र जिल्ला।">Possible duplicate: same name and district.</p></div>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="प्रकाशित गर्नुहोस्">Publish</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+          </li>
+        </ul>
+      </div>
+      <div class="tabpanel stack" role="tabpanel" id="panel-disasters" aria-labelledby="tab-disasters" hidden>
+        <div>
+          <h2 class="h3" data-ne="विपद् प्रतिवेदनहरू">Disaster reports</h2>
+          <p class="muted row-text" data-ne="प्रतिवेदन गरिएका विपद्हरू स्वीकृत, अस्वीकृत वा अभिलेख गर्नुहोस्। आवश्यकता फारममा प्रतिवेदन गरिएको विपद् त्यो आवश्यकता प्रकाशित हुँदा स्वतः सक्रिय हुन्छ, यहाँबाट होइन।">Approve, reject or archive reported disasters. A disaster reported inline on a need form activates automatically when that need is published, not here.</p>
+        </div>
+        <p><span class="badge is-off" data-ne="प्रशासकलाई मात्र">Admins only</span></p>
+        <form class="filters" style="margin-bottom:0" onsubmit="return false">
+          <div class="field">
+            <label for="incident-status" data-ne="स्थिति">Status</label>
+            <select class="input" id="incident-status">
+              <option data-ne="पेन्डिङ">Pending</option><option data-ne="सक्रिय">Active</option><option data-ne="ड्राफ्ट">Draft</option><option data-ne="अभिलेख">Archived</option><option data-ne="अस्वीकृत">Rejected</option>
+            </select>
+          </div>
+        </form>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title" data-ne="मैलुङमाथि पहिरो">Landslide above Mailung</h3>
+              <span class="badge is-wait" data-ne="पेन्डिङ">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="पहिरो · ६ घण्टा पहिले · फुटरबाट प्रतिवेदन">Landslide · 6 hours ago · Reported via footer</p>
+            <p class="row-text" data-ne="राति भिरालो खसेर बाटो पुरियो। तीन घर सम्पर्कविहीन छन् र एउटा घरमा क्षति पुगेको छ।">The slope came down on the road at night. Three houses are cut off and one is damaged.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="रसुवा">Rasuwa</span></dd></div>
+            </dl>
+            <div class="ph" style="max-width:16rem" data-ne="प्रमाण">Proof</div>
+            <div class="form-actions" style="margin-top:.5rem">
+              <button class="btn" type="button" data-ne="स्वीकृत गर्नुहोस्">Approve</button>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="सम्पादन गर्नुहोस्">Edit</span></button>
+              <button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button>
+            </div>
+          </li>
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h3 class="row-title" data-ne="वेत्रवतीमा बाटो डुबानमा">Road flooded at Betrawati</h3>
+              <span class="badge is-wait" data-ne="पेन्डिङ">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="बाढी · हिजो · आवश्यकता फारमबाट प्रतिवेदन">Flood · yesterday · Reported on a need form</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="रसुवा, नुवाकोट">Rasuwa, Nuwakot</span></dd></div>
+            </dl>
+            <div class="alert"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p data-ne="आवश्यकता फारममा प्रतिवेदन गरिएको — मोडरेटरले त्यो आवश्यकता प्रकाशित गर्दा यो स्वतः सक्रिय हुन्छ।">Reported on a need form — activates automatically when a moderator publishes that need.</p></div>
+            <div class="form-actions" style="margin-top:.5rem">
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="सम्पादन गर्नुहोस्">Edit</span></button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </main>
+  </div>
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note" data-ne="नमुना: यस पृष्ठका अन्य अवस्था">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3" data-ne="समितिलाई गरेको फोन पुष्टि">Confirm the committee call</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="समिति प्रमाणित गर्नुहोस्">Verify committee</h3>
+          <p class="muted"><span lang="en">I called Lhakpa T. at 98XXXXXXXX</span><span lang="ne">मैले Lhakpa T. लाई 98XXXXXXXX मा फोन गरें</span></p>
+          <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="समिति प्रमाणित गर्नुहोस्">Verify committee</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="लेख, कथा वा पोस्टर प्रकाशन">Publish an article, a story or a poster</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="कारबाही पुष्टि गर्नुहोस्">Confirm action</h3>
+          <p class="muted"><span lang="en">Publish this article? It will become visible to the community. This will be audited.</span><span lang="ne">यो लेख प्रकाशित गर्ने? यो समुदायलाई देखाइनेछ। यो कारबाही अभिलेख गरिनेछ।</span></p>
+          
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="प्रकाशित गर्नुहोस्">Publish</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="परियोजना वा लेख अस्वीकार: तयार कारण र टिप्पणी">Reject a project or an article: a preset reason and a note</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="अस्वीकारको कारण">Reason for rejection</h3>
+          
+          <div class="stack">
+            <div class="field">
+              <label for="project-reject-code" data-ne="कारण *">Reason *</label>
+              <select class="input" id="project-reject-code" required>
+                <option value="" data-ne="कारण छान्नुहोस्">Select a reason</option>
+                <option data-ne="सहमति नभएको">Not consented</option>
+                <option data-ne="दोहोरिएको">Duplicate</option>
+                <option data-ne="सम्पर्क हुन नसकेको">Unreachable</option>
+                <option data-ne="क्षेत्रबाहिर">Out of scope</option>
+                <option selected data-ne="विवरण अपुग">Insufficient detail</option>
+                <option data-ne="ठगीको शंका">Suspected fraud</option>
+                <option data-ne="पहिले नै सहयोग पाइसकेको">Already assisted</option>
+                <option data-ne="योग्यता मापदण्ड नपुगेको">Does not meet eligibility criteria</option>
+                <option data-ne="पहिचान प्रमाणित गर्न नसकिएको">Identity could not be verified</option>
+                <option data-ne="लाभग्राहीको विवरण अपूर्ण">Incomplete beneficiary information</option>
+                <option data-ne="स्प्याम / वास्तविक अनुरोध होइन">Spam / not a genuine request</option>
+                <option data-ne="अन्य">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="project-reject-detail" data-ne="विवरण *">Details *</label>
+              <textarea class="input" id="project-reject-detail" rows="3" required placeholder="Explain why this is rejected — required" data-ne-placeholder="किन अस्वीकृत — कारण आवश्यक छ"></textarea>
+              <p class="hint" data-ne="परियोजना समितिले आफ्नो परियोजनाको पृष्ठमा यो कारण देख्नेछ।">The project committee sees this reason on their project page.</p>
+            </div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="कथा, पोस्टर वा विपद् प्रतिवेदन अस्वीकार: लेखिएको कारण">Reject a story, a poster or a disaster report: a written reason</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="यो पोस्टर अस्वीकार गर्नुहोस्">Reject this poster</h3>
+          
+          <div class="stack">
+            <div class="field"><label for="poster-reject-reason" data-ne="कारण (आवश्यक)">Reason (required)</label><textarea class="input" id="poster-reject-reason" rows="3" required aria-invalid="true"></textarea>
+              <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="अस्वीकार गर्न कारण लेख्नुहोस्।">Enter a reason to reject this poster.</span></p>
+            </div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="विपद् प्रतिवेदन स्वीकृत">Approve a disaster report</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="कारबाही पुष्टि गर्नुहोस्">Confirm action</h3>
+          <p class="muted"><span lang="en">Approve this disaster report? It will become active and visible to the community. This will be audited.</span><span lang="ne">यो विपद् प्रतिवेदन स्वीकृत गर्ने? यो सक्रिय भएर समुदायलाई देखाइनेछ। यो कारबाही अभिलेख गरिनेछ।</span></p>
+          
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="स्वीकृत गर्नुहोस्">Approve</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="ट्याबमा केही बाँकी छैन">Nothing waiting in a tab</h2>
+        <div class="empty"><strong data-ne="कुनै बाँकी लेख छैन — क्यू खाली छ।">No pending articles — queue is clear.</strong></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

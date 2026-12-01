@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: a missing person poster (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* The poster picture, drawn in HTML. It is a square image in the product (1080 x 1080), so every size is in cqw
+   and the whole thing scales as one picture. The same block is in poster.html. */
+.poster-frame { container-type: inline-size; max-width: 34rem; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.poster { --accent: var(--red); display: flex; flex-direction: column; aspect-ratio: 1 / 1; overflow: hidden; background: var(--paper); color: var(--ink); line-height: 1.4; text-align: center; }
+.poster.is-found { --accent: var(--green); }
+.poster-banner { flex: none; display: grid; place-items: center; height: 13.5cqw; background: var(--accent); color: #fff; font-size: 6.8cqw; font-weight: 700; line-height: 1; }
+.poster-name { margin-top: 2.4cqw; padding: 0 6.6cqw; color: var(--accent); font-size: 4.6cqw; font-weight: 700; line-height: 1.25; }
+.poster-since { margin-top: .6cqw; padding: 0 6.6cqw; color: var(--muted); font-size: 2.3cqw; font-weight: 600; }
+.poster-body { display: grid; grid-template-columns: 42fr 58fr; gap: 3.6cqw; margin: 2cqw 6.6cqw 0; padding-top: 2.6cqw; border-top: .4cqw solid var(--accent); text-align: start; }
+.poster-photo.ph { aspect-ratio: auto; min-height: 40cqw; padding: 1cqw; border: .5cqw solid var(--line); border-radius: 2.2cqw; font-size: 2.4cqw; }
+.poster-facts > div { padding-bottom: 1.3cqw; margin-bottom: 1.5cqw; border-bottom: .2cqw solid var(--accent); }
+.poster-facts > div:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.poster-facts .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+.poster-facts .k { display: block; color: var(--muted); font-size: 2.5cqw; font-weight: 600; }
+.poster-facts .v { display: block; font-size: 3.6cqw; font-weight: 700; line-height: 1.3; }
+.poster-story { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 1.8cqw 6.6cqw 0; font-size: 3cqw; text-align: start; }
+.poster-foot { margin-top: auto; }
+.poster-contact { display: grid; place-items: center; min-height: 9cqw; padding: 0 4cqw; background: var(--accent); color: #fff; font-size: 4.2cqw; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.poster-contact.is-url { font-size: 2.5cqw; font-weight: 600; }
+.poster-lines { padding: 1.2cqw 6.6cqw 1.6cqw; color: var(--muted); font-size: 2.3cqw; font-weight: 600; }
+
+/* Page */
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: .75rem; }
+.page-head .btn { margin-top: 1.25rem; }
+.side > * + * { margin-top: 2rem; }
+.side .figures { margin-top: .75rem; }
+.side .figures dt { color: var(--ink); font-weight: 600; }
+.side .figures > div { align-items: center; }
+.side .share { margin-top: .75rem; }
+.facts { max-width: 34rem; margin-top: 1.5rem; }
+.note { display: flex; align-items: flex-start; gap: .625rem; }
+.note .i { margin-top: .25rem; color: var(--blue); }
+@media (min-width: 64rem) { .page-head .btn { display: none; } }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1>Sita R. (Sanu)</h1>
+    <p class="who"><span class="badge is-bad" data-ne="हराइरहेका">Missing</span><span class="tag-example" data-ne="उदाहरण, वास्तविक व्यक्ति होइन">Example, not a real person</span></p>
+    <a class="btn btn-lg" href="#tip"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-ne="मसँग जानकारी छ">I have information</span></a>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <div class="split split-even">
+      <div>
+        <div class="poster-frame">
+          <div class="poster" role="img" aria-label="Missing person poster">
+            <p class="poster-banner"><span lang="en">MISSING</span><span lang="ne">हराइरहेका</span></p>
+            <p class="poster-name">Sita R. (Sanu)</p>
+            <p class="poster-since"><span lang="en">Missing since the Bhote Koshi flash flood · 26 August 2026 · Rasuwa</span><span lang="ne">भोटेकोशी बाढीदेखि हराइरहेका · १० भदौ २०८३ · रसुवा</span></p>
+            <div class="poster-body">
+              <div class="ph poster-photo"><span lang="en">Photo of the person</span><span lang="ne">व्यक्तिको तस्बिर</span></div>
+              <div class="poster-facts">
+                <div class="two">
+                  <p><span class="k"><span lang="en">Age</span><span lang="ne">उमेर</span></span><span class="v"><span lang="en">34</span><span lang="ne">३४</span></span></p>
+                  <p><span class="k"><span lang="en">Gender</span><span lang="ne">लिङ्ग</span></span><span class="v"><span lang="en">Woman</span><span lang="ne">महिला</span></span></p>
+                </div>
+                <div><span class="k"><span lang="en">Last seen</span><span lang="ne">अन्तिम पटक देखिएको</span></span><span class="v"><span lang="en">Syabrubesi bazaar, Rasuwa · 26 Aug 2026, 14:30</span><span lang="ne">स्याफ्रुबेँसी बजार, रसुवा · १० भदौ २०८३, १४:३०</span></span></div>
+                <div><span class="k"><span lang="en">Marks</span><span lang="ne">चिन्ह</span></span><span class="v"><span lang="en">Red jacket, black trousers</span><span lang="ne">रातो ज्याकेट, कालो पाइन्ट</span></span></div>
+              </div>
+            </div>
+            <p class="poster-story"><span lang="en">She was travelling from Syabrubesi to Dhunche. Her phone is off since the flood.</span><span lang="ne">उहाँ स्याफ्रुबेँसीबाट धुन्चे जाँदै हुनुहुन्थ्यो। बाढीपछि फोन बन्द छ।</span></p>
+            <div class="poster-foot">
+              <p class="poster-contact is-url"><span lang="en">Report information at verifiednepal.com/poster/example</span><span lang="ne">जानकारी यहाँ दिनुहोस्: verifiednepal.com/poster/example</span></p>
+              <p class="poster-lines"><span lang="en">Police 100 · Disaster hotline 1234</span><span lang="ne">प्रहरी 100 · विपद् हटलाइन 1234</span> · verifiednepal.com</p>
+            </div>
+          </div>
+        </div>
+
+        <dl class="kv facts">
+          <div><dt data-ne="उमेर">Age</dt><dd><span lang="en">34</span><span lang="ne">३४</span></dd></div>
+          <div><dt data-ne="लिङ्ग">Gender</dt><dd data-ne="महिला">Woman</dd></div>
+          <div><dt data-ne="अन्तिम पटक देखिएको">Last seen</dt><dd><span lang="en">Syabrubesi bazaar, Rasuwa · 26 August 2026, 14:30</span><span lang="ne">स्याफ्रुबेँसी बजार, रसुवा · १० भदौ २०८३, १४:३०</span></dd></div>
+          <div><dt data-ne="चिन्ह">Marks</dt><dd data-ne="रातो ज्याकेट, कालो पाइन्ट">Red jacket, black trousers</dd></div>
+        </dl>
+      </div>
+
+      <div class="side">
+        <form class="panel form" id="tip">
+          <h2 class="h2" data-ne="यस व्यक्तिबारे जानकारी दिनुहोस्">Share information about this person</h2>
+          <p class="note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="परिवारको फोन नम्बर यहाँ देखाइँदैन। तपाईंको सन्देश पोस्टर बनाउने व्यक्तिलाई पुग्छ।">The family's phone number is not shown here. Your message goes to the person who made this poster.</span></p>
+          <div class="field">
+            <label for="tip-message" data-ne="तपाईंको सन्देश">Your message</label>
+            <textarea class="input" id="tip-message" rows="4" maxlength="1000"></textarea>
+          </div>
+          <div class="field">
+            <label for="tip-contact" data-ne="तपाईंको सम्पर्क (ऐच्छिक)">Your contact (optional)</label>
+            <input class="input" id="tip-contact" autocomplete="off">
+            <p class="hint" data-ne="तपाईंको सम्पर्क पोस्टर मालिकसँग मात्र साझा गरिन्छ।">Your contact is shared only with the poster owner.</p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-lg" type="submit"><span data-ne="जानकारी पठाउनुहोस्">Send information</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+
+        <section aria-labelledby="call-title">
+          <h2 class="h3" id="call-title" data-ne="आपतकालीन नम्बरहरू">Emergency numbers</h2>
+          <dl class="figures">
+            <div><dt data-ne="नेपाल प्रहरी">Nepal Police</dt><dd><a class="tel" href="tel:100"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>100</a></dd></div>
+            <div><dt data-ne="विपद् हटलाइन">Disaster hotline</dt><dd><a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a></dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="share-title">
+          <h2 class="h3" id="share-title" data-ne="यो पृष्ठ सेयर गर्नुहोस्">Share this page</h2>
+          <div class="share" data-share="https://verifiednepal.com/poster/example" data-share-text="Sita R. (Sanu)"></div>
+        </section>
+
+        <p class="src"><strong data-ne="यो आधिकारिक सरकारी अभिलेख होइन।">This is not an official government record.</strong> <span lang="en">These posters are made and shared by volunteers and families, and are not verified by any government office.</span><span lang="ne">यी पोस्टरहरू स्वयंसेवक र परिवारले बनाएका र सेयर गरेका हुन्, र कुनै सरकारी कार्यालयले प्रमाणित गरेको होइन।</span> <a href="https://rescue.opmcm.gov.np/person-lost-found?type=lost"><span lang="en">Visit the official OPMCM registration portal</span><span lang="ne">आधिकारिक OPMCM दर्ता पोर्टलमा जानुहोस्</span></a></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-mid">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div style="max-width:34rem">
+        <h2 class="h3">After sending information</h2>
+        <div class="alert is-ok" role="status" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+          <p data-ne="धन्यवाद। पोस्टर मालिकले तपाईंको जानकारी देख्न सक्नुहुन्छ।">Thanks. The poster owner can now see your information.</p>
+        </div>
+      </div>
+
+      <div style="max-width:34rem">
+        <h2 class="h3">Marked found (the headline reads Safe when the owner picks that status)</h2>
+        <div class="stack" style="margin-top:1rem">
+          <p class="h2">Sita R. (Sanu)</p>
+          <p class="who" style="margin-top:.5rem"><span class="badge is-ok" data-ne="फेला परे">Found</span><span class="tag-example" data-ne="उदाहरण, वास्तविक व्यक्ति होइन">Example, not a real person</span></p>
+          <p data-ne="पोस्टर बनाउने व्यक्तिले यो व्यक्ति फेला परेको जनाउनुभएको छ।">The person who made this poster has marked this person as found.</p>
+          <div class="poster-frame" style="max-width:24rem">
+            <div class="poster is-found" role="img" aria-label="Poster, marked found">
+              <p class="poster-banner"><span lang="en">FOUND</span><span lang="ne">फेला परे</span></p>
+              <p class="poster-name">Sita R. (Sanu)</p>
+              <p class="poster-since"><span lang="en">Reported missing after the Bhote Koshi flash flood · 26 August 2026 · Rasuwa</span><span lang="ne">भोटेकोशी बाढीपछि हराएको जनाइएको · १० भदौ २०८३ · रसुवा</span></p>
+              <div class="poster-body">
+                <div class="ph poster-photo"><span lang="en">Photo of the person</span><span lang="ne">व्यक्तिको तस्बिर</span></div>
+                <div class="poster-facts">
+                  <div class="two">
+                    <p><span class="k"><span lang="en">Age</span><span lang="ne">उमेर</span></span><span class="v"><span lang="en">34</span><span lang="ne">३४</span></span></p>
+                    <p><span class="k"><span lang="en">Gender</span><span lang="ne">लिङ्ग</span></span><span class="v"><span lang="en">Woman</span><span lang="ne">महिला</span></span></p>
+                  </div>
+                  <div><span class="k"><span lang="en">Last seen</span><span lang="ne">अन्तिम पटक देखिएको</span></span><span class="v"><span lang="en">Syabrubesi bazaar, Rasuwa · 26 Aug 2026, 14:30</span><span lang="ne">स्याफ्रुबेँसी बजार, रसुवा · १० भदौ २०८३, १४:३०</span></span></div>
+                  <div><span class="k"><span lang="en">Marks</span><span lang="ne">चिन्ह</span></span><span class="v"><span lang="en">Red jacket, black trousers</span><span lang="ne">रातो ज्याकेट, कालो पाइन्ट</span></span></div>
+                </div>
+              </div>
+              <div class="poster-foot">
+                <p class="poster-contact is-url"><span lang="en">Report information at verifiednepal.com/poster/example</span><span lang="ne">जानकारी यहाँ दिनुहोस्: verifiednepal.com/poster/example</span></p>
+                <p class="poster-lines"><span lang="en">Police 100 · Disaster hotline 1234</span><span lang="ne">प्रहरी 100 · विपद् हटलाइन 1234</span> · verifiednepal.com</p>
+              </div>
+            </div>
+          </div>
+          <div class="cluster">
+            <a class="btn btn-quiet" href="#tip"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-ne="मसँग जानकारी छ">I have information</span></a>
+            <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="यो पृष्ठ सेयर गर्नुहोस्">Share this page</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Not found (wrong link, removed, or not yet approved)</h2>
+        <div class="empty" style="margin-top:1rem">
+          <strong data-ne="पोस्टर फेला परेन।">Poster not found.</strong>
+          <a class="btn" href="poster.html"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="नयाँ पोस्टर बनाउनुहोस्">Create new poster</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// Mock: nothing is sent.
+document.getElementById("tip").addEventListener("submit", (event) => event.preventDefault());
+</script>
+</body>
+</html>

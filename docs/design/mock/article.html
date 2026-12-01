@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: article (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Long reading: one step larger than body text, with more line height. */
+.reading { font-size: 1.125rem; line-height: 1.75; }
+html[lang="ne"] .reading { font-size: 1.1875rem; line-height: 1.9; }
+.reading > * + * { margin-top: 1.25rem; }
+figcaption { margin-top: .625rem; font-size: .875rem; color: var(--muted); }
+figcaption span { display: block; }
+.after { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--faint); }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <article>
+    <div class="wrap wrap-narrow page-head">
+      <a class="back no-print" href="articles.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="लेखहरूमा फर्कनुहोस्">Back to articles</span></a>
+      <h1 data-ne="बाढीपछि गोरेटो बाटोको मर्मत">Repairing the foot trail after the flood</h1>
+      <p class="lead" data-ne="लेखक Sita R. · रसुवा · ८ मंसिर २०८३">By Sita R. · Rasuwa · 24 Nov 2026</p>
+      <p class="cluster" style="margin-top:1rem;--gap:.5rem">
+        <span class="tag-example no-print" data-ne="उदाहरण, वास्तविक लेख होइन">Example, not a real article</span>
+        <span class="tag" data-ne="बाढी">Floods</span>
+        <span class="tag" data-ne="समुदाय">Community</span>
+      </p>
+    </div>
+
+    <div class="wrap wrap-narrow page-body">
+      <figure>
+        <div class="ph" data-ne="कभर तस्बिर: बगेको बाटो">Cover photo: the washed-out trail</div>
+        <figcaption>
+          <span data-ne="बगेको भाग, माथिल्लो गाउँबाट हेर्दा।">The washed-out section, seen from the upper village.</span>
+          <span data-ne="स्रोत: लेखक">Source: the author</span>
+        </figcaption>
+      </figure>
+
+      <div class="prose reading" style="margin-top:2rem">
+        <p data-ne="बाढीले माथिल्लो गाउँ र विद्यालय बीचको गोरेटो बाटोको एक भाग बगायो। मर्मत नभएसम्म केटाकेटी डाँडाको लामो बाटो हिँड्छन्।">The flood washed away a stretch of the foot trail between the upper village and the school. Until it is repaired, children walk a longer way along the ridge.</p>
+        <h2 data-ne="मर्मतका लागि के चाहिन्छ">What the repair needs</h2>
+        <p data-ne="यस्तो बाटो हातैले बनाइन्छ। वडाका मानिसले ढुङ्गा बोकेर नदीतिरको छेउमा पर्खाल लगाउँछन्, अनि पछाडिको भाग पुरेर बाटो सम्याउँछन्। जमिन अझै सर्दै गरेको ठाउँमा मात्र सिमेन्ट र तारजाली चाहिन्छ।">A trail like this is rebuilt by hand. People from the ward carry stone and build a wall on the river side, then fill and level the path behind it. Cement and wire mesh are needed only where the ground is still moving.</p>
+        <p data-ne="काम ढिलो हुन्छ, र पानी पर्दा रोकिन्छ। तर गाउँलाई सबैभन्दा पहिले चाहिने कुरा बाटो नै हो: खानेकुरा, औषधि र विद्यालय सबै यही बाटोबाट आउँछन्।">The work is slow, and it stops when it rains. But a trail is the first thing a village needs back: food, medicine and school all travel on it.</p>
+      </div>
+
+      <div class="after no-print">
+        <div class="cluster">
+          <button class="btn btn-quiet" type="button" aria-pressed="false"><span lang="en">Like · 18</span><span lang="ne">मन पराउनुहोस् · १८</span></button>
+          <a class="link" href="sign-in.html" data-ne="आफ्नो मन पराइ राख्न साइन-इन गर्नुहोस्">Sign in to keep your likes</a>
+        </div>
+        <p class="small muted num" style="margin-top:.5rem" data-ne="१२४ हेराइ · १८ मन पराइ · ६ साझेदारी">124 views · 18 likes · 6 shares</p>
+
+        <div class="share" style="margin-top:1.5rem" data-share="https://verifiednepal.com/articles/example-trail" data-share-text="Repairing the foot trail after the flood"></div>
+        <p style="margin-top:.5rem"><button class="btn btn-quiet btn-sm" type="button" onclick="window.print()"><svg class="i"><use href="#i-print"/></svg><span data-ne="प्रिन्ट गर्नुहोस्">Print</span></button></p>
+
+        <p style="margin-top:1.5rem"><a class="link" href="articles.html"><svg class="i" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg><span data-ne="लेखहरूमा फर्कनुहोस्">Back to articles</span></a></p>
+      </div>
+    </div>
+  </article>
+
+  <section class="mock-states no-print">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">After tapping Like</h2>
+        <p style="margin-top:.75rem"><button class="btn" type="button" aria-pressed="true"><svg class="i"><use href="#i-check"/></svg><span lang="en">Liked · 19</span><span lang="ne">मन परेको · १९</span></button></p>
+      </div>
+
+      <div>
+        <h2 class="h3">Not found or not yet published</h2>
+        <div class="alert is-bad" style="margin-top:.75rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="लेख भेटिएन।">Article not found.</strong></p>
+          <p><button class="btn btn-quiet btn-sm" type="button" data-ne="पुनः प्रयास">Try again</button></p>
+        </div>
+        <p style="margin-top:.75rem"><a class="btn" href="articles.html"><svg class="i" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg><span data-ne="लेखहरूमा फर्कनुहोस्">Back to articles</span></a></p>
+      </div>
+
+      <div>
+        <h2 class="h3">Loading</h2>
+        <p class="muted" role="status" style="margin-top:.75rem" data-ne="लेख लोड हुँदैछ…">Loading articles…</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: project (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Photos stay two across on a phone, as on the live page. */
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; max-width: 24rem; }
+.thumbs .ph { aspect-ratio: 1; padding: .25rem; font-size: .8125rem; }
+/* Payment rows: label over value, copy button on the right. */
+.pay li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .625rem; padding-bottom: .625rem; border-top: 1px solid var(--blue-line); }
+.pay li:last-child { border-bottom: 1px solid var(--blue-line); }
+.pay small { display: block; font-size: .875rem; color: var(--muted); }
+.pay b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.spent { font-weight: 700; font-variant-numeric: tabular-nums; }
+/* The jump button is for phones, where the support block sits below the story. */
+@media (min-width: 64rem) { .jump { display: none; } }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="projects.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="परियोजनाहरूमा फर्कनुहोस्">Back to projects</span></a>
+    <h1 data-ne="माथिल्लो गाउँदेखि विद्यालयसम्म गोरेटो बाटो मर्मत">Foot trail repair, upper village to the school</h1>
+    <p class="lead" data-ne="रसुवा · वडा ४ · माथिल्लो गाउँ र विद्यालय बीचको बाटो">Rasuwa · Ward 4 · the path between the upper village and the school</p>
+    <p class="cluster" style="margin-top:1rem;--gap:.5rem">
+      <span class="tag-example" data-ne="उदाहरण, वास्तविक परियोजना होइन">Example, not a real project</span>
+      <span class="tag" data-ne="गोरेटो बाटो">Trail</span>
+      <span class="badge is-info" data-ne="काम जारी">In progress</span>
+      <span class="badge is-ok" data-ne="प्रमाणित समिति">Verified committee</span>
+    </p>
+    <p class="jump" style="margin-top:1.25rem"><a class="btn btn-lg btn-block" href="#support"><span data-ne="यस परियोजनालाई सहयोग गर्नुहोस्">Support this project</span><svg class="i"><use href="#i-down"/></svg></a></p>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <div class="split split-aside">
+      <div class="stack" style="--gap:2.75rem">
+        <section aria-labelledby="photos-title">
+          <h2 class="sr-only" id="photos-title" data-ne="तस्बिरहरू">Photos</h2>
+          <div class="photos">
+            <div class="ph" data-ne="तस्बिर: बगेको बाटो">Photo: the washed-out trail</div>
+            <div class="ph" data-ne="तस्बिर: पर्खाल लगाउँदै">Photo: building the wall</div>
+          </div>
+        </section>
+
+        <section aria-labelledby="about-title">
+          <h2 class="h2" id="about-title" data-ne="यस परियोजनाबारे">About this project</h2>
+          <p style="margin-top:.75rem;max-width:62ch" data-ne="बाढीले माथिल्लो गाउँ र विद्यालय बीचको गोरेटो बाटोको एक भाग बगायो। समितिले नदीतिर ढुङ्गाको पर्खाल लगाएर बाटो फेरि बनाउँदै छ।">The flood washed away a stretch of the foot trail between the upper village and the school. The committee is rebuilding it with a stone wall on the river side.</p>
+          <dl class="kv" style="margin-top:1.25rem">
+            <div><dt data-ne="स्थान">Location</dt><dd data-ne="रसुवा · वडा ४">Rasuwa · Ward 4</dd></div>
+            <div><dt data-ne="लागत अनुमान">Cost estimate</dt><dd class="num" data-ne="रू ४,५०,०००">NPR 450,000</dd></div>
+            <div><dt data-ne="समिति">Committee</dt><dd data-ne="उदाहरण बाटो समिति">Example Trail Committee</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="updates-title">
+          <h2 class="h2" id="updates-title"><span lang="en">Progress updates <span class="muted num">(2)</span></span><span lang="ne">प्रगति अपडेटहरू <span class="muted num">(२)</span></span></h2>
+          <ul class="rows" style="margin-top:1rem">
+            <li>
+              <p class="row-meta"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span data-ne="८ मंसिर २०८३">24 Nov 2026</span></p>
+              <p class="spent" data-ne="रू १,२०,००० खर्च">NPR 120,000 spent</p>
+              <p class="row-text" data-ne="ढुङ्गाको पर्खाल लगाउने काम आधा सकियो। बाँकी भागमा काम जारी छ।">Half of the stone wall is built. Work continues on the rest.</p>
+              <div class="thumbs">
+                <div class="ph" data-ne="तस्बिर">Photo</div>
+                <div class="ph" data-ne="तस्बिर">Photo</div>
+              </div>
+            </li>
+            <li>
+              <p class="row-meta"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><span data-ne="२३ कात्तिक २०८३">9 Nov 2026</span></p>
+              <p class="spent" data-ne="रू ६०,००० खर्च">NPR 60,000 spent</p>
+              <p class="row-text" data-ne="पहिरोले पुरेको भाग सफा गरियो। सिमेन्ट र तारजाली किनियो।">The section buried by the landslide was cleared. Cement and wire mesh were bought.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="sticky">
+        <section class="panel panel-blue" id="support" aria-labelledby="support-title">
+          <h2 class="h2" id="support-title" data-ne="यस परियोजनालाई सहयोग गर्नुहोस्">Support this project</h2>
+          <p style="margin-top:.5rem" data-ne="उदाहरण बाटो समिति">Example Trail Committee</p>
+          <p style="margin-top:.5rem"><span class="badge is-ok" data-ne="प्रमाणित समिति">Verified committee</span></p>
+          <p class="small muted" style="margin-top:.5rem" data-ne="यो विवरण देखाउनुअघि मोडरेटरले समितिलाई फोन गरेका छन्।">A moderator phoned the committee before these details were shown.</p>
+
+          <h3 class="h3" style="margin-top:1.5rem" data-ne="दाताका लागि बैंक खाता">Bank account for donors</h3>
+          <ul class="pay" style="margin-top:.75rem">
+            <li><span><small data-ne="बैंक">Bank</small><b data-ne="उदाहरण बैंक">Example Bank</b></span><button class="btn btn-quiet btn-sm" type="button" data-copy="Example Bank"><svg class="i"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button></li>
+            <li><span><small data-ne="खातावालाको नाम">Account name</small><b data-ne="उदाहरण बाटो समिति">Example Trail Committee</b></span><button class="btn btn-quiet btn-sm" type="button" data-copy="Example Trail Committee"><svg class="i"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button></li>
+            <li><span><small data-ne="खाता नम्बर">Account number</small><b class="code">0000 0000 0000</b></span><button class="btn btn-quiet btn-sm" type="button" data-copy="000000000000"><svg class="i"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button></li>
+            <li><span><small>eSewa</small><b class="code">0000000000</b></span><button class="btn btn-quiet btn-sm" type="button" data-copy="0000000000"><svg class="i"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button></li>
+            <li><span><small>Khalti</small><b class="code">0000000000</b></span><button class="btn btn-quiet btn-sm" type="button" data-copy="0000000000"><svg class="i"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button></li>
+          </ul>
+        </section>
+        <div class="alert is-wait" style="margin-top:.75rem">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p data-ne="रकम सिधै समुदाय समितिमा जान्छ — VerifiedNepal ले रकम ह्यान्डल गर्दैन।">Money goes directly to the community committee. VerifiedNepal never handles funds.</p>
+        </div>
+
+        <section aria-labelledby="share-title" style="margin-top:2rem">
+          <h2 class="h3" id="share-title" data-ne="यो परियोजना साझा गर्नुहोस्">Share this project</h2>
+          <div class="share" style="margin-top:.75rem" data-share="https://verifiednepal.com/projects/example-trail" data-share-text="verifiedNepal"></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">Committee not yet verified: payment details are hidden</h2>
+        <section class="panel panel-blue" style="margin-top:.75rem;max-width:24rem">
+          <h3 class="h2" data-ne="यस परियोजनालाई सहयोग गर्नुहोस्">Support this project</h3>
+          <p style="margin-top:.5rem" data-ne="उदाहरण टुइन समिति">Example Tuin Committee</p>
+          <p style="margin-top:.5rem"><span class="badge is-wait" data-ne="समितिको जाँच हुन बाँकी">Awaiting committee check</span></p>
+          <p style="margin-top:.75rem" data-ne="समितिलाई मोडरेटरले प्रमाणित गरेपछि भुक्तानी विवरण देखिनेछ।">Payment details will appear after a moderator verifies the committee.</p>
+        </section>
+        <div class="alert is-wait" style="margin-top:.75rem;max-width:24rem">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p data-ne="रकम सिधै समुदाय समितिमा जान्छ — VerifiedNepal ले रकम ह्यान्डल गर्दैन।">Money goes directly to the community committee. VerifiedNepal never handles funds.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">No photos and no updates yet</h2>
+        <div class="ph" style="margin-top:.75rem;max-width:24rem" data-ne="अझै फोटो छैन">No photo yet</div>
+        <div class="empty" style="margin-top:.75rem">
+          <strong data-ne="अझै कुनै अपडेट छैन — फोटो प्रमाणका लागि पछि हेर्नुहोस्।">No updates yet. Check back for photo proof of progress.</strong>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Not found</h2>
+        <div class="alert is-bad" style="margin-top:.75rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="परियोजना फेला परेन।">Project not found.</strong></p>
+          <p><button class="btn btn-quiet btn-sm" type="button" data-ne="फेरि प्रयास गर्नुहोस्">Try again</button></p>
+        </div>
+        <p style="margin-top:.75rem"><a class="btn" href="projects.html"><svg class="i" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg><span data-ne="परियोजनाहरूमा फर्कनुहोस्">Back to projects</span></a></p>
+      </div>
+
+      <div>
+        <h2 class="h3">Loading</h2>
+        <p class="muted" role="status" style="margin-top:.75rem" data-ne="परियोजना लोड हुँदै…">Loading project…</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

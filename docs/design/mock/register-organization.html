@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: register an organization (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* The guide is first in the source so it sits above the form on a phone, and moves to the side column on desktop. */
+@media (min-width: 64rem) { .reg-guide { order: 2; } }
+.reg-guide .guide { margin-top: 1rem; }
+.reg-guide .guide strong { display: block; font-size: 1.125rem; line-height: 1.35; }
+.reg-guide .guide p { margin-top: .25rem; color: var(--muted); }
+.reg-guide .guide .badge { margin-top: .5rem; }
+/* The three ways an organization can be verified: badge, then what it means. */
+.tiers { margin-top: .75rem; }
+.tiers > div { padding-top: .625rem; padding-bottom: .625rem; border-top: 1px solid var(--line); }
+.tiers dd { margin-top: .25rem; font-size: .9375rem; color: var(--muted); }
+.reg-guide .guide .tiers .badge { margin-top: 0; }
+/* District chips: the districts in the repo’s relief data show first, the rest open on request or when the search box is used. */
+.districts .chips { margin-top: .75rem; }
+/* vn.css leaves the hidden checkbox at its own size; stretch it so the whole chip is the control. */
+.districts .chips input { width: 100%; height: 100%; margin: 0; }
+.districts details { margin-top: .75rem; }
+.districts summary { list-style: none; }
+.districts summary::-webkit-details-marker { display: none; }
+.districts details[open] summary { display: none; }
+.districts details[open] .chips { margin-top: 0; }
+.g-mark { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--r); background: #fff; }
+.g-mark svg { width: 1.125rem; height: 1.125rem; }
+.gate .btn { margin-top: 1.25rem; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1 data-ne="संस्था दर्ता गर्नुहोस्">Register an organization</h1>
+    <p class="lead" data-ne="आफ्नो समूह दर्ता गरेर ड्रप सेन्टर चलाउन र सामानको आवतजावत ट्र्याक गर्न सक्नुहुन्छ। Google बाट साइन इन गरेका जोकोहीले दर्ता गर्न सक्छन् — पछि मोडरेटरले प्रमाणित गर्नेछन्।">Register your group so you can run drop centers and track goods in and out. Anyone signed in with Google can register. Moderators verify afterwards.</p>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <div class="split split-aside">
+      <aside class="reg-guide sticky" aria-labelledby="next-title">
+        <h2 class="h2" id="next-title" data-ne="अब के हुन्छ">What happens next</h2>
+        <ol class="guide">
+          <li><div>
+            <strong data-ne="सुरुमा: अस्थायी">First: provisional</strong>
+            <p data-ne="तपाईंले तुरुन्त ड्रप सेन्टर बनाउन र सामान लग गर्न सक्नुहुन्छ। सेन्टरहरू तुरुन्त देखिन्छन्, “प्रमाणित नभएको” ब्याज सहित।">You can create drop centers and log goods right away. Centers are visible immediately, badged “Unverified”.</p>
+            <span class="badge is-wait" data-ne="अस्थायी">Provisional</span>
+          </div></li>
+          <li><div>
+            <strong data-ne="त्यसपछि: प्रमाणित">Then: verified</strong>
+            <p data-ne="मोडरेटरले प्रमाणित गर्छन्, र कसरी प्रमाणित भयो भन्ने सबैले देख्छन्।">Moderators verify it, and the public sees how it was verified.</p>
+            <dl class="tiers">
+              <div><dt><span class="badge is-ok" data-ne="चिनिएको">Known</span></dt><dd data-ne="सूचीकृत वा स्थापित संस्था।">On a seed list or established organization.</dd></div>
+              <div><dt><span class="badge is-ok" data-ne="जमानत प्राप्त">Vouched</span></dt><dd data-ne="पहिले नै प्रमाणित संस्थाले जमानत दिएको।">An already-verified organization vouched for you.</dd></div>
+              <div><dt><span class="badge is-ok" data-ne="स्व-घोषित">Self-declared</span></dt><dd data-ne="मोडरेटरले सकेसम्म जाँच गरेको।">Moderator checked what they could.</dd></div>
+            </dl>
+          </div></li>
+        </ol>
+      </aside>
+
+      <form class="form" novalidate onsubmit="return false">
+        <fieldset class="fieldset">
+          <legend data-ne="संस्था">Organization</legend>
+          <div class="field">
+            <label for="org-name" data-ne="संस्थाको नाम">Organization name</label>
+            <input class="input" id="org-name" maxlength="150" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="org-type" data-ne="संस्थाको प्रकार">Organization type</label>
+            <select class="input" id="org-type" required>
+              <option value="" data-ne="प्रकार छान्नुहोस्">Select type</option>
+              <option value="ngo" data-ne="गैरसरकारी संस्था">NGO</option>
+              <option value="community" data-ne="सामुदायिक समूह">Community group</option>
+              <option value="company" data-ne="कम्पनी">Company</option>
+              <option value="religious" data-ne="धार्मिक संस्था">Religious organization</option>
+              <option value="government" data-ne="सरकारी">Government</option>
+              <option value="other" data-ne="अन्य">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="org-registration"><span lang="en">Registration number <span class="opt">(optional)</span></span><span lang="ne">दर्ता नम्बर <span class="opt">(वैकल्पिक)</span></span></label>
+            <input class="input" id="org-registration" maxlength="100">
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend data-ne="सम्पर्क">Contact</legend>
+          <div class="field-row">
+            <div class="field">
+              <label for="org-contact" data-ne="सम्पर्क व्यक्ति">Contact person</label>
+              <input class="input" id="org-contact" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="org-phone" data-ne="सम्पर्क फोन">Contact phone</label>
+              <input class="input" id="org-phone" type="tel" inputmode="tel" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="org-email"><span lang="en">Contact email <span class="opt">(optional)</span></span><span lang="ne">सम्पर्क इमेल <span class="opt">(वैकल्पिक)</span></span></label>
+            <input class="input" id="org-email" type="email" autocomplete="email">
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend data-ne="तपाईं के गर्नुहुन्छ र कहाँ काम गर्नुहुन्छ">What you do and where you work</legend>
+          <div class="field districts" id="org-districts">
+            <label for="district-search" data-ne="कार्य जिल्लाहरू">Working districts</label>
+            <input class="input" id="district-search" type="search" autocomplete="off" placeholder="Type a district name" data-ne-placeholder="जिल्लाको नाम लेख्नुहोस्" aria-describedby="district-hint">
+            <p class="hint" id="district-hint" data-ne="कम्तीमा एक जिल्ला छान्नुहोस् (बढीमा १०)।">Select at least one district (up to 10).</p>
+            <div class="chips" role="group" aria-label="Districts">
+              <label data-name="rasuwa रसुवा"><input type="checkbox" name="districts" value="Rasuwa"><span data-ne="रसुवा">Rasuwa</span></label>
+              <label data-name="nuwakot नुवाकोट"><input type="checkbox" name="districts" value="Nuwakot"><span data-ne="नुवाकोट">Nuwakot</span></label>
+              <label data-name="sindhupalchok सिन्धुपाल्चोक"><input type="checkbox" name="districts" value="Sindhupalchok"><span data-ne="सिन्धुपाल्चोक">Sindhupalchok</span></label>
+              <label data-name="dhading धादिङ"><input type="checkbox" name="districts" value="Dhading"><span data-ne="धादिङ">Dhading</span></label>
+              <label data-name="chitwan चितवन"><input type="checkbox" name="districts" value="Chitwan"><span data-ne="चितवन">Chitwan</span></label>
+              <label data-name="kathmandu काठमाडौं"><input type="checkbox" name="districts" value="Kathmandu"><span data-ne="काठमाडौं">Kathmandu</span></label>
+              <label data-name="lalitpur ललितपुर"><input type="checkbox" name="districts" value="Lalitpur"><span data-ne="ललितपुर">Lalitpur</span></label>
+              <label data-name="bhaktapur भक्तपुर"><input type="checkbox" name="districts" value="Bhaktapur"><span data-ne="भक्तपुर">Bhaktapur</span></label>
+            </div>
+            <details id="all-districts">
+              <summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="सबै ७७ जिल्ला देखाउनुहोस्">Show all 77 districts</span></summary>
+              <div class="chips" role="group" aria-label="More districts">
+                <label data-name="achham अछाम"><input type="checkbox" name="districts" value="Achham"><span data-ne="अछाम">Achham</span></label>
+                <label data-name="arghakhanchi अर्घाखाँची"><input type="checkbox" name="districts" value="Arghakhanchi"><span data-ne="अर्घाखाँची">Arghakhanchi</span></label>
+                <label data-name="baglung बागलुङ"><input type="checkbox" name="districts" value="Baglung"><span data-ne="बागलुङ">Baglung</span></label>
+                <label data-name="baitadi बैतडी"><input type="checkbox" name="districts" value="Baitadi"><span data-ne="बैतडी">Baitadi</span></label>
+                <label data-name="bajhang बझाङ"><input type="checkbox" name="districts" value="Bajhang"><span data-ne="बझाङ">Bajhang</span></label>
+                <label data-name="bajura बाजुरा"><input type="checkbox" name="districts" value="Bajura"><span data-ne="बाजुरा">Bajura</span></label>
+                <label data-name="banke बाँके"><input type="checkbox" name="districts" value="Banke"><span data-ne="बाँके">Banke</span></label>
+                <label data-name="bara बारा"><input type="checkbox" name="districts" value="Bara"><span data-ne="बारा">Bara</span></label>
+                <label data-name="bardiya बर्दिया"><input type="checkbox" name="districts" value="Bardiya"><span data-ne="बर्दिया">Bardiya</span></label>
+                <label data-name="bhojpur भोजपुर"><input type="checkbox" name="districts" value="Bhojpur"><span data-ne="भोजपुर">Bhojpur</span></label>
+                <label data-name="dadeldhura डडेल्धुरा"><input type="checkbox" name="districts" value="Dadeldhura"><span data-ne="डडेल्धुरा">Dadeldhura</span></label>
+                <label data-name="dailekh दैलेख"><input type="checkbox" name="districts" value="Dailekh"><span data-ne="दैलेख">Dailekh</span></label>
+                <label data-name="dang दाङ"><input type="checkbox" name="districts" value="Dang"><span data-ne="दाङ">Dang</span></label>
+                <label data-name="darchula दार्चुला"><input type="checkbox" name="districts" value="Darchula"><span data-ne="दार्चुला">Darchula</span></label>
+                <label data-name="dhankuta धनकुटा"><input type="checkbox" name="districts" value="Dhankuta"><span data-ne="धनकुटा">Dhankuta</span></label>
+                <label data-name="dhanusha धनुषा"><input type="checkbox" name="districts" value="Dhanusha"><span data-ne="धनुषा">Dhanusha</span></label>
+                <label data-name="dolakha दोलखा"><input type="checkbox" name="districts" value="Dolakha"><span data-ne="दोलखा">Dolakha</span></label>
+                <label data-name="dolpa डोल्पा"><input type="checkbox" name="districts" value="Dolpa"><span data-ne="डोल्पा">Dolpa</span></label>
+                <label data-name="doti डोटी"><input type="checkbox" name="districts" value="Doti"><span data-ne="डोटी">Doti</span></label>
+                <label data-name="gorkha गोरखा"><input type="checkbox" name="districts" value="Gorkha"><span data-ne="गोरखा">Gorkha</span></label>
+                <label data-name="gulmi गुल्मी"><input type="checkbox" name="districts" value="Gulmi"><span data-ne="गुल्मी">Gulmi</span></label>
+                <label data-name="humla हुम्ला"><input type="checkbox" name="districts" value="Humla"><span data-ne="हुम्ला">Humla</span></label>
+                <label data-name="ilam इलाम"><input type="checkbox" name="districts" value="Ilam"><span data-ne="इलाम">Ilam</span></label>
+                <label data-name="jajarkot जाजरकोट"><input type="checkbox" name="districts" value="Jajarkot"><span data-ne="जाजरकोट">Jajarkot</span></label>
+                <label data-name="jhapa झापा"><input type="checkbox" name="districts" value="Jhapa"><span data-ne="झापा">Jhapa</span></label>
+                <label data-name="jumla जुम्ला"><input type="checkbox" name="districts" value="Jumla"><span data-ne="जुम्ला">Jumla</span></label>
+                <label data-name="kailali कैलाली"><input type="checkbox" name="districts" value="Kailali"><span data-ne="कैलाली">Kailali</span></label>
+                <label data-name="kalikot कालिकोट"><input type="checkbox" name="districts" value="Kalikot"><span data-ne="कालिकोट">Kalikot</span></label>
+                <label data-name="kanchanpur कञ्चनपुर"><input type="checkbox" name="districts" value="Kanchanpur"><span data-ne="कञ्चनपुर">Kanchanpur</span></label>
+                <label data-name="kapilvastu कपिलवस्तु"><input type="checkbox" name="districts" value="Kapilvastu"><span data-ne="कपिलवस्तु">Kapilvastu</span></label>
+                <label data-name="kaski कास्की"><input type="checkbox" name="districts" value="Kaski"><span data-ne="कास्की">Kaski</span></label>
+                <label data-name="kavrepalanchok काभ्रेपलाञ्चोक"><input type="checkbox" name="districts" value="Kavrepalanchok"><span data-ne="काभ्रेपलाञ्चोक">Kavrepalanchok</span></label>
+                <label data-name="khotang खोटाङ"><input type="checkbox" name="districts" value="Khotang"><span data-ne="खोटाङ">Khotang</span></label>
+                <label data-name="lamjung लमजुङ"><input type="checkbox" name="districts" value="Lamjung"><span data-ne="लमजुङ">Lamjung</span></label>
+                <label data-name="mahottari महोत्तरी"><input type="checkbox" name="districts" value="Mahottari"><span data-ne="महोत्तरी">Mahottari</span></label>
+                <label data-name="makwanpur मकवानपुर"><input type="checkbox" name="districts" value="Makwanpur"><span data-ne="मकवानपुर">Makwanpur</span></label>
+                <label data-name="manang मनाङ"><input type="checkbox" name="districts" value="Manang"><span data-ne="मनाङ">Manang</span></label>
+                <label data-name="morang मोरङ"><input type="checkbox" name="districts" value="Morang"><span data-ne="मोरङ">Morang</span></label>
+                <label data-name="mugu मुगु"><input type="checkbox" name="districts" value="Mugu"><span data-ne="मुगु">Mugu</span></label>
+                <label data-name="mustang मुस्ताङ"><input type="checkbox" name="districts" value="Mustang"><span data-ne="मुस्ताङ">Mustang</span></label>
+                <label data-name="myagdi म्याग्दी"><input type="checkbox" name="districts" value="Myagdi"><span data-ne="म्याग्दी">Myagdi</span></label>
+                <label data-name="nawalpur नवलपुर"><input type="checkbox" name="districts" value="Nawalpur"><span data-ne="नवलपुर">Nawalpur</span></label>
+                <label data-name="nawalparasi west नवलपरासी (बर्दघाट सुस्ता पश्चिम)"><input type="checkbox" name="districts" value="NawalparasiWest"><span data-ne="नवलपरासी (बर्दघाट सुस्ता पश्चिम)">Nawalparasi West</span></label>
+                <label data-name="okhaldhunga ओखलढुङ्गा"><input type="checkbox" name="districts" value="Okhaldhunga"><span data-ne="ओखलढुङ्गा">Okhaldhunga</span></label>
+                <label data-name="palpa पाल्पा"><input type="checkbox" name="districts" value="Palpa"><span data-ne="पाल्पा">Palpa</span></label>
+                <label data-name="panchthar पाँचथर"><input type="checkbox" name="districts" value="Panchthar"><span data-ne="पाँचथर">Panchthar</span></label>
+                <label data-name="parbat पर्वत"><input type="checkbox" name="districts" value="Parbat"><span data-ne="पर्वत">Parbat</span></label>
+                <label data-name="parsa पर्सा"><input type="checkbox" name="districts" value="Parsa"><span data-ne="पर्सा">Parsa</span></label>
+                <label data-name="pyuthan प्यूठान"><input type="checkbox" name="districts" value="Pyuthan"><span data-ne="प्यूठान">Pyuthan</span></label>
+                <label data-name="ramechhap रामेछाप"><input type="checkbox" name="districts" value="Ramechhap"><span data-ne="रामेछाप">Ramechhap</span></label>
+                <label data-name="rautahat रौतहट"><input type="checkbox" name="districts" value="Rautahat"><span data-ne="रौतहट">Rautahat</span></label>
+                <label data-name="rolpa रोल्पा"><input type="checkbox" name="districts" value="Rolpa"><span data-ne="रोल्पा">Rolpa</span></label>
+                <label data-name="rukum east रुकुम (पूर्व)"><input type="checkbox" name="districts" value="RukumEast"><span data-ne="रुकुम (पूर्व)">Rukum East</span></label>
+                <label data-name="rukum west रुकुम (पश्चिम)"><input type="checkbox" name="districts" value="RukumWest"><span data-ne="रुकुम (पश्चिम)">Rukum West</span></label>
+                <label data-name="rupandehi रुपन्देही"><input type="checkbox" name="districts" value="Rupandehi"><span data-ne="रुपन्देही">Rupandehi</span></label>
+                <label data-name="salyan सल्यान"><input type="checkbox" name="districts" value="Salyan"><span data-ne="सल्यान">Salyan</span></label>
+                <label data-name="sankhuwasabha सङ्खुवासभा"><input type="checkbox" name="districts" value="Sankhuwasabha"><span data-ne="सङ्खुवासभा">Sankhuwasabha</span></label>
+                <label data-name="saptari सप्तरी"><input type="checkbox" name="districts" value="Saptari"><span data-ne="सप्तरी">Saptari</span></label>
+                <label data-name="sarlahi सर्लाही"><input type="checkbox" name="districts" value="Sarlahi"><span data-ne="सर्लाही">Sarlahi</span></label>
+                <label data-name="sindhuli सिन्धुली"><input type="checkbox" name="districts" value="Sindhuli"><span data-ne="सिन्धुली">Sindhuli</span></label>
+                <label data-name="siraha सिराहा"><input type="checkbox" name="districts" value="Siraha"><span data-ne="सिराहा">Siraha</span></label>
+                <label data-name="solukhumbu सोलुखुम्बु"><input type="checkbox" name="districts" value="Solukhumbu"><span data-ne="सोलुखुम्बु">Solukhumbu</span></label>
+                <label data-name="sunsari सुनसरी"><input type="checkbox" name="districts" value="Sunsari"><span data-ne="सुनसरी">Sunsari</span></label>
+                <label data-name="surkhet सुर्खेत"><input type="checkbox" name="districts" value="Surkhet"><span data-ne="सुर्खेत">Surkhet</span></label>
+                <label data-name="syangja स्याङ्जा"><input type="checkbox" name="districts" value="Syangja"><span data-ne="स्याङ्जा">Syangja</span></label>
+                <label data-name="tanahun तनहुँ"><input type="checkbox" name="districts" value="Tanahun"><span data-ne="तनहुँ">Tanahun</span></label>
+                <label data-name="taplejung ताप्लेजुङ"><input type="checkbox" name="districts" value="Taplejung"><span data-ne="ताप्लेजुङ">Taplejung</span></label>
+                <label data-name="tehrathum तेह्रथुम"><input type="checkbox" name="districts" value="Tehrathum"><span data-ne="तेह्रथुम">Tehrathum</span></label>
+                <label data-name="udayapur उदयपुर"><input type="checkbox" name="districts" value="Udayapur"><span data-ne="उदयपुर">Udayapur</span></label>
+              </div>
+            </details>
+          </div>
+          <div class="field">
+            <label for="org-description" data-ne="संस्थाको बारेमा">About the organization</label>
+            <textarea class="input" id="org-description" rows="6" maxlength="2000" aria-describedby="about-hint" required></textarea>
+            <p class="hint" id="about-hint" data-ne="१०–२००० अक्षर — तपाईं के गर्नुहुन्छ र कहाँ काम गर्नुहुन्छ।">10–2000 characters: what you do and where you work.</p>
+          </div>
+          <div class="field">
+            <label for="org-website"><span lang="en">Website <span class="opt">(optional)</span></span><span lang="ne">वेबसाइट <span class="opt">(वैकल्पिक)</span></span></label>
+            <input class="input" id="org-website" type="url" inputmode="url" maxlength="200" placeholder="https://" aria-describedby="website-hint">
+            <p class="hint" id="website-hint" data-ne="पूरा URL, अधिकतम २०० अक्षर।">Full URL, max 200 characters.</p>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-lg btn-block" type="submit"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्था दर्ता गर्नुहोस्">Register organization</span></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">Signed out: the form is replaced by this gate, with “What happens next” below it</h2>
+        <div class="panel gate" style="margin-top:1rem;max-width:28rem">
+          <h3 class="h2" data-ne="दर्ता गर्न साइन इन गर्नुहोस्">Sign in to register</h3>
+          <p style="margin-top:.5rem" data-ne="संस्थाहरू Google बाट साइन इन गर्छन्। पहिले साइन इन गर्नुहोस्, त्यसपछि संस्थाको विवरण भर्नुहोस्।">Organizations sign in with Google. Sign in first, then fill in your organization’s details.</p>
+          <a class="btn btn-lg btn-block" href="sign-in.html"><span class="g-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.87c2.27-2.09 3.55-5.17 3.55-8.87z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.87-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg></span><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Draft restored: shown above the form when an unfinished form was saved on this phone</h2>
+        <div class="alert is-info" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+          <p data-ne="१५ मंसिर २०८३, २१:४० बाट मस्यौदा फिर्ता ल्याइयो">Draft restored from 1 December 2026, 21:40</p>
+          <p><button class="btn btn-quiet btn-sm" type="button" data-ne="मस्यौदा हटाउनुहोस्">Discard draft</button></p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Validation errors on two fields</h2>
+        <div class="alert is-bad" role="alert" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="२ वटा फिल्ड सच्याउनुपर्छ">2 fields need attention</strong></p>
+        </div>
+        <div class="form" style="margin-top:1rem">
+          <fieldset class="fieldset">
+            <legend data-ne="सम्पर्क">Contact</legend>
+            <div class="field">
+              <label for="err-phone" data-ne="सम्पर्क फोन">Contact phone</label>
+              <input class="input" id="err-phone" type="tel" inputmode="tel" value="98510" aria-invalid="true" aria-describedby="err-phone-msg">
+              <p class="err" id="err-phone-msg"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="फोन ७–१५ अङ्कको हुनुपर्छ (बीचमा खाली ठाउँ र ड्यास राख्न मिल्छ)।">Phone must be 7–15 digits (spaces and dashes allowed).</span></p>
+            </div>
+            <div class="field">
+              <label for="err-type" data-ne="संस्थाको प्रकार">Organization type</label>
+              <select class="input" id="err-type" aria-invalid="true" aria-describedby="err-type-msg">
+                <option value="" data-ne="प्रकार छान्नुहोस्">Select type</option>
+              </select>
+              <p class="err" id="err-type-msg"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="संस्थाको प्रकार छान्नुहोस्।">Select an organization type.</span></p>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">You already have a registered organization: shown above the form</h2>
+        <div class="alert is-info" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          <p data-ne="तपाईंको संस्था पहिल्यै दर्ता भइसकेको छ।">You already have a registered organization.</p>
+          <p><a class="link" href="org.html"><span data-ne="मेरो संस्था">My organization</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// Typing in the search box narrows the district chips, in either language.
+const search = document.getElementById("district-search");
+search.addEventListener("input", () => {
+  const q = search.value.trim().toLowerCase();
+  if (q) document.getElementById("all-districts").open = true;
+  document.querySelectorAll(".districts .chips label").forEach((label) => { label.hidden = q !== "" && !label.dataset.name.includes(q); });
+});
+</script>
+</body>
+</html>

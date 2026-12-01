@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: page not found (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* The three things people most often came for, as large ruled rows (the home page's task rows, on white). */
+.nf-tasks a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-top: 1.125rem; padding-bottom: 1.125rem; border-top: 1px solid var(--line); text-decoration: none; }
+.nf-tasks li:first-child a { border-top-color: var(--faint); }
+.nf-tasks li:last-child a { border-bottom: 1px solid var(--line); }
+.nf-tasks strong { display: block; font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.2; letter-spacing: -.01em; font-weight: 700; }
+html[lang="ne"] .nf-tasks strong { letter-spacing: 0; line-height: 1.45; }
+.nf-tasks small { display: block; margin-top: .25rem; max-width: 52ch; font-size: .9375rem; color: var(--muted); text-wrap: pretty; }
+.nf-tasks .pic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--faint); border-radius: 50%; color: var(--blue); }
+.nf-tasks .is-call .pic { border-color: var(--red); color: var(--red); }
+.nf-tasks .go { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r); background: var(--blue); color: #fff; transition: transform .4s var(--ease); }
+.nf-tasks a:hover .go, .nf-tasks a:focus-visible .go { transform: translateX(.375rem); }
+.nf-tasks a:hover strong { text-decoration: underline; text-decoration-thickness: .06em; }
+.nf-back { margin-top: 2rem; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <h1 data-ne="पृष्ठ भेटिएन">Page not found</h1>
+    <p class="lead" data-ne="तपाईंले खोज्नुभएको पृष्ठ छैन वा स्थान परिवर्तन भएको हुन सक्छ।">The page you requested does not exist or may have moved.</p>
+  </div>
+  <div class="wrap wrap-narrow page-body">
+    <h2 class="h3" id="nf-title" style="margin-bottom:.75rem" data-ne="धेरैजसो मान्छे यी कामका लागि आउँछन्">Most people come here for one of these</h2>
+    <ul class="nf-tasks" aria-labelledby="nf-title">
+      <li><a href="get-help.html"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg></span><span><strong data-ne="सहयोग माग्नुहोस्">Ask for help</strong><small data-ne="सामान, आश्रय, यातायात वा स्वास्थ्य सहयोग। खाता खोल्नु पर्दैन।">Goods, shelter, transport or medical help. You do not need an account.</small></span><span class="go"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li><a href="find-person.html"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><span><strong data-ne="व्यक्ति खोज्नुहोस्">Find a person</strong><small data-ne="आधिकारिक सूचीमा नामबाट खोज्नुहोस्, नेपाली वा अंग्रेजी अक्षरमा।">Search the official lists by name, in Nepali or English letters.</small></span><span class="go"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      <li class="is-call"><a href="index.html#numbers"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong data-ne="आपतकालीन नम्बरहरू">Emergency numbers</strong><small data-ne="हरेक नम्बर आधिकारिक स्रोतसँग जाँच गरिएको हो। फोन गर्न नम्बरमा थिच्नुहोस्।">Each number was checked against an official source. Tap one to call.</small></span><span class="go"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+    </ul>
+    <p class="nf-back"><a class="btn btn-quiet btn-lg" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-ne="मुख्य पृष्ठमा फर्कनुहोस्">Back to front page</span></a></p>
+  </div>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

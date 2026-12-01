@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: someone is missing (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Steps: the title is the instruction, so it is set large; the text under it is support. */
+.guide > li > div > * + * { margin-top: .75rem; }
+.guide h2 { padding-top: .2rem; }
+.guide p { max-width: 62ch; }
+.guide .acts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.guide .acts .btn { margin-top: 0; }
+.guide .acts .call { flex-wrap: wrap; justify-content: flex-start; column-gap: .5rem; row-gap: 0; text-align: start; }
+.btn .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mail { color: var(--blue); font-weight: 600; overflow-wrap: anywhere; }
+/* "Have ready" checklist */
+.ready li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .625rem; padding-top: .25rem; padding-bottom: .25rem; }
+.ready .i { width: 1.125rem; height: 1.125rem; margin-top: .3rem; color: var(--blue); }
+/* Hotlines: label left, number right, ruled; the whole row dials */
+.hotlines { margin-top: 1.25rem; border-top: 1px solid var(--faint); }
+.hotlines a { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 3.5rem; padding-top: .625rem; padding-bottom: .625rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.hotlines .l { min-width: 0; }
+.hotlines .l b { display: block; font-weight: 600; }
+.hotlines .l small { display: block; font-size: .9375rem; color: var(--muted); }
+.hotlines .n { color: var(--red); font-size: 1.375rem; line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hotlines a:hover .n { text-decoration: underline; }
+.block { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.poster-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.poster-row p { max-width: 34ch; font-weight: 600; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1 data-ne="कोही हराउनुभयो? पहिले यो गर्नुहोस्">Someone is missing? Do this first</h1>
+    <p class="lead" data-ne="यो पृष्ठ रसुवा / भोटेकोशी बाढीपछि सम्पर्कविहीन भएका व्यक्तिका परिवार र आफन्तका लागि हो।">This page is for the family and friends of someone who has been out of contact since the Rasuwa / Bhote Koshi flood.</p>
+    <p class="src" style="margin-top:.75rem" data-ne="यो स्वयंसेवकहरूले लेखेका हुन्, सरकारले होइन, र यसले कसैलाई भौतिक रूपमा खोज्न सक्दैन। यसले आधिकारिक कदमहरूलाई सबैभन्दा उपयोगी क्रममा राख्छ, हामीले प्रमाणित गरेका नम्बरसहित।">It is written by volunteers, not the government, and it cannot search for anyone physically. It puts the official steps in the order that helps most, with the numbers we have verified.</p>
+  </div>
+
+  <div class="wrap wrap-narrow page-body">
+    <ol class="guide">
+      <li><div>
+        <h2 class="h2" data-ne="पहिले आधिकारिक सूचीहरूमा खोज्नुहोस्">Search the official lists first</h2>
+        <p data-ne="हाम्रो व्यक्ति खोज्नुहोस् पृष्ठमा नाम खोज्नुहोस् — अंग्रेजी र देवनागरी दुवैमा, र बोलाउने नाम पनि। यसले NDRRMA का उद्धार र बेपत्ता सूची तथा सरकारी OPMCM उद्धार पोर्टलका सार्वजनिक रिपोर्टहरू जाँच्छ।">Search the name — in English and in Devanagari, and any nickname — on our Find a person page. It checks NDRRMA's rescued and missing lists and the public reports on the government's OPMCM rescue portal.</p>
+        <p data-ne="सूचीमा नहुनु कुनै कुराको प्रमाण होइन। सूचीहरू निरन्तर अद्यावधिक हुन्छन्, त्यसैले हरेक दिन फेरि खोज्नुहोस्।">Not being listed is not proof of anything. Lists are updated continuously, so search again every day.</p>
+        <div class="acts"><a class="btn btn-lg" href="find-person.html"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="व्यक्ति खोज्नुहोस्">Find a person</span></a></div>
+      </div></li>
+
+      <li><div>
+        <h2 class="h2" data-ne="सरकारी पोर्टलमा बेपत्ता व्यक्ति दर्ता गर्नुहोस्">Register the missing person on the government portal</h2>
+        <p data-ne="OPMCM सूचीमा नभए त्यहाँ दर्ता गर्नुहोस्। उद्धार टोली, जिल्ला प्रशासन कार्यालय र अस्पतालले यही सूचीबाट काम गर्छन्।">If they are not on the OPMCM list, report them there. This is the list rescue teams, district offices and hospitals work from.</p>
+        <p><strong data-ne="तयार राख्नुहोस्:">Have ready:</strong></p>
+        <ul class="ready">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="पूरा नाम र बोलाउने नाम">Full name and nickname</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="उमेर">Age</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="स्पष्ट फोटो">A clear photo</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="अन्तिम पटक देखिएको वा सम्पर्क भएको स्थान र समय">The place and time they were last seen or in contact</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="उहाँ त्यहाँ के गर्दै हुनुहुन्थ्यो (काम, यात्रा, तीर्थ)">What they were doing there (work, travel, pilgrimage)</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="उहाँको फोन नम्बर">Their phone number</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="लगाएको कपडा र चिनिने चिह्न">Clothing and distinguishing marks</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="परिवारको सम्पर्क नम्बर">A contact number for the family</span></li>
+        </ul>
+        <p data-ne="दर्ता गरेपछि यहाँ फेरि नाम खोज्नुहोस्। रिपोर्ट तुरुन्तै सार्वजनिक सूचीमा देखिन्छ, त्यसैले दर्ता भयो कि भएन पुष्टि गर्न सक्नुहुन्छ।">After submitting, search the name again here. The report appears in the public list right away, so you can confirm it went through.</p>
+        <div class="acts"><a class="btn btn-lg" href="https://rescue.opmcm.gov.np/person-lost-found?type=lost"><span data-ne="OPMCM पोर्टलमा दर्ता गर्नुहोस्">Report on the OPMCM portal</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </div></li>
+
+      <li><div>
+        <h2 class="h2" data-ne="नेपाल प्रहरी र जिल्ला प्रशासन कार्यालयमा जानकारी दिनुहोस्">File with Nepal Police and the District Administration Office</h2>
+        <p><span lang="en">Call <strong class="num">100</strong> or go to the nearest police station and file a missing-person report, and inform the District Administration Office (CDO office) of your home district. A police record is required for a phone-location request to the telecom operator and for identification matching later. DAO reports also feed the official lists.</span><span lang="ne"><strong class="num">100</strong> मा फोन गर्नुहोस् वा नजिकको प्रहरी कार्यालयमा गएर बेपत्ता व्यक्तिको उजुरी दर्ता गर्नुहोस्, र आफ्नो गृह जिल्लाको जिल्ला प्रशासन कार्यालय (प्रजिअ कार्यालय) लाई जानकारी दिनुहोस्। टेलिकमबाट फोनको अन्तिम स्थान माग्न र पछि पहिचान मिलाउन प्रहरी अभिलेख आवश्यक हुन्छ। जिल्ला प्रशासनका रिपोर्टहरू पनि आधिकारिक सूचीमा जान्छन्।</span></p>
+        <div class="acts"><a class="btn btn-quiet btn-lg call" href="tel:100"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span data-ne="नेपाल प्रहरी">Nepal Police</span> <b class="num">100</b></a></div>
+      </div></li>
+
+      <li><div>
+        <h2 class="h2" data-ne="अस्पतालहरूमा सोध्नुहोस्">Ask the hospitals</h2>
+        <p><span lang="en">People rescued unconscious or without ID are admitted as unidentified patients. Ask <strong>the district hospital in Dhunche</strong>, <strong>Trishuli Hospital in Nuwakot</strong> and the major Kathmandu hospitals (<strong>TU Teaching Hospital, Bir Hospital, National Trauma Centre</strong>) whether they have an unidentified patient matching the age and description. Rescue flights from Rasuwa often land in Kathmandu.</span><span lang="ne">बेहोस वा परिचयपत्रबिना उद्धार गरिएका व्यक्तिहरू अज्ञात बिरामीका रूपमा भर्ना हुन्छन्। <strong>धुन्चेको जिल्ला अस्पताल</strong>, <strong>नुवाकोटको त्रिशूली अस्पताल</strong> र काठमाडौंका ठूला अस्पताल (<strong>टिचिङ अस्पताल, वीर अस्पताल, राष्ट्रिय ट्रमा सेन्टर</strong>) मा उमेर र हुलिया मिल्ने अज्ञात बिरामी छन् कि भनी सोध्नुहोस्। रसुवाबाट उद्धार उडानहरू प्रायः काठमाडौं आउँछन्।</span></p>
+      </div></li>
+
+      <li><div>
+        <h2 class="h2" data-ne="उहाँ रसुवागढी नाका नजिक हुनुहुन्थ्यो भने">If they were near the Rasuwagadhi border</h2>
+        <p><span lang="en">People at the Rasuwagadhi / Kerung crossing or the dry port may have been taken to the Chinese side. Ask the Ministry of Home Affairs flood control room (<span class="num">1112</span>) and the Ministry of Foreign Affairs control room to check; the MoFA number is listed below under the hotlines.</span><span lang="ne">रसुवागढी / केरुङ नाका वा सुक्खा बन्दरगाह क्षेत्रमा भएका व्यक्तिहरू चिनियाँ तर्फ लगिएको हुन सक्छ। गृह मन्त्रालयको बाढी नियन्त्रण कक्ष (<span class="num">1112</span>) र परराष्ट्र मन्त्रालयको नियन्त्रण कक्षमा जाँच गर्न अनुरोध गर्नुहोस्; परराष्ट्रको नम्बर तल हटलाइनमा छ।</span></p>
+        <div class="acts">
+          <a class="btn btn-quiet btn-lg call" href="tel:1112"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span data-ne="बाढी नियन्त्रण कक्ष">Flood control room</span> <b class="num">1112</b></a>
+          <a class="btn btn-quiet btn-lg call" href="tel:+9779744441227"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span data-ne="परराष्ट्र मन्त्रालय">Foreign Ministry</span> <b class="num">+977 974 444 1227</b></a>
+        </div>
+      </div></li>
+
+      <li><div>
+        <h2 class="h2" data-ne="अज्ञात व्यक्तिहरूको सूची">Unidentified persons</h2>
+        <p data-ne="OPMCM पोर्टलमा नदीबाट फेला परेका अज्ञात व्यक्तिहरूको फोटोसहितको सूची पनि छ, जुन परिवारले हेर्न सक्छन्।">The OPMCM portal also keeps a list of unidentified people recovered from the river, with photos, for families to check.</p>
+        <div class="alert is-wait">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne="परिवारप्रति सम्मान राख्दै हामी त्यो सूची यहाँ देखाउँदैनौं। हेर्दा कृपया कोही साथमा राख्नुहोस्।">Out of respect for families we do not mirror it here. Please have someone with you if you look.</p>
+        </div>
+        <div class="acts"><a class="btn btn-quiet" href="https://rescue.opmcm.gov.np/unidentified-bodies"><span data-ne="अज्ञात व्यक्तिहरूको सूची (OPMCM)">Unidentified persons list (OPMCM)</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      </div></li>
+
+      <li><div>
+        <h2 class="h2" data-ne="परिवारलाई सुरक्षित राख्नुहोस्">Protect the family</h2>
+        <p data-ne="निकाय र स्वयंसेवकहरूले सबैलाई फोन नगरून् भनेर परिवारबाट एक जनालाई सम्पर्क व्यक्ति तोक्नुहोस्। रातभर होइन, दिनमा एक पटक सूची जाँच्नुहोस्।">Choose one family member as the contact person so agencies and volunteers do not call everyone. Check the lists once a day rather than all night.</p>
+        <div class="alert is-info">
+          <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+          <p><strong data-ne="कुनै पनि उद्धार टोली, अस्पताल, प्रहरी वा सरकारी कार्यालयले आफन्त खोज्न वा छोड्न पैसा माग्दैन।">No rescue team, hospital, police officer or government office will ever ask you for money to find or release a relative.</strong></p>
+          <p data-ne="कसैले पैसा मागे फोन काट्नुहोस् र नम्बर प्रहरीलाई दिनुहोस्।">If someone asks for payment, hang up and give the number to the police.</p>
+        </div>
+      </div></li>
+    </ol>
+
+    <div class="panel panel-blue block poster-row">
+      <p data-ne="फेसबुक, टिकटक वा ह्वाट्सएपमा सेयर गर्न मिल्ने पोस्टर बनाउनुहोस्।">Make a poster you can share on Facebook, TikTok or WhatsApp.</p>
+      <a class="btn" href="poster.html"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span data-ne="नयाँ पोस्टर बनाउनुहोस्">Create new poster</span></a>
+    </div>
+
+    <section class="block" id="hotlines" aria-labelledby="hotlines-title">
+      <h2 class="h2" id="hotlines-title" data-ne="प्रमाणित हटलाइनहरू">Verified hotlines</h2>
+      <p class="muted" style="margin-top:.375rem" data-ne="हरेक नम्बर आधिकारिक स्रोतसँग जाँच गरिएको हो। फोन गर्न नम्बरमा थिच्नुहोस्।">Each number was checked against an official source. Tap one to call.</p>
+      <ul class="hotlines">
+        <li><a href="tel:1234"><span class="l"><b data-ne="विपद् हटलाइन, NEOC / DEOC">Disaster hotline, NEOC / DEOC</b><small data-ne="२४ घण्टा, देशभर">24 hours, nationwide</small></span><span class="n">1234</span></a></li>
+        <li><a href="tel:1112"><span class="l"><b data-ne="बाढी नियन्त्रण कक्ष">Flood control room</b><small data-ne="गृह मन्त्रालय, नि:शुल्क">Home Ministry, toll-free</small></span><span class="n">1112</span></a></li>
+        <li><a href="tel:100"><span class="l"><b data-ne="नेपाल प्रहरी">Nepal Police</b></span><span class="n">100</span></a></li>
+        <li><a href="tel:102"><span class="l"><b data-ne="एम्बुलेन्स">Ambulance</b></span><span class="n">102</span></a></li>
+        <li><a href="tel:101"><span class="l"><b data-ne="दमकल">Fire brigade</b></span><span class="n">101</span></a></li>
+        <li><a href="tel:+97714211208"><span class="l"><b data-ne="बाढी नियन्त्रण कक्ष">Flood control room</b><small data-ne="गृह मन्त्रालय, ल्यान्डलाइन">Home Ministry, landline</small></span><span class="n">+977 1 4211208</span></a></li>
+        <li><a href="tel:+9779744441227"><span class="l"><b data-ne="विदेशी नागरिकका लागि">Foreign nationals</b><small data-ne="परराष्ट्र मन्त्रालय, बिहान ७ – राति १०, WhatsApp">Foreign Ministry, 7am to 10pm, WhatsApp</small></span><span class="n">+977 974 444 1227</span></a></li>
+        <li><a href="tel:1130"><span class="l"><b data-ne="नेपाल रेडक्रस">Nepal Red Cross</b></span><span class="n">1130</span></a></li>
+        <li><a href="tel:1098"><span class="l"><b data-ne="बाल हेल्पलाइन">Child Helpline</b><small data-ne="CWIN नेपाल">CWIN Nepal</small></span><span class="n">1098</span></a></li>
+        <li><a href="tel:1144"><span class="l"><b data-ne="पर्यटक प्रहरी">Tourist Police</b></span><span class="n">1144</span></a></li>
+      </ul>
+    </section>
+
+    <p class="block" style="max-width:62ch"><span lang="en">We are volunteers. If you have searched and registered and still need help with these steps, write to <a class="mail" href="mailto:verifiednepal01@gmail.com">verifiednepal01@gmail.com</a> and we will help you check the lists.</span><span lang="ne">हामी स्वयंसेवक हौं। खोजिसक्नुभयो, दर्ता गरिसक्नुभयो, र पनि यी कदममा सहयोग चाहिए <a class="mail" href="mailto:verifiednepal01@gmail.com">verifiednepal01@gmail.com</a> मा लेख्नुहोस्; हामी सूची जाँच्न सहयोग गर्छौं।</span></p>
+  </div>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: our message (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+.head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.5rem; }
+/* The word cloud: phrases sized by how often they were sent. Ink and blue only. */
+.cloud { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .375rem 1.5rem; margin-top: 1.5rem; padding-top: clamp(1.5rem, 4vw, 2.75rem); padding-bottom: clamp(1.5rem, 4vw, 2.75rem); border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; text-align: center; }
+.cloud .w1 { font-size: clamp(1.875rem, 5.4vw, 3.5rem); color: var(--blue); }
+.cloud .w2 { font-size: clamp(1.375rem, 3.4vw, 2.25rem); }
+.cloud .w3 { font-size: clamp(1.125rem, 2.2vw, 1.5rem); color: var(--blue); }
+.cloud .w4 { font-size: 1rem; color: var(--muted); letter-spacing: 0; }
+.cloud-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1rem; }
+.cloud-foot .count { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; color: var(--muted); }
+.cloud-share { display: flex; flex-wrap: wrap; gap: .5rem; }
+/* Sending: pick on the left, see the message you are about to send on the right (below, on a phone). */
+.send-lead { margin-top: .5rem; max-width: 60ch; color: var(--muted); }
+.send-grid { margin-top: 1.75rem; }
+.send-grid .field select { max-width: 24rem; }
+.pick { margin-top: 1.5rem; font-weight: 600; }
+.send-grid .tabs { margin-top: .75rem; }
+/* vn.css leaves the hidden checkbox at its own size; stretch it so the whole chip is the control. */
+.send-grid .chips input { width: 100%; height: 100%; margin: 0; }
+.preview .to { color: var(--muted); }
+.preview .to strong { color: var(--ink); }
+.preview ul { margin-top: .75rem; }
+.preview li { padding-top: .5rem; padding-bottom: .5rem; border-top: 1px solid var(--blue-line); font-size: clamp(1.25rem, 2.1vw, 1.5rem); line-height: 1.3; letter-spacing: -.015em; font-weight: 700; color: var(--blue); }
+.preview li:last-child { border-bottom: 1px solid var(--blue-line); }
+.preview .btn { margin-top: 1.25rem; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1 data-ne="तपाईंको सन्देश नेपालको सन्देश बन्छ">Your message becomes Nepal's message</h1>
+    <p class="lead" data-ne="नेपालले पहिले नै बोलिरहेको छ। यहाँको हरेक सन्देश तलको क्लाउडमा र तपाईंले छानेको देशमा सिधै पुग्छ। यसमा जम्मा १० सेकेन्ड लाग्छ, र कुनै शुल्क लाग्दैन।">Nepal is already speaking. Every message here goes straight into the word cloud below and to the country you pick. It takes 10 seconds and costs nothing.</p>
+    <p class="head-actions">
+      <a class="btn btn-lg" href="#send"><span data-ne="कुनै देशलाई सन्देश पठाउनुहोस्">Send a message to a country</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+      <a class="link" href="climate.html"><span data-ne="जलवायु तथ्याङ्क हेर्नुहोस्">See the climate data</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </p>
+  </div>
+
+  <section class="sec-tight sec-paper" aria-labelledby="cloud-title">
+    <div class="wrap wrap-mid">
+      <div class="page-head-row">
+        <h2 class="h2" id="cloud-title" data-ne="नेपालले विश्वलाई के भनिरहेको छ">What Nepal is telling the world</h2>
+        <div class="seg" role="radiogroup" aria-labelledby="cloud-title">
+          <label><input type="radio" name="cloud" checked><span data-ne="सबै देश">All countries</span></label>
+          <label><input type="radio" name="cloud"><span data-ne="USA मात्र">Only USA</span></label>
+        </div>
+      </div>
+      <figure>
+        <ul class="cloud" aria-label="Example word cloud">
+          <li class="w2">Save Our Glaciers</li>
+          <li class="w4">Could You Not?</li>
+          <li class="w1">Stop Heating Us</li>
+          <li class="w3">Let Nepal Breathe</li>
+          <li class="w4">We Pay Anyway</li>
+          <li class="w2">Nepal Didn't Cause This</li>
+          <li class="w3">Cut Emissions Now</li>
+          <li class="w4">Not Cool, Guys</li>
+          <li class="w1">Protect Our Himalayas</li>
+          <li class="w4">Our Future Matters</li>
+          <li class="w3">Justice, Not Charity</li>
+          <li class="w2">Our Villages Are Flooding</li>
+          <li class="w4">Turn Down The Heat</li>
+          <li class="w3">Pay What You Owe</li>
+        </ul>
+        <figcaption class="cloud-foot">
+          <p class="count"><span class="tag-example" data-ne="उदाहरण, वास्तविक गणना होइन">Example, not a real count</span><span data-ne="२४ सन्देश">24 messages</span></p>
+          <div class="cloud-share">
+            <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="सामाजिक सञ्जालका लागि डाउनलोड">Download for social media</span></button>
+            <div class="share" data-share="https://verifiednepal.com/our-message" data-share-text="verifiedNepal"></div>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec-tight" id="send" aria-labelledby="send-title">
+    <div class="wrap wrap-mid">
+      <h2 class="h2" id="send-title" data-ne="कुनै देशलाई सन्देश पठाउनुहोस्">Send a message to a country</h2>
+      <p class="send-lead" data-ne="देश छान्नुहोस्, शब्द छान्नुहोस्। हरेक सन्देश गनिन्छ र माथिको क्लाउडमा देखिन्छ।">Pick the country, pick the words. Every message is counted and shown in the cloud above.</p>
+      <form class="split split-aside send-grid" id="msg-form" onsubmit="return false">
+        <div>
+          <div class="field">
+            <label for="country" data-ne="कसलाई">To</label>
+            <select class="input" id="country" name="country">
+              <option value="AFG">Afghanistan</option>
+              <option value="ALB">Albania</option>
+              <option value="DZA">Algeria</option>
+              <option value="AND">Andorra</option>
+              <option value="AGO">Angola</option>
+              <option value="AIA">Anguilla</option>
+              <option value="ATA">Antarctica</option>
+              <option value="ATG">Antigua and Barbuda</option>
+              <option value="ARG">Argentina</option>
+              <option value="ARM">Armenia</option>
+              <option value="ABW">Aruba</option>
+              <option value="AUS">Australia</option>
+              <option value="AUT">Austria</option>
+              <option value="AZE">Azerbaijan</option>
+              <option value="BHS">Bahamas</option>
+              <option value="BHR">Bahrain</option>
+              <option value="BGD">Bangladesh</option>
+              <option value="BRB">Barbados</option>
+              <option value="BLR">Belarus</option>
+              <option value="BEL">Belgium</option>
+              <option value="BLZ">Belize</option>
+              <option value="BEN">Benin</option>
+              <option value="BMU">Bermuda</option>
+              <option value="BTN">Bhutan</option>
+              <option value="BOL">Bolivia</option>
+              <option value="BES">Bonaire, Saint Eustatius and Saba</option>
+              <option value="BIH">Bosnia and Herzegovina</option>
+              <option value="BWA">Botswana</option>
+              <option value="BRA">Brazil</option>
+              <option value="VGB">British Virgin Islands</option>
+              <option value="BRN">Brunei Darussalam</option>
+              <option value="BGR">Bulgaria</option>
+              <option value="BFA">Burkina Faso</option>
+              <option value="BDI">Burundi</option>
+              <option value="KHM">Cambodia</option>
+              <option value="CMR">Cameroon</option>
+              <option value="CAN">Canada</option>
+              <option value="CPV">Cape Verde</option>
+              <option value="CAF">Central African Republic</option>
+              <option value="TCD">Chad</option>
+              <option value="CHL">Chile</option>
+              <option value="CHN">China</option>
+              <option value="CXR">Christmas Island</option>
+              <option value="COL">Colombia</option>
+              <option value="COM">Comoros</option>
+              <option value="COG">Congo</option>
+              <option value="COK">Cook Islands</option>
+              <option value="CRI">Costa Rica</option>
+              <option value="CIV">Côte d'Ivoire</option>
+              <option value="HRV">Croatia</option>
+              <option value="CUB">Cuba</option>
+              <option value="CUW">Curaçao</option>
+              <option value="CYP">Cyprus</option>
+              <option value="CZE">Czechia</option>
+              <option value="COD">Democratic Republic of the Congo</option>
+              <option value="DNK">Denmark</option>
+              <option value="DJI">Djibouti</option>
+              <option value="DMA">Dominica</option>
+              <option value="DOM">Dominican Republic</option>
+              <option value="ECU">Ecuador</option>
+              <option value="EGY">Egypt</option>
+              <option value="SLV">El Salvador</option>
+              <option value="GNQ">Equatorial Guinea</option>
+              <option value="ERI">Eritrea</option>
+              <option value="EST">Estonia</option>
+              <option value="ETH">Ethiopia</option>
+              <option value="FRO">Faeroe Islands</option>
+              <option value="FJI">Fiji</option>
+              <option value="FIN">Finland</option>
+              <option value="FRA">France</option>
+              <option value="PYF">French Polynesia</option>
+              <option value="GAB">Gabon</option>
+              <option value="GMB">Gambia</option>
+              <option value="GEO">Georgia</option>
+              <option value="DEU">Germany</option>
+              <option value="GHA">Ghana</option>
+              <option value="GRC">Greece</option>
+              <option value="GRL">Greenland</option>
+              <option value="GRD">Grenada</option>
+              <option value="GTM">Guatemala</option>
+              <option value="GIN">Guinea</option>
+              <option value="GNB">Guinea-Bissau</option>
+              <option value="GUY">Guyana</option>
+              <option value="HTI">Haiti</option>
+              <option value="HND">Honduras</option>
+              <option value="HKG">Hong Kong</option>
+              <option value="HUN">Hungary</option>
+              <option value="ISL">Iceland</option>
+              <option value="IND">India</option>
+              <option value="IDN">Indonesia</option>
+              <option value="IRN">Iran</option>
+              <option value="IRQ">Iraq</option>
+              <option value="IRL">Ireland</option>
+              <option value="ISR">Israel</option>
+              <option value="ITA">Italy</option>
+              <option value="JAM">Jamaica</option>
+              <option value="JPN">Japan</option>
+              <option value="JOR">Jordan</option>
+              <option value="KAZ">Kazakhstan</option>
+              <option value="KEN">Kenya</option>
+              <option value="KIR">Kiribati</option>
+              <option value="KSV">Kosovo</option>
+              <option value="KWT">Kuwait</option>
+              <option value="XKW">Kuwaiti Oil Fires</option>
+              <option value="KGZ">Kyrgyzstan</option>
+              <option value="LAO">Laos</option>
+              <option value="LVA">Latvia</option>
+              <option value="LBN">Lebanon</option>
+              <option value="LSO">Lesotho</option>
+              <option value="LBR">Liberia</option>
+              <option value="LBY">Libya</option>
+              <option value="LIE">Liechtenstein</option>
+              <option value="LTU">Lithuania</option>
+              <option value="LUX">Luxembourg</option>
+              <option value="MAC">Macao</option>
+              <option value="MDG">Madagascar</option>
+              <option value="MWI">Malawi</option>
+              <option value="MYS">Malaysia</option>
+              <option value="MDV">Maldives</option>
+              <option value="MLI">Mali</option>
+              <option value="MLT">Malta</option>
+              <option value="MHL">Marshall Islands</option>
+              <option value="MRT">Mauritania</option>
+              <option value="MUS">Mauritius</option>
+              <option value="MEX">Mexico</option>
+              <option value="FSM">Micronesia (Federated States of)</option>
+              <option value="MDA">Moldova</option>
+              <option value="MNG">Mongolia</option>
+              <option value="MNE">Montenegro</option>
+              <option value="MSR">Montserrat</option>
+              <option value="MAR">Morocco</option>
+              <option value="MOZ">Mozambique</option>
+              <option value="MMR">Myanmar</option>
+              <option value="NAM">Namibia</option>
+              <option value="NRU">Nauru</option>
+              <option value="NLD">Netherlands</option>
+              <option value="NCL">New Caledonia</option>
+              <option value="NZL">New Zealand</option>
+              <option value="NIC">Nicaragua</option>
+              <option value="NER">Niger</option>
+              <option value="NGA">Nigeria</option>
+              <option value="NIU">Niue</option>
+              <option value="PRK">North Korea</option>
+              <option value="MKD">North Macedonia</option>
+              <option value="NOR">Norway</option>
+              <option value="PSE">Occupied Palestinian Territory</option>
+              <option value="OMN">Oman</option>
+              <option value="XPC">Pacific Islands (Palau)</option>
+              <option value="PAK">Pakistan</option>
+              <option value="PLW">Palau</option>
+              <option value="PAN">Panama</option>
+              <option value="PNG">Papua New Guinea</option>
+              <option value="PRY">Paraguay</option>
+              <option value="PER">Peru</option>
+              <option value="PHL">Philippines</option>
+              <option value="POL">Poland</option>
+              <option value="PRT">Portugal</option>
+              <option value="QAT">Qatar</option>
+              <option value="ROU">Romania</option>
+              <option value="RUS">Russia</option>
+              <option value="RWA">Rwanda</option>
+              <option value="XRY">Ryukyu Islands</option>
+              <option value="SHN">Saint Helena</option>
+              <option value="KNA">Saint Kitts and Nevis</option>
+              <option value="LCA">Saint Lucia</option>
+              <option value="SPM">Saint Pierre and Miquelon</option>
+              <option value="VCT">Saint Vincent and the Grenadines</option>
+              <option value="WSM">Samoa</option>
+              <option value="STP">Sao Tome and Principe</option>
+              <option value="SAU">Saudi Arabia</option>
+              <option value="SEN">Senegal</option>
+              <option value="SRB">Serbia</option>
+              <option value="SYC">Seychelles</option>
+              <option value="SLE">Sierra Leone</option>
+              <option value="SGP">Singapore</option>
+              <option value="SXM">Sint Maarten (Dutch part)</option>
+              <option value="SVK">Slovakia</option>
+              <option value="SVN">Slovenia</option>
+              <option value="SLB">Solomon Islands</option>
+              <option value="SOM">Somalia</option>
+              <option value="ZAF">South Africa</option>
+              <option value="KOR">South Korea</option>
+              <option value="SSD">South Sudan</option>
+              <option value="ESP">Spain</option>
+              <option value="LKA">Sri Lanka</option>
+              <option value="SDN">Sudan</option>
+              <option value="SUR">Suriname</option>
+              <option value="SWZ">Swaziland</option>
+              <option value="SWE">Sweden</option>
+              <option value="CHE">Switzerland</option>
+              <option value="SYR">Syria</option>
+              <option value="TWN">Taiwan</option>
+              <option value="TJK">Tajikistan</option>
+              <option value="TZA">Tanzania</option>
+              <option value="THA">Thailand</option>
+              <option value="TLS">Timor-Leste</option>
+              <option value="TGO">Togo</option>
+              <option value="TON">Tonga</option>
+              <option value="TTO">Trinidad and Tobago</option>
+              <option value="TUN">Tunisia</option>
+              <option value="TUR">Türkiye</option>
+              <option value="TKM">Turkmenistan</option>
+              <option value="TCA">Turks and Caicos Islands</option>
+              <option value="TUV">Tuvalu</option>
+              <option value="UGA">Uganda</option>
+              <option value="UKR">Ukraine</option>
+              <option value="ARE">United Arab Emirates</option>
+              <option value="GBR">United Kingdom</option>
+              <option value="URY">Uruguay</option>
+              <option value="USA" selected>USA</option>
+              <option value="UZB">Uzbekistan</option>
+              <option value="VUT">Vanuatu</option>
+              <option value="VEN">Venezuela</option>
+              <option value="VNM">Viet Nam</option>
+              <option value="WLF">Wallis and Futuna Islands</option>
+              <option value="YEM">Yemen</option>
+              <option value="ZMB">Zambia</option>
+              <option value="ZWE">Zimbabwe</option>
+            </select>
+          </div>
+          <p class="pick" id="pick-label" data-ne="जति सन्देश छान्न चाहनुहुन्छ छान्नुहोस्।">Pick as many messages as you want.</p>
+          <div class="tabs" role="tablist" aria-labelledby="pick-label">
+            <button type="button" role="tab" id="tab-direct" aria-controls="panel-direct" aria-selected="true" data-ne="सीधा">Direct</button>
+            <button type="button" role="tab" id="tab-nepal" aria-controls="panel-nepal" aria-selected="false" tabindex="-1" data-ne="नेपाल-केन्द्रित">Nepal-focused</button>
+            <button type="button" role="tab" id="tab-sarcastic" aria-controls="panel-sarcastic" aria-selected="false" tabindex="-1" data-ne="अलि व्यङ्ग्यात्मक">Slightly sarcastic</button>
+            <button type="button" role="tab" id="tab-powerful" aria-controls="panel-powerful" aria-selected="false" tabindex="-1" data-ne="अझ सशक्त">More powerful</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-direct" aria-labelledby="tab-direct">
+            <div class="chips">
+              <label><input type="checkbox" name="m" value="stop-heating-us" checked><span>Stop Heating Us</span></label>
+              <label><input type="checkbox" name="m" value="please-cool-down"><span>Please Cool Down</span></label>
+              <label><input type="checkbox" name="m" value="cool-down-already"><span>Cool Down Already</span></label>
+              <label><input type="checkbox" name="m" value="keep-it-cool"><span>Keep It Cool</span></label>
+              <label><input type="checkbox" name="m" value="enough-with-heating"><span>Enough With Heating</span></label>
+              <label><input type="checkbox" name="m" value="let-us-breathe"><span>Let Us Breathe</span></label>
+              <label><input type="checkbox" name="m" value="give-us-air"><span>Give Us Air</span></label>
+              <label><input type="checkbox" name="m" value="leave-our-glaciers"><span>Leave Our Glaciers</span></label>
+              <label><input type="checkbox" name="m" value="turn-down-the-heat"><span>Turn Down The Heat</span></label>
+              <label><input type="checkbox" name="m" value="cut-emissions-now"><span>Cut Emissions Now</span></label>
+              <label><input type="checkbox" name="m" value="cool-it-down"><span>Cool It Down</span></label>
+              <label><input type="checkbox" name="m" value="stop-the-warming"><span>Stop The Warming</span></label>
+              <label><input type="checkbox" name="m" value="ease-up-already"><span>Ease Up Already</span></label>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-nepal" aria-labelledby="tab-nepal" hidden>
+            <div class="chips">
+              <label><input type="checkbox" name="m" value="protect-our-himalayas"><span>Protect Our Himalayas</span></label>
+              <label><input type="checkbox" name="m" value="save-our-glaciers" checked><span>Save Our Glaciers</span></label>
+              <label><input type="checkbox" name="m" value="our-glaciers-melt"><span>Our Glaciers Melt</span></label>
+              <label><input type="checkbox" name="m" value="our-mountains-suffer"><span>Our Mountains Suffer</span></label>
+              <label><input type="checkbox" name="m" value="dont-melt-us"><span>Don't Melt Us</span></label>
+              <label><input type="checkbox" name="m" value="dont-melt-nepal"><span>Don't Melt Nepal</span></label>
+              <label><input type="checkbox" name="m" value="keep-mountains-frozen"><span>Keep Mountains Frozen</span></label>
+              <label><input type="checkbox" name="m" value="save-our-mountains"><span>Save Our Mountains</span></label>
+              <label><input type="checkbox" name="m" value="our-rivers-are-drying"><span>Our Rivers Are Drying</span></label>
+              <label><input type="checkbox" name="m" value="our-villages-are-flooding"><span>Our Villages Are Flooding</span></label>
+              <label><input type="checkbox" name="m" value="spare-the-himalayas"><span>Spare The Himalayas</span></label>
+              <label><input type="checkbox" name="m" value="nepal-didnt-cause-this"><span>Nepal Didn't Cause This</span></label>
+              <label><input type="checkbox" name="m" value="our-ice-is-vanishing"><span>Our Ice Is Vanishing</span></label>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-sarcastic" aria-labelledby="tab-sarcastic" hidden>
+            <div class="chips">
+              <label><input type="checkbox" name="m" value="nice-job-guys"><span>Nice Job, Guys</span></label>
+              <label><input type="checkbox" name="m" value="thanks-for-heating"><span>Thanks For Heating</span></label>
+              <label><input type="checkbox" name="m" value="really-more-emissions"><span>Really? More Emissions?</span></label>
+              <label><input type="checkbox" name="m" value="could-you-not"><span>Could You Not?</span></label>
+              <label><input type="checkbox" name="m" value="maybe-stop-now"><span>Maybe Stop Now</span></label>
+              <label><input type="checkbox" name="m" value="your-turn-cool"><span>Your Turn, Cool</span></label>
+              <label><input type="checkbox" name="m" value="we-didnt-ask"><span>We Didn't Ask</span></label>
+              <label><input type="checkbox" name="m" value="not-cool-guys"><span>Not Cool, Guys</span></label>
+              <label><input type="checkbox" name="m" value="thats-enough-guys"><span>That's Enough, Guys</span></label>
+              <label><input type="checkbox" name="m" value="youve-done-enough"><span>You've Done Enough</span></label>
+              <label><input type="checkbox" name="m" value="great-work-really"><span>Great Work, Really</span></label>
+              <label><input type="checkbox" name="m" value="keep-it-up-not"><span>Keep It Up (Not)</span></label>
+              <label><input type="checkbox" name="m" value="so-generous-of-you"><span>So Generous Of You</span></label>
+              <label><input type="checkbox" name="m" value="bravo-more-carbon"><span>Bravo, More Carbon</span></label>
+              <label><input type="checkbox" name="m" value="impressive-emissions-truly"><span>Impressive Emissions, Truly</span></label>
+            </div>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-powerful" aria-labelledby="tab-powerful" hidden>
+            <div class="chips">
+              <label><input type="checkbox" name="m" value="we-feel-everything"><span>We Feel Everything</span></label>
+              <label><input type="checkbox" name="m" value="we-pay-anyway"><span>We Pay Anyway</span></label>
+              <label><input type="checkbox" name="m" value="we-didnt-cause"><span>We Didn't Cause</span></label>
+              <label><input type="checkbox" name="m" value="we-deserve-better"><span>We Deserve Better</span></label>
+              <label><input type="checkbox" name="m" value="we-need-cooling"><span>We Need Cooling</span></label>
+              <label><input type="checkbox" name="m" value="let-nepal-breathe"><span>Let Nepal Breathe</span></label>
+              <label><input type="checkbox" name="m" value="dont-make-us"><span>Don't Make Us</span></label>
+              <label><input type="checkbox" name="m" value="our-future-matters"><span>Our Future Matters</span></label>
+              <label><input type="checkbox" name="m" value="we-carry-your-cost"><span>We Carry Your Cost</span></label>
+              <label><input type="checkbox" name="m" value="our-kids-inherit-this"><span>Our Kids Inherit This</span></label>
+              <label><input type="checkbox" name="m" value="climate-debt-is-real"><span>Climate Debt Is Real</span></label>
+              <label><input type="checkbox" name="m" value="pay-what-you-owe"><span>Pay What You Owe</span></label>
+              <label><input type="checkbox" name="m" value="justice-not-charity"><span>Justice, Not Charity</span></label>
+            </div>
+          </div>
+        </div>
+        <aside class="panel panel-blue sticky preview" aria-live="polite">
+          <h3 class="h3" data-ne="तपाईंको सन्देश">Your message</h3>
+          <p class="to"><span data-ne="कसलाई">To</span> <strong id="pv-country">USA</strong> · <span data-ne="नेपालबाट">from Nepal</span></p>
+          <ul id="pv-list"></ul>
+          <p class="muted" id="pv-empty" style="margin-top:.75rem" data-ne="जति सन्देश छान्न चाहनुहुन्छ छान्नुहोस्।">Pick as many messages as you want.</p>
+          <button class="btn btn-lg btn-block" type="submit" data-ne="सन्देश पठाउनुहोस्">Send message</button>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div>
+        <h2 class="h3">After sending: shown above the Send button. The cloud switch also gains “Only (country)”</h2>
+        <div class="alert is-ok" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+          <p data-ne="पठाइयो। १२ जनाले USA लाई &quot;Stop Heating Us&quot; पठाइसके।">Sent. 12 people have sent "Stop Heating Us" to USA.</p>
+          <p><span class="tag-example" data-ne="उदाहरण, वास्तविक गणना होइन">Example, not a real count</span></p>
+        </div>
+      </div>
+      <div>
+        <h2 class="h3">Nothing picked yet: Send is switched off</h2>
+        <p style="margin-top:1rem"><button class="btn btn-lg" type="button" disabled data-ne="सन्देश पठाउनुहोस्">Send message</button></p>
+      </div>
+      <div>
+        <h2 class="h3">Human check, when it is switched on: shown above the Send button</h2>
+        <div class="alert is-wait" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+          <p data-ne="पठाउन तपाईं मानिस हो भनी पुष्टि गर्नुहोस्।">Confirm you are human to send.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="h3">Could not send</h2>
+        <div class="alert is-bad" role="alert" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne="पठाउन सकिएन। फेरि प्रयास गर्नुहोस्।">Could not send. Try again.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="h3">Cloud: loading, then empty</h2>
+        <p class="muted" style="margin-top:.5rem" data-ne="सन्देशहरू लोड हुँदैछ…">Loading messages…</p>
+        <div class="empty" style="margin-top:1rem">
+          <strong data-ne="अहिलेसम्म सन्देश छैन।">No messages yet.</strong>
+          <span data-ne="पहिलो बन्नुहोस्।">Be the first.</span>
+        </div>
+      </div>
+      <div>
+        <h2 class="h3">The picture could not be saved</h2>
+        <div class="alert is-bad" role="alert" style="margin-top:1rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne="तपाईंको ब्राउजरले तस्बिर सेभ गर्न सकेन। पूर्वावलोकनको स्क्रिनसट लिनुहोस्।">Your browser cannot save the picture. Take a screenshot of the preview instead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// The panel shows the message as it will be sent: the country and every phrase picked, across all four tabs.
+const form = document.getElementById("msg-form");
+const sync = () => {
+  const picked = [...form.querySelectorAll('input[name="m"]:checked')].map((input) => input.nextElementSibling.textContent);
+  document.getElementById("pv-country").textContent = form.country.selectedOptions[0].textContent;
+  document.getElementById("pv-list").replaceChildren(...picked.map((text) => Object.assign(document.createElement("li"), { textContent: text })));
+  document.getElementById("pv-empty").hidden = picked.length > 0;
+  form.querySelector('[type="submit"]').disabled = picked.length === 0;
+};
+form.addEventListener("change", sync);
+sync();
+</script>
+</body>
+</html>

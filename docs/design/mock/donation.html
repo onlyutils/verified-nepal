@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: your drop (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* The answer to "did it arrive?" is the largest thing on the page after the title. */
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1rem; align-items: start; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: var(--r-lg); background: var(--green-soft); }
+.verdict .mark { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--green); color: #fff; }
+.verdict .mark .i { width: 1.5rem; height: 1.5rem; stroke-width: 2.5; }
+.verdict strong { display: block; font-size: clamp(1.25rem, 2.6vw, 1.625rem); line-height: 1.3; font-weight: 700; text-wrap: balance; }
+html[lang="ne"] .verdict strong { line-height: 1.5; }
+.verdict p { grid-column: 2; max-width: 52ch; }
+.verdict.is-wait { background: var(--amber-soft); }
+.verdict.is-wait .mark { background: var(--amber); }
+.verdict.is-bad { background: var(--red-soft); }
+.verdict.is-bad .mark { background: var(--red); }
+.result > * + * { margin-top: 1.25rem; }
+.lookup { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+.lookup .field { flex: 1 1 12rem; min-width: 0; }
+/* The hint inside the code field is a sentence, so it is not set in spaced monospace capitals. */
+.input-code::placeholder { font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
+.again { margin-top: clamp(2rem, 5vw, 3rem); }
+.head-tag { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <a class="back" href="drop-centers.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="सबै केन्द्रहरूमा फर्कनुहोस्">Back to all centers</span></a>
+    <h1 data-ne="तपाईंको सहयोग">Your drop</h1>
+    <p class="lead" data-ne="पछि स्थिति जाँच्न यो कोड सुरक्षित राख्नुहोस्।">Keep this code so you can check the status later.</p>
+    <p class="head-tag"><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+  </div>
+
+  <div class="wrap wrap-narrow page-body">
+    <div class="result">
+      <div class="codebox">
+        <div><span class="label" data-ne="तपाईंको सहयोग कोड">Your donation code</span><span class="code">DK4-9T2H</span></div>
+        <button class="btn btn-quiet btn-sm" type="button" data-copy="DK4-9T2H"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+      </div>
+
+      <div class="verdict" role="status">
+        <span class="mark"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+        <strong data-ne="१५ मंसिर २०८३, ११:१५ मा प्राप्त भएको रूपमा लग गरियो">Logged as received on 1 December 2026, 11:15</strong>
+        <p data-ne="तपाईंको ड्रप लग भएदेखि, यस केन्द्रले चामल मध्ये ३० केजी वितरण गरेको छ र १० केजी पठाएको छ।">Since your drop was logged, this center has distributed 30 kg and sent on 10 kg of Rice.</p>
+      </div>
+
+      <dl class="kv">
+        <div><dt data-ne="केन्द्र">Center</dt><dd><a href="drop-center.html"><span lang="en">Example drop centre</span><span lang="ne">उदाहरण सङ्कलन केन्द्र</span></a> · <span data-ne="नुवाकोट">Nuwakot</span></dd></div>
+        <div><dt data-ne="श्रेणी">Category</dt><dd data-ne="चामल">Rice</dd></div>
+        <div><dt data-ne="परिमाण">Quantity</dt><dd data-ne="५० केजी">50 kg</dd></div>
+        <div><dt data-ne="स्थिति">Status</dt><dd data-ne="१५ मंसिर २०८३, ०९:४० मा घोषणा गरियो">Declared on 1 December 2026, 09:40</dd></div>
+      </dl>
+
+      <p><a class="btn btn-quiet" href="drop-center.html"><span data-ne="केन्द्र हेर्नुहोस्">View center</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+
+    <form class="panel panel-paper again" action="donation.html">
+      <div class="lookup">
+        <div class="field">
+          <label for="donation-lookup" data-ne="अर्को कोड खोज्नुहोस्">Look up another code</label>
+          <input class="input input-code" id="donation-lookup" autocomplete="off" spellcheck="false" maxlength="12" placeholder="Enter drop code" data-ne-placeholder="ड्रप कोड लेख्नुहोस्">
+        </div>
+        <button class="btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="जाँच गर्नुहोस्">Check</span></button>
+      </div>
+    </form>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack">
+        <h2 class="h3">Declared, not yet confirmed</h2>
+        <div class="verdict is-wait" role="status">
+          <span class="mark"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <strong data-ne="घोषणा गरियो — कर्मचारीले अझै पुष्टि गरेका छैनन्">Declared. Not yet confirmed by staff.</strong>
+        </div>
+        <dl class="kv">
+          <div><dt data-ne="केन्द्र">Center</dt><dd><a href="drop-center.html"><span lang="en">Example drop centre</span><span lang="ne">उदाहरण सङ्कलन केन्द्र</span></a> · <span data-ne="नुवाकोट">Nuwakot</span></dd></div>
+          <div><dt data-ne="श्रेणी">Category</dt><dd data-ne="कम्बल">Blanket</dd></div>
+          <div><dt data-ne="परिमाण">Quantity</dt><dd data-ne="५ थान">5 pieces</dd></div>
+          <div><dt data-ne="स्थिति">Status</dt><dd data-ne="१५ मंसिर २०८३, ०९:४० मा घोषणा गरियो">Declared on 1 December 2026, 09:40</dd></div>
+        </dl>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Staff could not find it</h2>
+        <div class="verdict is-bad" role="status">
+          <span class="mark"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></span>
+          <strong data-ne="कर्मचारीले यो ड्रप फेला पारेनन् — केन्द्रसँग सम्पर्क गर्नुहोस्">Staff could not find this drop. Contact the center.</strong>
+          <p><a class="btn btn-quiet" href="drop-center.html"><span data-ne="केन्द्र हेर्नुहोस्">View center</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">No drop with this code</h2>
+        <div class="empty">
+          <strong data-ne="यो कोडसँग कुनै ड्रप छैन">No drop with this code</strong>
+          <span data-ne="यो कोडसँग कुनै ड्रप भेटिएन। कोड जाँच गर्नुहोस् वा केन्द्रहरू हेर्नुहोस्।">We could not find a drop with that code. Check the code or browse centers.</span>
+          <div><a class="btn btn-quiet" href="drop-centers.html" data-ne="सबै केन्द्रहरूमा फर्कनुहोस्">Back to all centers</a></div>
+        </div>
+        <form class="panel panel-paper" action="donation.html">
+          <div class="lookup">
+            <div class="field">
+              <label for="donation-lookup-2" data-ne="अर्को कोड खोज्नुहोस्">Look up another code</label>
+              <input class="input input-code" id="donation-lookup-2" autocomplete="off" spellcheck="false" maxlength="12" value="DK4-9T2X" aria-invalid="true">
+            </div>
+            <button class="btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="जाँच गर्नुहोस्">Check</span></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Could not load</h2>
+        <div class="alert is-bad"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="यो सहयोग लोड गर्न सकिएन।">Could not load this donation.</p></div>
+        <div><button class="btn btn-quiet" type="button" data-ne="फेरि प्रयास गर्नुहोस्">Try again</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>
