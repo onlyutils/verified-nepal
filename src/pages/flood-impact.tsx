@@ -3,6 +3,8 @@ import { Check, FastForward, ListOrdered, Maximize2, Minimize2, Pause, Play, Rew
 import { Button } from "@/components/ui/button";
 import { Eyebrow, SectionHeader } from "@/components/page-header";
 import { FloodMediaGallery } from "@/components/flood-media-gallery";
+import { FloodToll } from "@/components/flood-toll";
+import { esaTrishuliPair } from "@/lib/flood-toll";
 import {
   afterTilesBaseUrl,
   fetchAfterTilesMeta,
@@ -17,7 +19,7 @@ import {
   type FloodManifest,
   type RiverPath,
 } from "@/lib/flood-manifest";
-import { selectStoryFrames, slugify, storyStartIndex } from "@/lib/flood-after-scenes";
+import { selectStoryFrames, slugify, stopLabelEn, storyStartIndex } from "@/lib/flood-after-scenes";
 import { floodImpactStrings } from "@/i18n/flood-impact";
 import type { Language } from "@/lib/types";
 
@@ -155,7 +157,8 @@ export function FloodImpact({ language }: { language: Language }) {
   })();
 
   const handleShare = async () => {
-    const shareData = { title: `${frame.location.label} — ${t.pageTitle}`, text: `${frame.location.label}: ${t.shareText}`, url: shareUrl };
+    const placeName = stopLabelEn(frame.location.label);
+    const shareData = { title: `${placeName} — ${t.pageTitle}`, text: `${placeName}: ${t.shareText}`, url: shareUrl };
     if (navigator.share) {
       try {
         await navigator.share(shareData);
@@ -399,7 +402,7 @@ export function FloodImpact({ language }: { language: Language }) {
                     }}
                   >
                     <span className="mr-2 shrink-0 opacity-70 tabular-nums">{index + 1}.</span>
-                    <span className="truncate">{item.location.label}</span>
+                    <span className="truncate">{stopLabelEn(item.location.label)}</span>
                   </button>
                 </li>
               ))}
@@ -442,7 +445,9 @@ export function FloodImpact({ language }: { language: Language }) {
         </dl>
       </div>
 
-      <FloodMediaGallery language={language} items={media} />
+      <FloodToll language={language} />
+
+      <FloodMediaGallery language={language} items={[...esaTrishuliPair(language), ...media]} />
 
       <p className="mt-10 border-t pt-4 text-xs text-muted-foreground">{t.imageryCredit}</p>
     </div>

@@ -1,12 +1,48 @@
 {
-  "count": 21,
+  "count": 67,
   "next": null,
   "previous": null,
   "results": [
     {
+      "id": 94,
+      "title": "दुप्चे",
+      "title_ne": "दुप्चे",
+      "centroid": null
+    },
+    {
+      "id": 95,
+      "title": "किस्पाङ्",
+      "title_ne": "किस्पाङ्",
+      "centroid": null
+    },
+    {
+      "id": 100,
+      "title": "सिरखाली",
+      "title_ne": "सिरखाली",
+      "centroid": null
+    },
+    {
+      "id": 101,
+      "title": "कुसुमटार",
+      "title_ne": "कुसुमटार",
+      "centroid": null
+    },
+    {
       "id": 11,
       "title": "Sindhupalchok",
       "title_ne": "सिन्धुपाल्चोक",
+      "centroid": null
+    },
+    {
+      "id": 102,
+      "title": "शान्तिबजार",
+      "title_ne": "शान्तिबजार",
+      "centroid": null
+    },
+    {
+      "id": 103,
+      "title": "शान्तिबजाार",
+      "title_ne": "शान्तिबजाार",
       "centroid": null
     },
     {
@@ -43,6 +79,12 @@
       "id": 35,
       "title": "स्याफ्रुबेसी",
       "title_ne": "स्याफ्रुबेसी",
+      "centroid": null
+    },
+    {
+      "id": 190,
+      "title": "स्याफ्रु",
+      "title_ne": "स्याफ्रु",
       "centroid": null
     },
     {
@@ -127,6 +169,240 @@
       "id": 63,
       "title": "मानेढुङ्गा",
       "title_ne": "मानेढुङ्गा",
+      "centroid": null
+    },
+    {
+      "id": 69,
+      "title": "तुप्चे",
+      "title_ne": "तुप्चे",
+      "centroid": null
+    },
+    {
+      "id": 70,
+      "title": "हाकुबेशी",
+      "title_ne": "हाकुबेशी",
+      "centroid": null
+    },
+    {
+      "id": 71,
+      "title": "चिलिमेबाट",
+      "title_ne": "चिलिमेबाट",
+      "centroid": null
+    },
+    {
+      "id": 72,
+      "title": "लाङटाङ",
+      "title_ne": "लाङटाङ",
+      "centroid": null
+    },
+    {
+      "id": 73,
+      "title": "स्याफ्रु हाईड्रो",
+      "title_ne": "स्याफ्रु हाईड्रो",
+      "centroid": null
+    },
+    {
+      "id": 76,
+      "title": "धुुन्चे",
+      "title_ne": "धुुन्चे",
+      "centroid": null
+    },
+    {
+      "id": 77,
+      "title": "मैलुुङ",
+      "title_ne": "मैलुुङ",
+      "centroid": null
+    },
+    {
+      "id": 85,
+      "title": "कोलोनी",
+      "title_ne": "कोलोनी",
+      "centroid": null
+    },
+    {
+      "id": 86,
+      "title": "चण्डेश्वरी",
+      "title_ne": "चण्डेश्वरी",
+      "centroid": null
+    },
+    {
+      "id": 87,
+      "title": "तुुप्चे",
+      "title_ne": "तुुप्चे",
+      "centroid": null
+    },
+    {
+      "id": 88,
+      "title": "अक्कटे",
+      "title_ne": "अक्कटे",
+      "centroid": null
+    },
+    {
+      "id": 89,
+      "title": "हाकुबेसी",
+      "title_ne": "हाकुबेसी",
+      "centroid": null
+    },
+    {
+      "id": 90,
+      "title": "तेप्चे",
+      "title_ne": "तेप्चे",
+      "centroid": null
+    },
+    {
+      "id": 91,
+      "title": "खोलिबेसी",
+      "title_ne": "खोलिबेसी",
+      "centroid": null
+    },
+    {
+      "id": 191,
+      "title": "मैलुङ/भेहिकल",
+      "title_ne": "मैलुङ/भेहिकल",
+      "centroid": null
+    },
+    {
+      "id": 192,
+      "title": "गोल्जुङ्ग",
+      "title_ne": "गोल्जुङ्ग",
+      "centroid": null
+    },
+    {
+      "id": 193,
+      "title": "लाङ्गटाङ्ग हाईड्रोपावर",
+      "title_ne": "लाङ्गटाङ्ग हाईड्रोपावर",
+      "centroid": null
+    },
+    {
+      "id": 194,
+      "title": "सोल्खुम्बु",
+      "title_ne": "सोल्खुम्बु",
+      "centroid": null
+    },
+    {
+      "id": 195,
+      "title": "वाङगेल",
+      "title_ne": "वाङगेल",
+      "centroid": null
+    },
+    {
+      "id": 196,
+      "title": "KTM",
+      "title_ne": "KTM",
+      "centroid": null
+    },
+    {
+      "id": 197,
+      "title": "सु.गुल्म स्याफ्रुबेशी",
+      "title_ne": "सु.गुल्म स्याफ्रुबेशी",
+      "centroid": null
+    },
+    {
+      "id": 198,
+      "title": "UT1 (216 MW)",
+      "title_ne": "UT1 (216 MW)",
+      "centroid": null
+    },
+    {
+      "id": 199,
+      "title": "वाग्लिङ",
+      "title_ne": "वाग्लिङ",
+      "centroid": null
+    },
+    {
+      "id": 200,
+      "title": "हाकुवेशी",
+      "title_ne": "हाकुवेशी",
+      "centroid": null
+    },
+    {
+      "id": 201,
+      "title": "चिलिमे हाइड्रो",
+      "title_ne": "चिलिमे हाइड्रो",
+      "centroid": null
+    },
+    {
+      "id": 202,
+      "title": "सशस्त्र प्रहरी",
+      "title_ne": "सशस्त्र प्रहरी",
+      "centroid": null
+    },
+    {
+      "id": 203,
+      "title": "थुमन",
+      "title_ne": "थुमन",
+      "centroid": null
+    },
+    {
+      "id": 204,
+      "title": "दालफेदी",
+      "title_ne": "दालफेदी",
+      "centroid": null
+    },
+    {
+      "id": 205,
+      "title": "धादिङ",
+      "title_ne": "धादिङ",
+      "centroid": null
+    },
+    {
+      "id": 206,
+      "title": "लिङलिङ",
+      "title_ne": "लिङलिङ",
+      "centroid": null
+    },
+    {
+      "id": 207,
+      "title": "स्याफ्रुवेशी(हाईड्रो)",
+      "title_ne": "स्याफ्रुवेशी(हाईड्रो)",
+      "centroid": null
+    },
+    {
+      "id": 208,
+      "title": "स्याफ्रु(बच्चा)",
+      "title_ne": "स्याफ्रु(बच्चा)",
+      "centroid": null
+    },
+    {
+      "id": 209,
+      "title": "खाम्जीङ",
+      "title_ne": "खाम्जीङ",
+      "centroid": null
+    },
+    {
+      "id": 210,
+      "title": "हाकुवेशी(हाईड्रो)",
+      "title_ne": "हाकुवेशी(हाईड्रो)",
+      "centroid": null
+    },
+    {
+      "id": 211,
+      "title": "टिमुर खैदि",
+      "title_ne": "टिमुर खैदि",
+      "centroid": null
+    },
+    {
+      "id": 212,
+      "title": "पाङलिङ",
+      "title_ne": "पाङलिङ",
+      "centroid": null
+    },
+    {
+      "id": 213,
+      "title": "चन्दनबारी",
+      "title_ne": "चन्दनबारी",
+      "centroid": null
+    },
+    {
+      "id": 214,
+      "title": "गोल्जुङ",
+      "title_ne": "गोल्जुङ",
+      "centroid": null
+    },
+    {
+      "id": 215,
+      "title": "गत्लाङ",
+      "title_ne": "गत्लाङ",
       "centroid": null
     }
   ]

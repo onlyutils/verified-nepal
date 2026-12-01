@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { MapLayerMouseEvent, StyleSpecification } from "maplibre-gl";
 import { Button } from "@/components/ui/button";
-import { slugify, stopLabelNe, storyStartIndex } from "@/lib/flood-after-scenes";
+import { slugify, stopLabelEn, stopLabelNe, storyStartIndex } from "@/lib/flood-after-scenes";
 import { flowBearingDownDeg, nearestPointOnPath, pathLengthKm, pointAlongPath, shortestArcDeg, subPathBetween } from "@/lib/flood-geometry";
 import { buildPrefetchUrls, coverageRangesFromTileIndex, prefetchUrls, tileIndexBounds, type CoverageRange } from "@/lib/flood-prefetch";
 import type { FloodAfterScenesData, FloodAfterTilesMeta, FloodFrame, FloodManifest, RiverPath } from "@/lib/flood-manifest";
@@ -237,7 +237,7 @@ function attachWaypointInteractions(map: maplibregl.Map, frames: FloodFrame[], o
     popup?.remove();
     popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: "180px" })
       .setLngLat(event.lngLat)
-      .setText(frames[index].location.label)
+      .setText(stopLabelEn(frames[index].location.label))
       .addTo(map);
   };
   const handleLeave = () => {
@@ -323,8 +323,9 @@ export function FloodImpactMap({
 }) {
   const activeFrame = frames[activeIndex];
   const activeFrameLabelNe = activeFrame ? stopLabelNe(slugify(activeFrame.location.label), sceneData) : undefined;
-  const primaryStopLabel = language === "ne" && activeFrameLabelNe ? activeFrameLabelNe : activeFrame?.location.label;
-  const secondaryStopLabel = language === "ne" ? activeFrame?.location.label : activeFrameLabelNe;
+  const activeFrameLabelEn = activeFrame ? stopLabelEn(activeFrame.location.label) : undefined;
+  const primaryStopLabel = language === "ne" && activeFrameLabelNe ? activeFrameLabelNe : activeFrameLabelEn;
+  const secondaryStopLabel = language === "ne" ? activeFrameLabelEn : activeFrameLabelNe;
   const wrapperRef = useRef<HTMLDivElement>(null);
   const beforeContainerRef = useRef<HTMLDivElement>(null);
   const afterContainerRef = useRef<HTMLDivElement>(null);

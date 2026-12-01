@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isContextOnly, pinnedSceneId, selectStoryFrames, stopLabelNe, storyStartIndex, type FloodAfterScenesData } from "./flood-after-scenes.ts";
+import { isContextOnly, pinnedSceneId, selectStoryFrames, slugify, stopLabelEn, stopLabelNe, storyStartIndex, type FloodAfterScenesData } from "./flood-after-scenes.ts";
 import type { FloodFrame } from "./flood-manifest.ts";
 
 const fixture: FloodAfterScenesData = {
@@ -42,4 +42,10 @@ test("scene metadata identifies context stops, pinned scenes, and story start", 
 test("stopLabelNe returns a matching label and undefined for a miss", () => {
   assert.equal(stopLabelNe("pinned-place", fixture), "पिन गरिएको ठाउँ");
   assert.equal(stopLabelNe("missing-place", fixture), undefined);
+});
+
+test("numbered stops show a place name without changing their slug", () => {
+  assert.equal(stopLabelEn("Corridor km 90"), "Betrawati");
+  assert.equal(stopLabelEn("Syabrubesi"), "Syabrubesi");
+  assert.equal(slugify("Corridor km 90"), "corridor-km-90");
 });

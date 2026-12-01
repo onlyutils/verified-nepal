@@ -20,7 +20,7 @@ const en = {
   mediaLead: "Footage and satellite views of the 26 August flood, gathered from public sources. Each item links to where it was published.",
   playVideo: "Play video",
   mediaNote:
-    "Public-domain and Creative Commons material via Wikimedia Commons; video clips are embedded from YouTube and remain the property of their publishers.",
+    "Public-domain and Creative Commons material via Wikimedia Commons and ESA; video clips are embedded from YouTube and remain the property of their publishers.",
   play: "Play",
   pause: "Pause",
   stops: "Stops",
@@ -42,6 +42,15 @@ const en = {
   exitFullscreen: "Exit full screen",
   shareText: "Before-and-after satellite imagery of the Trishuli flood corridor.",
   linkCopied: "Link copied",
+  tollHeading: "Official toll",
+  tollAsOf: "NDRRMA figures as of 12 October 2026 (26 Asoj 2083), published 3 November. This is a dated report, not a live count.",
+  tollSourceLink: "Read the report (PDF, in Nepali)",
+  tollDead: "Deaths",
+  tollMissing: "Missing (approximate)",
+  tollRescued: "Rescued",
+  tollByDistrict: "Deaths by district",
+  tollNote:
+    "NDRRMA's death count includes recovered body parts. It says the missing figure may include unidentified bodies, some people already rescued and duplicate records, and may change as it is checked. The rescue-list figures elsewhere on this site come from a different NDRRMA dataset, so the numbers do not match.",
 } satisfies Record<string, string>;
 
 const ne: typeof en = {
@@ -64,7 +73,7 @@ const ne: typeof en = {
   mediaLead: "२६ अगस्टको बाढीका सार्वजनिक स्रोतबाट सङ्कलित भिडियो र स्याटेलाइट दृश्यहरू। हरेक सामग्रीले प्रकाशित ठाउँमा लिङ्क गर्छ।",
   playVideo: "भिडियो चलाउनुहोस्",
   mediaNote:
-    "विकिमिडिया कमन्सबाट सार्वजनिक र क्रिएटिभ कमन्स सामग्री; भिडियो क्लिपहरू युट्युबबाट इम्बेड गरिएका हुन् र तिनका प्रकाशकको स्वामित्वमा रहन्छन्।",
+    "विकिमिडिया कमन्स र ESA बाट सार्वजनिक र क्रिएटिभ कमन्स सामग्री; भिडियो क्लिपहरू युट्युबबाट इम्बेड गरिएका हुन् र तिनका प्रकाशकको स्वामित्वमा रहन्छन्।",
   play: "प्ले",
   pause: "रोक्नुहोस्",
   stops: "ठाउँहरू",
@@ -86,6 +95,15 @@ const ne: typeof en = {
   exitFullscreen: "पूर्ण स्क्रिनबाट बाहिर",
   shareText: "त्रिशूली बाढी करिडोरको अघि-पछिको स्याटेलाइट तस्बिर।",
   linkCopied: "लिङ्क प्रतिलिपि भयो",
+  tollHeading: "आधिकारिक क्षति विवरण",
+  tollAsOf: "२६ असोज २०८३ (१२ अक्टोबर २०२६) सम्मको NDRRMA को तथ्याङ्क, ३ नोभेम्बरमा प्रकाशित। यो मिति तोकिएको प्रतिवेदन हो, प्रत्यक्ष गणना होइन।",
+  tollSourceLink: "प्रतिवेदन पढ्नुहोस् (PDF)",
+  tollDead: "मृत्यु",
+  tollMissing: "बेपत्ता (करिब)",
+  tollRescued: "उद्धार",
+  tollByDistrict: "जिल्लागत मृत्यु",
+  tollNote:
+    "NDRRMA को मृत्यु सङ्ख्यामा फेला परेका मानव अङ्ग पनि समावेश छन्। बेपत्ताको सङ्ख्यामा पहिचान नभएका शव, उद्धार भइसकेका केही व्यक्ति र दोहोरिएका विवरण पनि हुन सक्ने र रुजु हुँदै जाँदा सङ्ख्या थपघट हुन सक्ने NDRRMA ले जनाएको छ। यस साइटमा अन्यत्र देखाइएको उद्धार सूचीको तथ्याङ्क NDRRMA कै फरक डेटासेटबाट आएकाले अङ्क मिल्दैनन्।",
 };
 
 export const floodImpactStrings: Record<Language, typeof en> = { en, ne };

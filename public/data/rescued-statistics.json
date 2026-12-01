@@ -1,4 +1,39 @@
 {
-  "rescued_count": 6633,
-  "active": true
+  "rescued_count": 7514,
+  "force_deployed": 21146,
+  "out_of_reach": 2498,
+  "tower": "Connectivity Fully Restored",
+  "active": true,
+  "gender_count": {
+    "male": 3329,
+    "female": 1569,
+    "other": 0,
+    "blank": 0
+  },
+  "age_group_count": {
+    "male": {
+      "<1": 18,
+      "1-4": 222,
+      "5-16": 340,
+      "17-59": 2422,
+      "60+": 207,
+      "blank": 0
+    },
+    "female": {
+      "<1": 0,
+      "1-4": 100,
+      "5-16": 273,
+      "17-59": 993,
+      "60+": 168,
+      "blank": 0
+    },
+    "other": {
+      "<1": 0,
+      "1-4": 0,
+      "5-16": 0,
+      "17-59": 0,
+      "60+": 0,
+      "blank": 0
+    }
+  }
 }

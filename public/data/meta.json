@@ -1,13 +1,13 @@
 {
-  "synced_at": "2026-08-29T19:32:46.043Z",
+  "synced_at": "2026-12-01T14:53:37.441Z",
   "source_url": "https://ndrrma.gov.np/api/v1/rescues/",
   "counts": {
-    "rescued_count": 6633,
-    "verified_records": 2189,
-    "nepali_count": 2034,
-    "foreign_count": 155,
-    "rescued_person_records": 2189,
-    "rescued_locations": 21,
+    "rescued_count": 7514,
+    "verified_records": 4898,
+    "nepali_count": 4595,
+    "foreign_count": 303,
+    "rescued_person_records": 4898,
+    "rescued_locations": 67,
     "stationed_locations": 11
   }
 }

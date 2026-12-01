@@ -86,7 +86,6 @@ function normalizePerson(person) {
     nationality: nationality || null,
     country: country || null,
     gender: person.gender ?? null,
-    remarks: trimString(person.remarks ?? "") || null,
   };
 }
 

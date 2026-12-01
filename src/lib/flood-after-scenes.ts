@@ -22,8 +22,20 @@ export function pinnedSceneId(slug: string, data: FloodAfterScenesData): string 
   return data.frameDefaults[slug] ?? null;
 }
 
+// Nearest OpenStreetMap places for stops the published data only numbers (looked up 2026-12-01).
+// Display only: slugs still come from the published label, so imagery pins and ?loc= links keep working.
+const PLACE_NAMES: Record<string, { en: string; ne: string }> = {
+  "corridor-km-90": { en: "Betrawati", ne: "बेत्रावती" }, // 1.0 km away
+  "corridor-km-120": { en: "Near Galchhi", ne: "गल्छी नजिक" }, // 3.0 km away
+  "corridor-km-135": { en: "Ghatbesi", ne: "घाटबेंसी" }, // 0.4 km away
+};
+
+export function stopLabelEn(label: string): string {
+  return PLACE_NAMES[slugify(label)]?.en ?? label;
+}
+
 export function stopLabelNe(slug: string, data: FloodAfterScenesData): string | undefined {
-  return data.labelsNe[slug];
+  return PLACE_NAMES[slug]?.ne ?? data.labelsNe[slug];
 }
 
 export function selectStoryFrames(frames: FloodFrame[], data: FloodAfterScenesData): FloodFrame[] {
