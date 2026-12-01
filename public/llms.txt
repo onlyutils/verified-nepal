@@ -16,6 +16,12 @@ The site attempts to refresh NDRRMA figures every 5 minutes while open. Bundled 
 - [Ledger](https://verifiednepal.com/ledger): public record of fulfilled aid, who received what, where and when. Nothing private is shown.
 - [Audit log](https://verifiednepal.com/audit): every moderator action, newest first, with names and targets masked.
 - [Articles](https://verifiednepal.com/articles): moderated community writing on mountains and climate; each article lives at /articles/{id}.
+- [Trishuli flood, before and after](https://verifiednepal.com/flood-impact): satellite imagery of the 26 August 2026 flash flood, triggered by the Langtang Lirung glacier collapse, along about 225 km of river from Rasuwa to Chitwan.
+- [How it works](https://verifiednepal.com/how-to): finding and giving relief, what moderators verify, and how requests move from review to delivery.
+- [Verified incidents](https://verifiednepal.com/incidents): community-reported emergencies that moderators have verified.
+- [Coverage by ward](https://verifiednepal.com/coverage): where verified help has and has not reached.
+- [Climate](https://verifiednepal.com/climate): Nepal's share of global warming compared with other countries.
+- [Local updates](https://news.verifiednepal.com/): the companion local news site.
 - [Info & Help](https://verifiednepal.com/info): official emergency hotlines, data sources, how to report a missing person or ask for help.
 - [Privacy & Terms](https://verifiednepal.com/privacy): data handling, liability, and source-attribution policy.
 
@@ -26,5 +32,5 @@ The site attempts to refresh NDRRMA figures every 5 minutes while open. Bundled 
 
 ## Notes
 
-- This site sets no cookies and runs no analytics.
+- This site counts its own page views without cookies, IP addresses or device identifiers (see Privacy).
 - Source: [github.com/onlyutils/verified-nepal](https://github.com/onlyutils/verified-nepal).

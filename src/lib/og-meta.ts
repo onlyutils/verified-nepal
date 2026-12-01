@@ -103,37 +103,37 @@ export const STATIC_PAGE_META: Record<string, ShareMeta> = {
     image: "/brand/og-poster.png",
   },
   missing: {
-    title: "Someone missing? Do this first · verifiedNepal",
+    title: "Missing in the Nepal flood? What to do first · verifiedNepal",
     description: "A volunteer-written guide to the official channels and helplines, in the order that helps most.",
     image: "/brand/og-missing.png",
   },
   getHelp: {
-    title: "Get help — register a need · verifiedNepal",
+    title: "Get disaster relief help in Nepal · verifiedNepal",
     description: "Register a need in minutes — a moderator reviews it before anything goes public. Your name stays masked.",
     image: "/brand/og-get-help.png",
   },
   giveHelp: {
-    title: "Give help · verifiedNepal",
+    title: "Give disaster relief help in Nepal · verifiedNepal",
     description: "Verified requests with masked identities — respond to a need or register an offer, connected through a moderator.",
     image: "/brand/og-give-help.png",
   },
   dropCenters: {
-    title: "Drop centers · verifiedNepal",
+    title: "Nepal flood relief drop centers · verifiedNepal",
     description: "Live stock and activity from independent relief centers across Nepal — food, water and shelter goods, logged in the open.",
     image: "/brand/og-drop-centers.png",
   },
   projects: {
-    title: "Community projects · verifiedNepal",
+    title: "Community rebuilding projects in Nepal · verifiedNepal",
     description: "Verified infrastructure projects — tuin, bridges, trails, water and schools. Money goes straight to local committees.",
     image: "/brand/og-projects.png",
   },
   floodImpact: {
-    title: "Trishuli flood — before and after · verifiedNepal",
+    title: "Trishuli flood: before and after satellite images · verifiedNepal",
     description: "Explore satellite before-and-after imagery of the Trishuli flash flood, from Rasuwa through Trishuli Bazaar and Devighat to Chitwan.",
     image: "/brand/og-card.png",
   },
   info: {
-    title: "Info & help · verifiedNepal",
+    title: "Nepal emergency helplines and rescue links · verifiedNepal",
     description: "Find official rescue links and emergency helplines, learn how to donate safely, and understand how this independent, volunteer-run site works.",
     image: "/brand/og-card.png",
   },
@@ -173,7 +173,7 @@ export const STATIC_PAGE_META: Record<string, ShareMeta> = {
     image: "/brand/og-card.png",
   },
   incidents: {
-    title: "Verified incidents · verifiedNepal",
+    title: "Verified disaster incidents in Nepal · verifiedNepal",
     description: "Browse current and past community-reported emergencies that moderators have verified, with summaries and affected districts.",
     image: "/brand/og-card.png",
   },
