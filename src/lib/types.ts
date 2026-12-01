@@ -55,7 +55,6 @@ export interface PersonRecord {
   nationality: string | null;
   country: string | null;
   gender: string | null;
-  remarks: string | null;
 }
 
 export interface MissingPersonRecord {
