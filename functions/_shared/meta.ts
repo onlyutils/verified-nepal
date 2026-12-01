@@ -36,6 +36,8 @@ export function applyMeta(page: Response, meta: ShareMeta, canonical: string, ty
     .on("title", { element: (e: Element) => e.setInnerContent(meta.title) })
     .on('meta[property="og:title"], meta[name="twitter:title"]', set("content", meta.title))
     .on('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]', set("content", meta.description))
+    .on("#root > h1", { element: (e: Element) => e.setInnerContent(meta.title.replace(/ · verifiedNepal$/, "")) })
+    .on("#seo-summary", { element: (e: Element) => e.setInnerContent(meta.description) })
     .on('meta[property="og:url"]', set("content", canonical))
     .on('meta[property="og:type"]', set("content", type))
     .on('link[rel="canonical"]', set("href", canonical));
@@ -54,5 +56,20 @@ export function appendJsonLd(page: Response, data: Record<string, unknown>): Res
   const json = JSON.stringify(data).replace(/</g, "\\u003c");
   return new HTMLRewriter()
     .on("head", { element: (e: Element) => e.append(`<script type="application/ld+json">${json}</script>`, { html: true }) })
+    .transform(page);
+}
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/**
+ * Answer text for crawlers that don't run JS (most AI search bots). React
+ * replaces it on mount, so only pass copy the rendered page also shows.
+ */
+export function appendContent(page: Response, sections: Array<{ title: string; body: string[] }>): Response {
+  const html = sections
+    .map((s) => `<h2>${esc(s.title)}</h2>${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}`)
+    .join("");
+  return new HTMLRewriter()
+    .on("#seo-summary", { element: (e: Element) => e.after(html, { html: true }) })
     .transform(page);
 }
