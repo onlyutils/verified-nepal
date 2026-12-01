@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: audit log (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Record tables on the three public-record pages (ledger, audit, coverage). */
+.showing { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .75rem; }
+.mock-states .table-wrap { background: var(--bg); }
+.explain { max-width: 52rem; }
+.explain th { width: 15rem; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 47.99rem) {
+  /* Phone: the column name sits beside its value, so one record takes half the height. */
+  .table-stack td[data-label] { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: .75rem; align-items: baseline; justify-items: start; }
+  .explain th { width: auto; }
+  .nowrap { white-space: normal; }
+}
+/* A4 portrait is narrower than the 48rem stacking breakpoint in vn.css, so the record prints in landscape to stay a table. */
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  /* A4, black and white: black rules, no tints. */
+  .table-wrap, .table th, .table td { border-color: #000; }
+  .table thead th { background: none; color: #000; }
+  .table tr { break-inside: avoid; }
+  .muted, .src, .lead { color: #000; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back no-print" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="अडिट लग">Audit log</h1>
+        <p class="lead" data-ne="हरेक मोडरेटर कार्य सार्वजनिक छ — मोडरेटरहरू समुदायप्रति पनि उत्तरदायी छन्। नाम र लक्ष्यहरू मास्क गरिएका छन्। नयाँदेखि पुरानोसम्म देखाइएको छ।">Every moderator action is public. Moderators answer to the community too. Names and targets are shortened, and the newest entry comes first.</p>
+      </div>
+      <div class="page-actions no-print">
+        <button class="btn btn-quiet" type="button" onclick="window.print()"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट">Print</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <form class="filters no-print" aria-label="Choose a month">
+      <div class="field">
+        <label for="audit-month" data-ne="महिना">Month</label>
+        <select class="input" id="audit-month">
+          <option value="2026-12" data-ne="डिसेम्बर २०२६">December 2026</option>
+          <option value="2026-11" data-ne="नोभेम्बर २०२६">November 2026</option>
+          <option value="2026-10" data-ne="अक्टोबर २०२६">October 2026</option>
+          <option value="2026-09" data-ne="सेप्टेम्बर २०२६">September 2026</option>
+          <option value="2026-08" data-ne="अगस्ट २०२६">August 2026</option>
+          <option value="2026-07" data-ne="जुलाई २०२६">July 2026</option>
+          <option value="2026-06" data-ne="जुन २०२६">June 2026</option>
+          <option value="2026-05" data-ne="मे २०२६">May 2026</option>
+          <option value="2026-04" data-ne="अप्रिल २०२६">April 2026</option>
+          <option value="2026-03" data-ne="मार्च २०२६">March 2026</option>
+          <option value="2026-02" data-ne="फेब्रुअरी २०२६">February 2026</option>
+          <option value="2026-01" data-ne="जनवरी २०२६">January 2026</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="showing"><strong data-ne="डिसेम्बर २०२६">December 2026</strong></p>
+
+    <div class="empty">
+      <strong data-ne="यो महिनाका लागि कुनै अडिट छैन।">No audit entries for this month.</strong>
+      <p data-ne="मोडरेटर वा एडमिनले केही प्रकाशित, अस्वीकृत, प्रमाणित वा परिवर्तन गर्दा हरेक पटक एक लाइन लेखिन्छ। अघिल्ला प्रविष्टि हेर्न अर्को महिना छान्नुहोस्।">One line is written each time a moderator or admin publishes, rejects, verifies or changes something. Choose another month to see earlier entries.</p>
+    </div>
+
+    <section class="stack" style="--gap:1rem; margin-top:3.5rem" aria-labelledby="explain-title">
+      <h2 class="h2" id="explain-title" data-ne="हरेक लाइनमा के हुन्छ">What each line shows</h2>
+      <div class="table-wrap explain">
+        <table class="table table-stack">
+          <tbody>
+            <tr><th scope="row" data-ne="समय">Time</th><td data-ne="नेपाली समय अनुसार मिति र समय।">The date and time, in Nepal time.</td></tr>
+            <tr><th scope="row" data-ne="कर्ता">Actor</th><td data-ne="काम गर्ने मोडरेटर, एडमिन वा सहयोगी। नाम छोटो पारिएको हुन्छ।">The moderator, admin or helper who acted. The name is shortened.</td></tr>
+            <tr><th scope="row" data-ne="कार्य">Action</th><td data-ne="के गरियो: प्रकाशित, अस्वीकृत, जोडिएको, पूरा भएको, प्रयोग गरिएको, प्रमाणित, निलम्बित, भूमिका परिवर्तन र अन्य।">What was done: Published, Rejected, Matched, Fulfilled, Redeemed, Verified, Suspended, Role changed and others.</td></tr>
+            <tr><th scope="row" data-ne="लक्ष्य">Target</th><td data-ne="केमा गरियो: आवश्यकता, प्रस्ताव, विपद्, कथा, परियोजना, लेख, संस्था, सङ्कलन केन्द्र वा प्रयोगकर्ता।">What it was done to: a need, offer, disaster, story, project, article, organization, drop center or user.</td></tr>
+            <tr><th scope="row" data-ne="कारण">Reason</th><td data-ne="किन गरियो, कारण चाहिने अवस्थामा। जस्तै, अस्वीकृत गर्दा।">Why, where a reason is required. For example, when something is rejected.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cluster no-print" style="--gap:.25rem 1.5rem">
+        <a class="link" href="ledger.html"><span data-ne="सार्वजनिक लेजर">Public ledger</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="https://github.com/onlyutils/verified-nepal/blob/main/docs/MODERATION-GUIDELINES.md"><span data-ne="मोडरेसन नियम पढ्नुहोस्">Read the moderation rules</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="link" href="how-to.html#the-desk"><span data-ne="कसरी काम गर्छ">How it works</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<section class="mock-states">
+  <div class="wrap">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div>
+      <h2 class="h3">A month with entries</h2>
+      <p class="showing" style="margin-top:1rem"><strong data-ne="नोभेम्बर २०२६">November 2026</strong><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+      <div class="table-wrap">
+        <table class="table table-stack">
+          <thead>
+            <tr>
+              <th scope="col" data-ne="समय">Time</th>
+              <th scope="col" data-ne="कर्ता">Actor</th>
+              <th scope="col" data-ne="कार्य">Action</th>
+              <th scope="col" data-ne="लक्ष्य">Target</th>
+              <th scope="col" data-ne="कारण">Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap" data-ne="१२ मंसिर २०८३, १४:३२">28 Nov 2026, 14:32</td>
+              <td>Anita S.</td>
+              <td><strong data-ne="लाभग्राहीले पुष्टि गर्नुभयो">Beneficiary confirmed</strong></td>
+              <td><div><span lang="en">Need</span><span lang="ne">आवश्यकता</span> · Sita R.</div></td>
+              <td data-ne="दाबी कोड प्रयोग भयो">Claim code redeemed</td>
+            </tr>
+            <tr>
+              <td class="nowrap" data-ne="१२ मंसिर २०८३, १४:३०">28 Nov 2026, 14:30</td>
+              <td>Bikash G.</td>
+              <td><strong data-ne="सहयोगीले पुर्‍याउनुभयो">Helper delivered</strong></td>
+              <td><div><span lang="en">Need</span><span lang="ne">आवश्यकता</span> · Sita R.</div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr>
+              <td class="nowrap" data-ne="८ मंसिर २०८३, ०९:४०">24 Nov 2026, 09:40</td>
+              <td>Bikash G.</td>
+              <td><strong data-ne="सहयोगीले आवश्यकता लिनुभयो">Helper took need</strong></td>
+              <td><div><span lang="en">Need</span><span lang="ne">आवश्यकता</span> · Sita R.</div></td>
+              <td><span class="muted">—</span></td>
+            </tr>
+            <tr>
+              <td class="nowrap" data-ne="८ मंसिर २०८३, ०८:१५">24 Nov 2026, 08:15</td>
+              <td>Anita S.</td>
+              <td><strong data-ne="प्रकाशित">Published</strong></td>
+              <td><div><span lang="en">Need</span><span lang="ne">आवश्यकता</span> · Sita R.</div></td>
+              <td data-ne="फोनबाट पुष्टि गरियो">Confirmed by phone</td>
+            </tr>
+            <tr>
+              <td class="nowrap" data-ne="५ मंसिर २०८३, १६:२०">21 Nov 2026, 16:20</td>
+              <td>Kiran T.</td>
+              <td><strong data-ne="अस्वीकृत">Rejected</strong></td>
+              <td><div><span lang="en">Offer</span><span lang="ne">प्रस्ताव</span> · Hari K.</div></td>
+              <td data-ne="पहिलेकै प्रस्ताव दोहोरिएको">Duplicate of an earlier offer</td>
+            </tr>
+            <tr>
+              <td class="nowrap" data-ne="३ मंसिर २०८३, १०:०२">19 Nov 2026, 10:02</td>
+              <td>Kiran T.</td>
+              <td><strong data-ne="प्रमाणित">Verified</strong></td>
+              <td><div><span lang="en">Organization · Example organization</span><span lang="ne">संस्था · उदाहरण संस्था</span></div></td>
+              <td data-ne="दर्ता कागजात जाँच गरियो">Registration document checked</td>
+            </tr>
+            <tr>
+              <td class="nowrap" data-ne="२६ कात्तिक २०८३, १३:४५">12 Nov 2026, 13:45</td>
+              <td>Suman L.</td>
+              <td><strong data-ne="भूमिका परिवर्तन">Role changed</strong></td>
+              <td><div><span lang="en">User</span><span lang="ne">प्रयोगकर्ता</span> · a***@example.com</div></td>
+              <td data-ne="रसुवाका मोडरेटर">Moderator for Rasuwa</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="more-row no-print"><button class="btn btn-quiet" type="button" data-ne="थप लोड गर्नुहोस्">Load more</button></div>
+    </div>
+
+    <div>
+      <h2 class="h3">The log could not load</h2>
+      <div class="alert is-bad" style="margin-top:1rem; max-width:46rem" role="alert">
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong data-ne="अडिट लोड गर्न सकिएन।">Could not load audit.</strong></p>
+        <p><button class="btn btn-quiet btn-sm" type="button" data-ne="फेरि प्रयास गर्नुहोस्">Try again</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

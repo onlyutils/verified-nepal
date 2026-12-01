@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: register a project (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <a class="back" href="projects.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="परियोजनाहरूमा फर्कनुहोस्">Back to projects</span></a>
+    <h1 data-ne="सामुदायिक परियोजना दर्ता गर्नुहोस्">Register a community project</h1>
+    <p class="lead" data-ne="तपाईंको पूर्वाधार आवश्यकताबारे बताउनुहोस्। परियोजना तपाईंको खातासँग जोड्न साइन इन गर्नुहोस्; प्रकाशन गर्नुअघि मोडरेटरले समितिलाई फोन गर्नेछ।">Tell us about your infrastructure need. Sign in so your committee's project stays connected to your account; a moderator will call before publishing.</p>
+  </div>
+
+  <div class="wrap wrap-narrow page-body">
+    <form class="form" novalidate>
+      <fieldset class="fieldset">
+        <legend data-ne="परियोजना विवरण">Project details</legend>
+        <div class="field">
+          <span class="label" id="type-label" data-ne="परियोजना प्रकार">Project type</span>
+          <div class="seg" role="radiogroup" aria-labelledby="type-label">
+            <label><input type="radio" name="type" checked><span data-ne="टुइन">Tuin</span></label>
+            <label><input type="radio" name="type"><span data-ne="पुल">Bridge</span></label>
+            <label><input type="radio" name="type"><span data-ne="गोरेटो बाटो">Trail</span></label>
+            <label><input type="radio" name="type"><span data-ne="खानेपानी">Water</span></label>
+            <label><input type="radio" name="type"><span data-ne="विद्यालय">School</span></label>
+            <label><input type="radio" name="type"><span data-ne="अन्य">Other</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="title-en" data-ne="परियोजना शीर्षक (अंग्रेजी)">Project title (English)</label>
+          <input class="input" id="title-en" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="title-ne"><span lang="en">Project title (Nepali) <span class="opt">optional</span></span><span lang="ne">परियोजना शीर्षक (नेपाली) <span class="opt">वैकल्पिक</span></span></label>
+          <input class="input" id="title-ne" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="desc-en" data-ne="विवरण (अंग्रेजी)">Description (English)</label>
+          <textarea class="input" id="desc-en" rows="5" maxlength="2000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="desc-ne"><span lang="en">Description (Nepali) <span class="opt">optional</span></span><span lang="ne">विवरण (नेपाली) <span class="opt">वैकल्पिक</span></span></label>
+          <textarea class="input" id="desc-ne" rows="5" maxlength="2000"></textarea>
+        </div>
+        <div class="field">
+          <label for="incident" data-ne="आपतकाल वा विपद्">Emergency or incident</label>
+          <select class="input" id="incident" required>
+            <option data-ne="विपद् छान्नुहोस्">Select an incident</option>
+            <option selected data-ne="त्रिशूली आकस्मिक बाढी">Trishuli flash flood</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="district" data-ne="जिल्ला">District</label>
+            <select class="input" id="district" required>
+              <option data-ne="रसुवा">Rasuwa</option>
+              <option data-ne="नुवाकोट">Nuwakot</option>
+              <option data-ne="धादिङ">Dhading</option>
+              <option data-ne="सिन्धुपाल्चोक">Sindhupalchok</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ward" data-ne="वडा नम्बर">Ward number</label>
+            <input class="input" id="ward" type="number" inputmode="numeric" min="1" max="33" value="1" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="location" data-ne="स्थान विवरण">Location description</label>
+          <input class="input" id="location" required>
+          <p class="hint" data-ne="जस्तै भोटेकोशी वडा ३, धरापानीमा अस्थायी तुइन">e.g. Bhotekoshi ward 3, temporary tuin at Dharapani</p>
+        </div>
+        <div class="field">
+          <label for="cost" data-ne="लागत अनुमान (रू)">Cost estimate (NPR)</label>
+          <input class="input" id="cost" type="number" inputmode="decimal" min="0" required>
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend data-ne="जिम्मेवार समिति">Responsible committee</legend>
+        <div class="field">
+          <label for="c-name" data-ne="समितिको नाम">Committee name</label>
+          <input class="input" id="c-name" required>
+        </div>
+        <div class="field">
+          <label for="c-contact" data-ne="सम्पर्क व्यक्ति (गोप्य)">Contact person (private)</label>
+          <input class="input" id="c-contact" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="c-phone" data-ne="सम्पर्क फोन (गोप्य)">Contact phone (private)</label>
+          <input class="input" id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+977-98XXXXXXXX" required>
+        </div>
+        <div class="field">
+          <label for="c-email"><span lang="en">Contact email (private) <span class="opt">optional</span></span><span lang="ne">सम्पर्क इमेल (गोप्य) <span class="opt">वैकल्पिक</span></span></label>
+          <input class="input" id="c-email" type="email" autocomplete="email">
+        </div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend data-ne="दाताका लागि समिति बैंक खाता">Committee bank account for donors</legend>
+        <p class="muted" data-ne="समितिलाई मोडरेटरले प्रमाणित गरेपछि भुक्तानी विवरण देखिनेछ।">Payment details will appear after a moderator verifies the committee.</p>
+        <div class="field">
+          <label for="b-name" data-ne="बैंकको नाम">Bank name</label>
+          <input class="input" id="b-name" required>
+        </div>
+        <div class="field">
+          <label for="b-holder" data-ne="खातावालाको नाम">Account holder name</label>
+          <input class="input" id="b-holder" required>
+        </div>
+        <div class="field">
+          <label for="b-number" data-ne="खाता नम्बर">Account number</label>
+          <input class="input" id="b-number" inputmode="numeric" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="b-esewa"><span lang="en">eSewa ID <span class="opt">optional</span></span><span lang="ne">eSewa ID <span class="opt">वैकल्पिक</span></span></label>
+            <input class="input" id="b-esewa">
+          </div>
+          <div class="field">
+            <label for="b-khalti"><span lang="en">Khalti ID <span class="opt">optional</span></span><span lang="ne">Khalti ID <span class="opt">वैकल्पिक</span></span></label>
+            <input class="input" id="b-khalti">
+          </div>
+        </div>
+      </fieldset>
+
+      <p class="muted" data-ne="रकम सिधै समुदाय समितिमा जान्छ — VerifiedNepal ले रकम ह्यान्डल गर्दैन।">Money goes directly to the community committee. VerifiedNepal never handles funds.</p>
+      <button class="btn btn-lg btn-block" type="submit"><span data-ne="परियोजना बुझाउनुहोस्">Submit project</span><svg class="i i-go"><use href="#i-arrow"/></svg></button>
+    </form>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">After sending: the update code, shown only once</h2>
+        <div class="stack" style="margin-top:.75rem;--gap:1.25rem">
+          <h3 class="h2" data-ne="परियोजना प्राप्त भयो">Project received</h3>
+          <div class="codebox update">
+            <p><span class="label" data-ne="तपाईंको अपडेट कोड — सुरक्षित राख्नुहोस्">Your update code: keep this safe</span><span class="code">TR9-6H3W</span></p>
+            <button class="btn btn-quiet btn-sm" type="button" data-copy="TR9-6H3W"><svg class="i"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button>
+          </div>
+          <div class="alert is-wait">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p data-ne="यो कोड एक पटक मात्र देखाइन्छ र भविष्यका प्रगति अपडेटका लागि चाहिन्छ।">This code is shown only once and is required for future progress updates.</p>
+          </div>
+          <h3 class="h3" data-ne="अब के हुन्छ">What happens next</h3>
+          <ol class="guide">
+            <li><div><p data-ne="प्रकाशन गर्नुअघि मोडरेटरले समितिलाई फोन गर्नेछ।">A moderator will call the committee before publishing.</p></div></li>
+            <li><div><p data-ne="अपडेट कोड सुरक्षित राख्नुहोस्; परियोजना अपडेट पोस्ट गर्ने यही एक मात्र तरिका हो।">Keep the update code safe; it is the only way to post project updates.</p></div></li>
+          </ol>
+          <div class="form-actions">
+            <a class="btn" href="project.html"><span data-ne="परियोजना हेर्नुहोस्">View project</span><svg class="i i-go"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-quiet" href="projects.html" data-ne="परियोजनाहरूमा फर्कनुहोस्">Back to projects</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Validation errors</h2>
+        <div class="form" style="margin-top:.75rem">
+          <div class="alert is-bad" role="alert">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p><strong data-ne="सबै आवश्यक फिल्ड पूरा गर्नुहोस्।">Please complete all required fields.</strong></p>
+          </div>
+          <div class="field">
+            <label for="e-title" data-ne="परियोजना शीर्षक (अंग्रेजी)">Project title (English)</label>
+            <input class="input" id="e-title" aria-invalid="true" aria-describedby="e-title-err">
+            <p class="err" id="e-title-err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="यो फिल्ड आवश्यक छ">This field is required</span></p>
+          </div>
+          <div class="field">
+            <label for="e-number" data-ne="खाता नम्बर">Account number</label>
+            <input class="input" id="e-number" aria-invalid="true" aria-describedby="e-number-err">
+            <p class="err" id="e-number-err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="यो फिल्ड आवश्यक छ">This field is required</span></p>
+          </div>
+          <button class="btn btn-lg btn-block" type="button"><span data-ne="परियोजना बुझाउनुहोस्">Submit project</span><svg class="i i-go"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Sending</h2>
+        <p style="margin-top:.75rem"><button class="btn btn-lg btn-block" type="button" disabled data-ne="बुझाउँदै…">Submitting…</button></p>
+      </div>
+
+      <div>
+        <h2 class="h3">Signed out: the form is replaced by this</h2>
+        <div class="panel panel-blue" style="margin-top:.75rem">
+          <h3 class="h2" data-ne="परियोजना दर्ता गर्न साइन इन गर्नुहोस्">Sign in to register a project</h3>
+          <p style="margin-top:.5rem" data-ne="तपाईंको परियोजना तपाईंसँग जोडेर समीक्षा पछ्याउन साइन इन गर्नुहोस्।">Sign in so your project stays connected to you and you can follow its review.</p>
+          <div class="form-actions" style="margin-top:1.25rem">
+            <a class="btn" href="sign-in.html"><svg class="i"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <a class="link" href="index.html" data-ne="गृहपृष्ठमा जानुहोस्">Go to home page</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

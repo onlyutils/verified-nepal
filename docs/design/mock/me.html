@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: my page (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level styles: not in vn.css. Listed in the hand-off report. */
+/* Space between the main blocks of the page. Not .stack: a nested .stack that names its own --gap would use it for its own top margin. */
+.blocks > * + * { margin-top: 3.5rem; }
+.row-title + .row-meta { margin-top: .375rem; }
+.row-title.code { font-size: 1.25rem; }
+.rows .codebox { max-width: 30rem; }
+/* Two short sections side by side on a wide screen. */
+.pair { gap: 3rem 3.5rem; }
+/* A poster row: small photo, then the record. */
+.rows > li.has-photo { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .5rem 1rem; }
+.has-photo .ph { aspect-ratio: 1; padding: .25rem; }
+.has-photo .row-side { grid-column: 1 / -1; }
+@media (min-width: 48rem) { .has-photo .row-side { grid-column: 2; } }
+/* Row actions stacked on the right on a wide screen. */
+@media (min-width: 48rem) { .row-side.col { flex-direction: column; align-items: stretch; } }
+/* Delivery timeline: Taken, Declared, Received, Handed over. Same block as on get-help.html. */
+.track { display: grid; gap: .625rem; }
+.track li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem; }
+.track .dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--faint); border-radius: 50%; background: var(--bg); }
+.track .dot .i { width: 1rem; height: 1rem; stroke-width: 2.5; }
+.track .is-done .dot { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+.track b { display: block; font-weight: 600; }
+.track time, .track small { display: block; font-size: .875rem; color: var(--muted); }
+.track li:not(.is-done) b { font-weight: 400; color: var(--muted); }
+@media (min-width: 40rem) {
+  .track { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+  .track li { grid-template-columns: 1fr; align-content: start; gap: .375rem; padding-top: .75rem; padding-right: .75rem; border-top: 2px solid var(--line); }
+  .track .is-done { border-top-color: var(--green); }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="मेरो पृष्ठ">My page</h1>
+        <p class="lead">Sita R. · sita.r@example.com <span class="tag-example"><span lang="en">Example, not a real account</span><span lang="ne">उदाहरण, वास्तविक खाता होइन</span></span></p>
+      </div>
+      <div class="page-actions">
+        <a class="btn" href="get-help.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="सहायता माग्नुहोस्">Ask for help</span></a>
+        <button class="btn btn-quiet" type="button" data-ne="साइन आउट">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <div class="blocks">
+      <div class="alert is-info" role="status">
+        <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+        <p><strong data-ne="नपढिएको गतिविधि">Unread activity</strong></p>
+        <p><a href="#requests"><span lang="en">Help requests (2)</span><span lang="ne">सहायता अनुरोधहरू (२)</span></a> · <a href="#handling"><span lang="en">Needs you're handling (1)</span><span lang="ne">तपाईंले सम्हालिरहेका आवश्यकताहरू (१)</span></a></p>
+      </div>
+
+      <section class="stack" style="--gap:1rem" id="requests" aria-labelledby="requests-title">
+        <div class="cluster">
+          <h2 class="h2" id="requests-title" data-ne="सहायता अनुरोधहरू">Help requests</h2>
+          <span class="badge is-info is-plain"><span lang="en">2 new</span><span lang="ne">२ नयाँ</span></span>
+          <span class="tag-example" data-ne="उदाहरण">Example</span>
+        </div>
+        <ul class="rows">
+          <li class="row-split">
+            <div class="stack" style="--gap:1rem">
+              <div>
+                <p class="row-title code">RK7-4M2Q</p>
+                <p class="row-meta"><span class="badge is-info" data-ne="मिलान भयो">Matched</span><span class="tag" data-ne="मेरो लागि">Myself</span><span data-ne="सामग्री">Goods</span><span><span lang="en">Rasuwa · Ward 4</span><span lang="ne">रसुवा · वडा ४</span></span><span><span lang="en">Expires 26 December 2026</span><span lang="ne">११ पुष २०८३ मा समाप्त हुन्छ</span></span></p>
+              </div>
+              <p><span class="muted"><span lang="en">Taken by:</span><span lang="ne">सम्हाल्ने व्यक्ति/समूह:</span></span> <strong>Bikash T.</strong></p>
+              <div>
+                <div class="codebox claim">
+                  <p><span class="label" data-ne="दाबी कोड">Claim code</span><span class="code">CL-58KD</span></p>
+                  <button class="btn btn-quiet btn-sm" type="button" data-copy="CL-58KD"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button>
+                </div>
+                <p class="hint" data-ne="अनुरोध सम्हाल्ने सम्पादक वा फिल्डकर्मीलाई यो कोड देखाउनुहोस्।">Show this code to the moderator or field worker handling the request.</p>
+              </div>
+              <ol class="track" aria-label="Need timeline">
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="लिइयो">Taken</b><time datetime="2026-11-29T09:12"><span lang="en">29 November 2026, 09:12</span><span lang="ne">१३ मंसिर २०८३, ०९:१२</span></time></span></li>
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="सामान घोषणा भयो">Goods declared</b><time datetime="2026-11-30T16:40"><span lang="en">30 November 2026, 16:40</span><span lang="ne">१४ मंसिर २०८३, १६:४०</span></time></span></li>
+                <li><span class="dot"></span><span><b data-ne="सामान प्राप्त भयो">Goods received</b><small data-ne="बाँकी">Not yet</small></span></li>
+                <li><span class="dot"></span><span><b data-ne="हस्तान्तरण भयो">Handed over</b><small data-ne="बाँकी">Not yet</small></span></li>
+              </ol>
+              <div>
+                <h3 class="h3" data-ne="अद्यावधिक">Updates</h3>
+                <ul class="small muted stack" style="--gap:.25rem; margin-top:.375rem">
+                  <li><span lang="en">Taken by Kiran S. · 27 November 2026, 14:20</span><span lang="ne">Kiran S. ले लिनुभयो · ११ मंसिर २०८३, १४:२०</span></li>
+                  <li><span lang="en">Handed back to the open list · 28 November 2026, 10:05</span><span lang="ne">खुला सूचीमा फिर्ता · १२ मंसिर २०८३, १०:०५</span></li>
+                  <li><span lang="en">Taken by Bikash T. · 29 November 2026, 09:12</span><span lang="ne">Bikash T. ले लिनुभयो · १३ मंसिर २०८३, ०९:१२</span></li>
+                </ul>
+              </div>
+            </div>
+            <div class="row-side"><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span data-ne="नवीकरण">Renew</span></button></div>
+          </li>
+
+          <li class="row-split">
+            <div class="stack" style="--gap:1rem">
+              <div>
+                <p class="row-title code">HN3-8T5W</p>
+                <p class="row-meta"><span class="badge is-ok" data-ne="प्रकाशित">Published</span><span class="tag" data-ne="अरू कसैका लागि">Someone else</span><span data-ne="आवास">Shelter</span><span><span lang="en">Rasuwa · Ward 4</span><span lang="ne">रसुवा · वडा ४</span></span><span><span lang="en">Expires 7 December 2026</span><span lang="ne">२१ मंसिर २०८३ मा समाप्त हुन्छ</span></span></p>
+              </div>
+              <div>
+                <div class="codebox claim">
+                  <p><span class="label" data-ne="दाबी कोड">Claim code</span><span class="code">CL-27XP</span></p>
+                  <button class="btn btn-quiet btn-sm" type="button" data-copy="CL-27XP"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button>
+                </div>
+                <p class="hint" data-ne="अनुरोध सम्हाल्ने सम्पादक वा फिल्डकर्मीलाई यो कोड देखाउनुहोस्।">Show this code to the moderator or field worker handling the request.</p>
+              </div>
+            </div>
+            <div class="row-side"><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span data-ne="नवीकरण">Renew</span></button></div>
+          </li>
+
+          <li class="row-split">
+            <div>
+              <p class="row-title code">PD6-2K9C</p>
+              <p class="row-meta"><span class="badge is-wait" data-ne="लम्बित">Pending</span><span class="tag" data-ne="अरू कसैका लागि">Someone else</span><span data-ne="स्वास्थ्य">Medical</span><span><span lang="en">Rasuwa · Ward 3</span><span lang="ne">रसुवा · वडा ३</span></span><span><span lang="en">Expires 31 December 2026</span><span lang="ne">१६ पुष २०८३ मा समाप्त हुन्छ</span></span></p>
+            </div>
+            <div class="row-side"><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span data-ne="नवीकरण">Renew</span></button></div>
+          </li>
+
+          <li>
+            <div class="stack" style="--gap:1rem">
+              <div>
+                <p class="row-title code">TM4-9B6H</p>
+                <p class="row-meta"><span class="badge is-ok" data-ne="पूरा भयो">Fulfilled</span><span class="tag" data-ne="अरू कसैका लागि">Someone else</span><span data-ne="सामग्री">Goods</span><span><span lang="en">Rasuwa · Ward 3</span><span lang="ne">रसुवा · वडा ३</span></span></p>
+              </div>
+              <p><span lang="en">Family kit for 5 households</span><span lang="ne">५ घरधुरीका लागि पारिवारिक किट</span><br>
+                <span class="muted"><span lang="en">Delivered:</span><span lang="ne">पुर्‍याइयो:</span></span> <strong>Bikash T.</strong> · <span lang="en">5 households served</span><span lang="ne">५ घरधुरीमा सेवा पुग्यो</span></p>
+              <ol class="track" aria-label="Need timeline">
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="लिइयो">Taken</b><time datetime="2026-11-08T11:05"><span lang="en">8 November 2026, 11:05</span><span lang="ne">२२ कात्तिक २०८३, ११:०५</span></time></span></li>
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="सामान घोषणा भयो">Goods declared</b><time datetime="2026-11-08T17:30"><span lang="en">8 November 2026, 17:30</span><span lang="ne">२२ कात्तिक २०८३, १७:३०</span></time></span></li>
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="सामान प्राप्त भयो">Goods received</b><time datetime="2026-11-20T10:15"><span lang="en">20 November 2026, 10:15</span><span lang="ne">४ मंसिर २०८३, १०:१५</span></time></span></li>
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="हस्तान्तरण भयो">Handed over</b><time datetime="2026-11-20T13:40"><span lang="en">20 November 2026, 13:40</span><span lang="ne">४ मंसिर २०८३, १३:४०</span></time></span></li>
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="पुष्टि भयो">Confirmed</b><time datetime="2026-11-20T15:30"><span lang="en">20 November 2026, 15:30</span><span lang="ne">४ मंसिर २०८३, १५:३०</span></time></span></li>
+              </ol>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="stack" style="--gap:1rem" id="handling" aria-labelledby="handling-title">
+        <div class="cluster">
+          <h2 class="h2" id="handling-title" data-ne="तपाईंले सम्हालिरहेका आवश्यकताहरू">Needs you're handling</h2>
+          <span class="badge is-info is-plain"><span lang="en">1 new</span><span lang="ne">१ नयाँ</span></span>
+          <span class="tag-example" data-ne="उदाहरण">Example</span>
+        </div>
+        <ul class="rows">
+          <li class="row-split">
+            <div class="stack" style="--gap:1rem">
+              <div>
+                <p class="row-title" data-ne="त्रिपाल, कम्बल र चामल">Tarpaulin, blankets and rice</p>
+                <p class="row-meta"><span><span lang="en">Nuwakot · Ward 2</span><span lang="ne">नुवाकोट · वडा २</span></span><span><span lang="en">Helper group (3)</span><span lang="ne">सहयोगी समूह (३)</span></span><span class="badge is-wait"><span lang="en">Returns to the open pool in 4 days</span><span lang="ne">४ दिनमा खुला सूचीमा फर्कन्छ</span></span></p>
+              </div>
+              <p><span class="muted small" data-ne="लाभग्राहीको निजी सम्पर्क">Private beneficiary contact</span><br><strong>Maya G.</strong> · <span class="num">98XXXXXXXX</span></p>
+              <ol class="track" aria-label="Need timeline">
+                <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="लिइयो">Taken</b><time datetime="2026-11-29T10:30"><span lang="en">29 November 2026, 10:30</span><span lang="ne">१३ मंसिर २०८३, १०:३०</span></time></span></li>
+                <li><span class="dot"></span><span><b data-ne="सामान घोषणा भयो">Goods declared</b><small data-ne="बाँकी">Not yet</small></span></li>
+                <li><span class="dot"></span><span><b data-ne="सामान प्राप्त भयो">Goods received</b><small data-ne="बाँकी">Not yet</small></span></li>
+                <li><span class="dot"></span><span><b data-ne="हस्तान्तरण भयो">Handed over</b><small data-ne="बाँकी">Not yet</small></span></li>
+              </ol>
+            </div>
+            <div class="row-side col">
+              <button class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="पुर्‍याएको चिन्ह लगाउनुहोस्">Mark delivered</span></button>
+              <button class="btn btn-quiet" type="button" data-ne="फिर्ता गर्नुहोस्">Hand back</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <div class="grid-2 pair">
+        <section class="stack" style="--gap:1rem" aria-labelledby="groups-title">
+          <div class="cluster">
+            <h2 class="h2" id="groups-title" data-ne="म सहयोग गरिरहेका समूहहरू">Groups I'm helping</h2>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <ul class="rows">
+            <li>
+              <p class="row-title"><span lang="en">Helper group (3)</span><span lang="ne">सहयोगी समूह (३)</span></p>
+              <p class="row-meta"><span data-ne="नुवाकोट">Nuwakot</span></p>
+              <p class="cluster"><span data-ne="शुक्रबार रसुवासम्म ढुवानी">Transport to Rasuwa on Friday</span><span class="badge is-info" data-ne="लिइयो">Claimed</span></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="stack" style="--gap:1rem" aria-labelledby="offers-title">
+          <div class="cluster">
+            <h2 class="h2" id="offers-title" data-ne="सहायता प्रस्तावहरू">Offers to help</h2>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <ul class="rows">
+            <li>
+              <p class="row-title"><span lang="en">Transport, Skilled labor</span><span lang="ne">यातायात, दक्ष श्रम</span></p>
+              <p class="row-meta"><span><span lang="en">Rasuwa, Nuwakot</span><span lang="ne">रसुवा, नुवाकोट</span></span><span class="badge is-ok" data-ne="प्रकाशित">Published</span></p>
+            </li>
+          </ul>
+          <a class="link" href="give-help.html"><span data-ne="सहायता दिनुहोस्">Offer help</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </section>
+
+        <section class="stack" style="--gap:1rem" aria-labelledby="donations-title">
+          <div class="cluster">
+            <h2 class="h2" id="donations-title" data-ne="ड्रप सेन्टर सहयोग">Drop-center contributions</h2>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <ul class="rows">
+            <li>
+              <p class="row-title code">DR-4H7M</p>
+              <p class="row-meta"><span><span lang="en">Drop centre (example) · Nuwakot</span><span lang="ne">सङ्कलन केन्द्र (उदाहरण) · नुवाकोट</span></span><span class="badge is-ok" data-ne="प्राप्त भयो">Received</span></p>
+              <p><span lang="en">Blanket · 10 pieces</span><span lang="ne">कम्बल · १० थान</span></p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="stack" style="--gap:1rem" aria-labelledby="projects-title">
+          <div class="cluster">
+            <h2 class="h2" id="projects-title" data-ne="तपाईंले दर्ता गरेका परियोजनाहरू">Projects you registered</h2>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <ul class="rows">
+            <li>
+              <p class="row-title"><a href="project.html"><span lang="en">Trail, Ward 4</span><span lang="ne">गोरेटो बाटो, वडा ४</span></a></p>
+              <p class="row-meta"><span><span lang="en">Rasuwa · Ward 4</span><span lang="ne">रसुवा · वडा ४</span></span><span class="badge is-info" data-ne="प्रक्रियामा">In progress</span></p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="stack" style="--gap:1rem" aria-labelledby="posters-title">
+        <div class="cluster">
+          <h2 class="h2" id="posters-title" data-ne="पोस्टरहरू">Posters</h2>
+          <span class="tag-example" data-ne="उदाहरण">Example</span>
+        </div>
+        <ul class="rows">
+          <li class="has-photo">
+            <div class="ph" data-ne="फोटो">Photo</div>
+            <div>
+                <p class="row-title">Ram B.</p>
+                <p class="row-meta"><span data-ne="रसुवा">Rasuwa</span><span class="badge is-ok" data-ne="फेला परे">Found</span><span class="badge is-ok" data-ne="प्रकाशित">Published</span></p>
+            </div>
+            <div class="row-side">
+                <a class="btn btn-quiet btn-sm" href="poster.html" data-ne="खोल्नुहोस्">Open</a>
+                <button class="btn btn-quiet btn-sm" type="button"><span lang="en">Tips (2)</span><span lang="ne">जानकारी (२)</span></button>
+                <button class="btn btn-quiet btn-sm" type="button" data-ne="हराइरहेको जनाउनुहोस्">Mark missing</button>
+                <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="मेटाउनुहोस्">Delete</span></button>
+            </div>
+          </li>
+          <li class="has-photo">
+            <div class="ph" data-ne="फोटो">Photo</div>
+            <div>
+                <p class="row-title">Gita T.</p>
+                <p class="row-meta"><span data-ne="नुवाकोट">Nuwakot</span><span class="badge is-bad" data-ne="हराइरहेका">Missing</span><span class="badge is-wait" data-ne="समीक्षा पर्खँदै">Pending review</span></p>
+            </div>
+            <div class="row-side">
+                <a class="btn btn-quiet btn-sm" href="poster.html" data-ne="खोल्नुहोस्">Open</a>
+                <button class="btn btn-quiet btn-sm" type="button" data-ne="फेला परेको जनाउनुहोस्">Mark found</button>
+                <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="मेटाउनुहोस्">Delete</span></button>
+            </div>
+          </li>
+          <li class="has-photo">
+            <div class="ph" data-ne="फोटो">Photo</div>
+            <div>
+                <p class="row-title">Hari K.</p>
+                <p class="row-meta"><span data-ne="रसुवा">Rasuwa</span><span class="badge is-bad" data-ne="हराइरहेका">Missing</span><span class="badge is-bad" data-ne="अस्वीकृत">Rejected</span></p>
+                <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span><span lang="en">Reason: The photo is not clear</span><span lang="ne">कारण: फोटो प्रस्ट छैन</span></span></p>
+            </div>
+            <div class="row-side">
+                <a class="btn btn-quiet btn-sm" href="poster.html" data-ne="खोल्नुहोस्">Open</a>
+                <button class="btn btn-quiet btn-sm" type="button" data-ne="फेला परेको जनाउनुहोस्">Mark found</button>
+                <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="मेटाउनुहोस्">Delete</span></button>
+            </div>
+          </li>
+        </ul>
+        <a class="link" href="poster.html"><span data-ne="पोस्टर बनाउनुहोस्">Make a poster</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </section>
+
+      <div class="grid-2 pair">
+        <section class="stack" style="--gap:1rem" aria-labelledby="incidents-title">
+          <div class="cluster">
+            <h2 class="h2" id="incidents-title" data-ne="मैले रिपोर्ट गरेका घटनाहरू">Incidents I reported</h2>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <ul class="rows">
+            <li>
+              <p class="row-title" data-ne="रसुवामा पहिरो">Landslide in Rasuwa</p>
+              <p class="row-meta"><span data-ne="रसुवा">Rasuwa</span><span class="badge is-wait" data-ne="समीक्षा पर्खँदै">Waiting for review</span></p>
+            </li>
+            <li>
+              <p class="row-title" data-ne="नुवाकोटमा बाढी">Flood in Nuwakot</p>
+              <p class="row-meta"><span><span lang="en">Nuwakot, Dhading</span><span lang="ne">नुवाकोट, धादिङ</span></span><span class="badge is-ok" data-ne="प्रकाशित">Published</span></p>
+            </li>
+          </ul>
+          <a class="link" href="report-incident.html"><span data-ne="घटना रिपोर्ट गर्नुहोस्">Report an incident</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </section>
+
+        <section class="stack" style="--gap:1rem" aria-labelledby="articles-title">
+          <h2 class="h2" id="articles-title" data-ne="तपाईंका लेखहरू">Your articles</h2>
+          <p data-ne="तपाईंले लेखिरहेका ड्राफ्ट र पठाइएका लेखहरू यहाँ राखिन्छन्।">Drafts and submitted articles you are writing are kept here.</p>
+          <a class="link" href="articles.html"><span data-ne="तपाईंका लेखहरू">Your articles</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </section>
+
+        <section class="stack" style="--gap:1rem" aria-labelledby="story-title">
+          <h2 class="h2" id="story-title" data-ne="तपाईंको कथा">Your story</h2>
+          <p data-ne="तपाईंले VerifiedNepal मार्फत सहयोग पाउनुभयो वा दिनुभयो। फोटो वा छोटो भिडियोसँगै केही शब्द साझा गर्नुहोस्; छोटो समीक्षापछि गृहपृष्ठमा देखिन्छ।">You have received or given help through VerifiedNepal. Share a photo or a short video with a few words; it appears on the home page after a quick review.</p>
+          <form class="panel stack" style="--gap:1.125rem">
+            <div class="field">
+              <span class="label" data-ne="फोटो वा भिडियो">Photo or video</span>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span data-ne="फोटो वा भिडियो थप्नुहोस्">Add a photo or video</span></button>
+              <p class="hint" data-ne="JPEG, PNG वा WebP १० MB सम्म; MP4 वा WebM १०० MB सम्म। बालबालिकाको अनुहार वा परिचयपत्र नराख्नुहोस्।">JPEG, PNG or WebP up to 10 MB; MP4 or WebM up to 100 MB. No faces of children, no ID documents.</p>
+            </div>
+            <div class="field">
+              <label for="story-caption" data-ne="केही शब्द">A few words</label>
+              <textarea class="input" id="story-caption" maxlength="500" rows="4"></textarea>
+              <p class="hint" data-ne="५०० अक्षरसम्म। के भयो, कसले सहयोग गर्‍यो, अहिले कस्तो छ।">Up to 500 characters. What happened, who helped, how it is now.</p>
+            </div>
+            <div class="form-actions"><button class="btn" type="button" data-ne="कथा साझा गर्नुहोस्">Share story</button></div>
+          </form>
+        </section>
+
+        <section class="stack" style="--gap:1rem" aria-labelledby="work-title">
+          <div class="cluster">
+            <h2 class="h2" id="work-title" data-ne="तपाईंको काम">Your work</h2>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <p class="muted" data-ne="यो महिनामा तपाईंले गर्नुभएको कामको गणना, तपाईंका लागि मात्र।">Counts of what you did this month, private to you.</p>
+          <div class="field">
+            <label for="work-month" data-ne="महिना">Month</label>
+            <select class="input" id="work-month">
+              <option data-ne="डिसेम्बर २०२६">December 2026</option>
+              <option selected data-ne="नोभेम्बर २०२६">November 2026</option>
+            </select>
+          </div>
+          <dl class="tally">
+            <div><dt data-ne="यो महिना">This month</dt><dd><span lang="en">7</span><span lang="ne">७</span></dd></div>
+            <div><dt data-ne="हालसम्म">Lifetime</dt><dd><span lang="en">12</span><span lang="ne">१२</span></dd></div>
+          </dl>
+          <div class="table-wrap">
+            <table class="table">
+              <tbody>
+                <tr><td data-ne="अरूका लागि आवश्यकता दर्ता गरिएको">Needs registered for others</td><td class="num"><span lang="en">4</span><span lang="ne">४</span></td></tr>
+                <tr><td data-ne="आवश्यकता लिइएको">Needs taken</td><td class="num"><span lang="en">2</span><span lang="ne">२</span></td></tr>
+                <tr><td data-ne="आवश्यकता पुर्‍याइएको">Needs delivered</td><td class="num"><span lang="en">1</span><span lang="ne">१</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="stack" style="--gap:1rem" aria-labelledby="shortcuts-title">
+        <h2 class="h2" id="shortcuts-title" data-ne="छोटो बाटो">Shortcuts</h2>
+        <div class="cluster">
+          <a class="btn btn-quiet" href="org.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="मेरो संस्था">My organization</span></a>
+          <a class="btn btn-quiet" href="register-organization.html"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="संस्था दर्ता गर्नुहोस्">Register an organization</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Signed out: the gate</h2>
+        <div class="panel panel-blue stack" style="--gap:1rem">
+          <h3 class="h2" data-ne="आफ्ना कुराहरू हेर्न साइन इन गर्नुहोस्">Sign in to see your things</h3>
+          <p data-ne="साइन इन गरेर बनाएका सहायता अनुरोध, प्रस्ताव र पोस्टरहरू यहाँ देखिन्छन्। अनुरोधहरू अरू सबैका लागि गुमनाम रहन्छन्।">Help requests, offers and posters you made while signed in are listed here. Requests stay anonymous to everyone else.</p>
+          <div class="form-actions">
+            <a class="btn btn-lg" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <a class="btn btn-quiet" href="index.html" data-ne="गृहपृष्ठमा जानुहोस्">Go to home page</a>
+          </div>
+        </div>
+        <a class="link" href="get-help.html#status"><span lang="en">Have a code? Check status</span><span lang="ne">सन्दर्भ कोड छ? स्थिति हेर्नुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Signed in, nothing yet: one list of first steps instead of nine empty boxes</h2>
+        <ul class="rows">
+          <li class="row-split">
+            <p class="row-title" data-ne="अहिलेसम्म कुनै अनुरोध छैन।">No help requests yet.</p>
+            <div class="row-side"><a class="btn" href="get-help.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="सहायता माग्नुहोस्">Ask for help</span></a></div>
+          </li>
+          <li class="row-split">
+            <p class="row-title" data-ne="अहिलेसम्म कुनै प्रस्ताव छैन।">No offers yet.</p>
+            <div class="row-side"><a class="btn btn-quiet" href="give-help.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="सहायता दिनुहोस्">Offer help</span></a></div>
+          </li>
+          <li class="row-split">
+            <p class="row-title" data-ne="अहिलेसम्म सेभ गरिएको पोस्टर छैन।">No saved posters yet.</p>
+            <div class="row-side"><a class="btn btn-quiet" href="poster.html"><svg class="i" aria-hidden="true"><use href="#i-missing"/></svg><span data-ne="पोस्टर बनाउनुहोस्">Make a poster</span></a></div>
+          </li>
+          <li class="row-split">
+            <p class="row-title" data-ne="अहिलेसम्म कुनै घटना रिपोर्ट छैन।">No incident reports yet.</p>
+            <div class="row-side"><a class="btn btn-quiet" href="report-incident.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="घटना रिपोर्ट गर्नुहोस्">Report an incident</span></a></div>
+          </li>
+          <li>
+            <p class="row-title" data-ne="तपाईंको कथा">Your story</p>
+            <p class="row-text" data-ne="तपाईंले उठाउनुभएको आवश्यकता पूरा भएपछि, तपाईंको सहयोग प्रस्ताव मिलान भएपछि, वा तपाईंको संस्थाले राहत पुर्‍याएपछि तपाईं योग्य हुनुहुन्छ।">You become eligible after a need you raised is fulfilled, an offer of help is matched, or your organization delivers relief.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Dialog after "Mark delivered"</h2>
+        <div class="dialog stack" style="--gap:1.125rem" role="dialog" aria-labelledby="deliver-title">
+          <h3 class="h2" id="deliver-title" data-ne="यो आवश्यकता पुर्‍याइएको भनी चिन्ह लगाउने?">Mark this need as delivered?</h3>
+          <p class="h3" data-ne="डेलिभरी रसिद (ऐच्छिक)">Delivery receipt (optional)</p>
+          <div class="field">
+            <label for="receipt-households" data-ne="सेवा पुगेका घरधुरी">Households served</label>
+            <input class="input" id="receipt-households" type="number" inputmode="numeric" min="1" max="500">
+          </div>
+          <div class="cluster">
+            <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span data-ne="हस्तान्तरणको फोटो">Photo of the handover</span></button>
+            <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-ne="मेरो स्थान प्रयोग गर्नुहोस्">Use my location</span></button>
+          </div>
+          <p class="hint" data-ne="फोटो र स्थान मध्यस्थकर्ता र परिवारका लागि मात्र गोप्य रहन्छ। घरधुरी संख्या मात्र सार्वजनिक हुन्छ।">The photo and location stay private to moderators and the family. Only the household count is public.</p>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button" data-ne="बन्द गर्नुहोस्">Close</button>
+            <button class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="पुर्‍याएको चिन्ह लगाउनुहोस्">Mark delivered</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: find a person (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Search band: the box is the first thing on the page, on the same blue as the "I need help" door. */
+.find-hero { background: var(--blue); color: #fff; }
+.find-hero .back { color: #fff; }
+.find-form { margin-top: 1rem; max-width: 52rem; }
+.find-form label { display: block; margin-bottom: .75rem; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); color: var(--on-blue); }
+.find-row { display: grid; gap: .625rem; }
+.find-input { position: relative; }
+.find-input .i { position: absolute; left: 1rem; top: 50%; width: 1.5rem; height: 1.5rem; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.find-input input { display: block; width: 100%; min-height: 4rem; padding: .5rem 1rem .5rem 3.25rem; border: 2px solid #fff; border-radius: var(--r); background: #fff; color: var(--ink); font-size: 1.25rem; font-weight: 600; caret-color: var(--blue); }
+.find-input input::placeholder { color: var(--muted); font-weight: 400; opacity: 1; }
+.find-hint { margin-top: .75rem; max-width: 60ch; font-size: .9375rem; color: var(--on-blue); }
+
+/* Results */
+.results { padding-top: clamp(1.75rem, 4vw, 2.75rem); }
+.results .row-title { font-size: 1.375rem; }
+.results .row-meta { font-size: 1rem; }
+.results .row-meta b { font-weight: 600; color: var(--ink); }
+.results .row-meta .na { font-weight: 400; color: var(--muted); }
+.row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem 1rem; }
+.after-list { margin-top: 1.25rem; }
+
+/* What to do next: ruled link rows, as on the home page doors */
+.next { margin-top: 1rem; border-top: 1px solid var(--faint); }
+.next a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .875rem; min-height: 4rem; padding-top: .875rem; padding-bottom: .875rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.next strong { display: block; font-size: 1.125rem; line-height: 1.4; font-weight: 700; }
+.next small { display: block; font-size: .9375rem; color: var(--muted); }
+.next a:hover strong { text-decoration: underline; }
+.next .pic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--faint); border-radius: 50%; color: var(--blue); }
+.next .go { color: var(--blue); }
+.next .n { color: var(--red); font-size: 1.375rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.next .is-call .pic { color: var(--red); }
+.block { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.official { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.official p + p { margin-top: .625rem; }
+.official .btn { margin-top: 1.25rem; }
+@media (min-width: 40rem) {
+  .find-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .find-row .btn { min-height: 4rem; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="find-hero on-dark">
+    <div class="wrap wrap-mid page-head">
+      <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+      <h1 data-ne="व्यक्ति खोज्नुहोस्">Find a person</h1>
+      <form class="find-form" role="search" id="find-form">
+        <label for="person-search" data-ne="उद्धार गरिएका र हराएका व्यक्तिको आधिकारिक सूचीमा नामबाट खोज्नुहोस्।">Search the official rescued and missing lists by name.</label>
+        <div class="find-row">
+          <div class="find-input">
+            <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="person-search" type="search" name="q" value="sita" autocomplete="off" spellcheck="false" placeholder="Enter a name in English or Nepali" data-ne-placeholder="अंग्रेजी वा नेपालीमा नाम लेख्नुहोस्" aria-describedby="person-search-hint">
+          </div>
+          <button class="btn btn-light btn-lg" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="खोज्नुहोस्">Search</span></button>
+        </div>
+        <p class="find-hint" id="person-search-hint" data-ne="नेपाली वा अंग्रेजी अक्षरमा, नाम जुनसुकै क्रममा लेखे पनि हुन्छ। कम्तीमा दुई अक्षर प्रयोग गर्नुहोस्।">Nepali or English letters, with the names in any order. Use at least two characters.</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <section class="results" id="results" aria-live="polite" aria-labelledby="results-title">
+      <div class="panel-head">
+        <h2 class="h2" id="results-title"><span lang="en">3 results</span><span lang="ne">३ नतिजा</span></h2>
+        <span class="tag-example" data-ne="उदाहरण, वास्तविक अभिलेख होइन">Example, not real records</span>
+      </div>
+      <ul class="rows">
+        <li>
+          <div class="row-top">
+            <h3 class="row-title">Sita R.</h3>
+            <span class="badge is-bad" data-ne="बेपत्ता">Missing</span>
+          </div>
+          <p class="row-meta">
+            <span><span lang="en">Age</span><span lang="ne">उमेर</span>: <b><span lang="en">34</span><span lang="ne">३४</span></b></span>
+            <span><span lang="en">Last contact</span><span lang="ne">अन्तिम सम्पर्क</span>: <b><span lang="en">Syabrubesi, Rasuwa</span><span lang="ne">स्याफ्रुबेँसी, रसुवा</span></b></span>
+            <span><span lang="en">Date</span><span lang="ne">मिति</span>: <b><span lang="en">8 September 2026</span><span lang="ne">२३ भदौ २०८३</span></b></span>
+          </p>
+        </li>
+        <li>
+          <div class="row-top">
+            <h3 class="row-title">Sita T.</h3>
+            <span class="badge is-ok" data-ne="उद्धार गरिएको">Rescued</span>
+          </div>
+          <p class="row-meta">
+            <span><span lang="en">Age</span><span lang="ne">उमेर</span>: <b><span lang="en">61</span><span lang="ne">६१</span></b></span>
+            <span><span lang="en">Location</span><span lang="ne">स्थान</span>: <b><span lang="en">Sindhupalchok</span><span lang="ne">सिन्धुपाल्चोक</span></b></span>
+            <span><span lang="en">Date</span><span lang="ne">मिति</span>: <b><span lang="en">26 August 2026</span><span lang="ne">१० भदौ २०८३</span></b></span>
+          </p>
+          <p class="row-meta"><span><span lang="en">Official status</span><span lang="ne">आधिकारिक स्थिति</span>: <span lang="en">Obtained Rescued Name List</span><span lang="ne">उद्दार गरिएको प्राप्त नामावली</span></span></p>
+        </li>
+        <li>
+          <div class="row-top">
+            <h3 class="row-title">SITA K.</h3>
+            <span class="badge is-ok" data-ne="उद्धार गरिएको">Rescued</span>
+          </div>
+          <p class="row-meta">
+            <span><span lang="en">Age</span><span lang="ne">उमेर</span>: <b class="na"><span lang="en">Not available</span><span lang="ne">उपलब्ध छैन</span></b></span>
+            <span><span lang="en">Location</span><span lang="ne">स्थान</span>: <b class="na"><span lang="en">Not available</span><span lang="ne">उपलब्ध छैन</span></b></span>
+            <span><span lang="en">Date</span><span lang="ne">मिति</span>: <b class="na"><span lang="en">Not available</span><span lang="ne">उपलब्ध छैन</span></b></span>
+          </p>
+          <p class="row-meta"><span><span lang="en">Official status</span><span lang="ne">आधिकारिक स्थिति</span>: <span lang="en">Obtained Rescued Name List</span><span lang="ne">उद्दार गरिएको प्राप्त नामावली</span></span></p>
+        </li>
+      </ul>
+      <div class="alert is-info after-list">
+        <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+        <p data-ne="यी सूचीमा नभेटिनु सुरक्षित वा असुरक्षित भएको प्रमाण होइन।">Absence from these lists is not proof of safety or harm.</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="next-title">
+      <h2 class="h2" id="next-title" data-ne="खोजेको व्यक्ति भेटिएन?">Did not find the person?</h2>
+      <ul class="next">
+        <li><a href="missing.html"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-missing"/></svg></span><span><strong data-ne="कोही हराउनुभयो? पहिले यो गर्नुहोस्">Someone is missing? Do this first</strong><small data-ne="पहिले के गर्ने, र सेयर गर्न मिल्ने पोस्टर।">What to do first, and a poster you can share.</small></span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://rescue.opmcm.gov.np/person-lost-found?type=lost"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span><span><strong data-ne="सरकारी पोर्टलमा बेपत्ता व्यक्ति दर्ता गर्नुहोस्">Register the missing person on the government portal</strong><small data-ne="सर्वसाधारणले दिएका हराएका वा भेटिएका व्यक्तिका विवरणका लागि आधिकारिक OPMCM पोर्टल हेर्नुहोस्।">For public lost-and-found reports, use the official OPMCM portal.</small></span><svg class="i go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        <li><a class="is-call" href="tel:1234"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong data-ne="विपद् हटलाइन">Disaster hotline</strong><small data-ne="२४ घण्टा, देशभर">24 hours, nationwide</small></span><span class="n">1234</span></a></li>
+        <li><a class="is-call" href="tel:100"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong data-ne="नेपाल प्रहरी">Nepal Police</strong></span><span class="n">100</span></a></li>
+      </ul>
+    </section>
+
+    <section class="official split split-even" aria-label="Official source">
+      <div>
+        <h2 class="h2" data-ne="तथ्यांकमा">By the numbers</h2>
+        <dl class="kv" style="margin-top:1rem">
+          <div><dt data-ne="उद्धार गरिएको">Rescued</dt><dd class="num"><span lang="en">7,514</span><span lang="ne">७,५१४</span></dd></div>
+          <div><dt data-ne="बेपत्ता">Missing</dt><dd><span lang="en">Not available</span><span lang="ne">उपलब्ध छैन</span></dd></div>
+          <div><dt data-ne="सम्पर्क बाहिर">Out of reach</dt><dd class="num"><span lang="en">2,498</span><span lang="ne">२,४९८</span></dd></div>
+          <div><dt data-ne="परिचालित जनशक्ति">Force deployed</dt><dd class="num"><span lang="en">21,146</span><span lang="ne">२१,१४६</span></dd></div>
+          <div><dt data-ne="उद्धार अभिलेख">Rescue records</dt><dd class="num"><span lang="en">4,898</span><span lang="ne">४,८९८</span></dd></div>
+        </dl>
+        <p class="src" style="margin-top:.75rem" data-ne="स्रोत: NDRRMA। १५ मंसिर २०८३ को विवरण।">Source: NDRRMA. Snapshot of 1 December 2026.</p>
+      </div>
+      <div>
+        <h2 class="h2" data-ne="आधिकारिक अस्वीकरण">Official disclaimer</h2>
+        <div style="margin-top:1rem">
+          <p data-ne="यी सूचीमा नभेटिनु सुरक्षित वा असुरक्षित भएको प्रमाण होइन।">Absence from these lists is not proof of safety or harm.</p>
+          <p class="muted" data-ne="यस प्रणालीमा उद्धार गरिएका व्यक्तिहरूको प्रमाणित नामावली मात्र समावेश गरिएको छ।">This system contains only the verified names of rescued people.</p>
+          <p class="muted" data-ne="नयाँ नामहरू आधिकारिक रूपमा प्रमाणित हुनेबित्तिकै सूचीमा थपिनेछन्।">The list is being continuously verified and updated.</p>
+        </div>
+        <a class="btn btn-quiet" href="https://ndrrma.gov.np/en/rescue"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span data-ne="आधिकारिक स्रोतमा पुष्टि गर्नुहोस्">Verify with the official source</span></a>
+      </div>
+    </section>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-mid">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div>
+        <h2 class="h3">Before searching (the box is empty)</h2>
+        <div class="empty" style="margin-top:1rem">
+          <strong data-ne="आधिकारिक अभिलेख खोज्न नाम लेख्नुहोस्।">Type a name to search official records.</strong>
+        </div>
+      </div>
+      <div>
+        <h2 class="h3">Searching</h2>
+        <p class="muted" style="margin-top:.75rem" role="status" data-ne="आधिकारिक अभिलेख खोज्दै…">Searching official records…</p>
+      </div>
+      <div>
+        <h2 class="h3">No match</h2>
+        <div class="stack" style="margin-top:1rem">
+          <p class="h2"><span lang="en">No records match “sita magar”. Try another spelling or script.</span><span lang="ne">“sita magar” सँग मिल्ने अभिलेख भेटिएन। अर्को हिज्जे वा लिपि प्रयोग गर्नुहोस्।</span></p>
+          <p data-ne="सूचीमा नहुनु कुनै कुराको प्रमाण होइन। सूचीहरू निरन्तर अद्यावधिक हुन्छन्, त्यसैले हरेक दिन फेरि खोज्नुहोस्।">Not being listed is not proof of anything. Lists are updated continuously, so search again every day.</p>
+        </div>
+        <ul class="next" style="margin-top:1.5rem">
+          <li><a href="missing.html"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-missing"/></svg></span><span><strong data-ne="कोही हराउनुभयो? पहिले यो गर्नुहोस्">Someone is missing? Do this first</strong><small data-ne="पहिले के गर्ने, र सेयर गर्न मिल्ने पोस्टर।">What to do first, and a poster you can share.</small></span><svg class="i go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a href="https://rescue.opmcm.gov.np/person-lost-found?type=lost"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></span><span><strong data-ne="सरकारी पोर्टलमा बेपत्ता व्यक्ति दर्ता गर्नुहोस्">Register the missing person on the government portal</strong><small data-ne="सर्वसाधारणले दिएका हराएका वा भेटिएका व्यक्तिका विवरणका लागि आधिकारिक OPMCM पोर्टल हेर्नुहोस्।">For public lost-and-found reports, use the official OPMCM portal.</small></span><svg class="i go" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+          <li><a class="is-call" href="tel:1234"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong data-ne="विपद् हटलाइन">Disaster hotline</strong><small data-ne="२४ घण्टा, देशभर">24 hours, nationwide</small></span><span class="n">1234</span></a></li>
+          <li><a class="is-call" href="tel:100"><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong data-ne="नेपाल प्रहरी">Nepal Police</strong></span><span class="n">100</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="h3">Source unavailable (one list or both; results from the other list still show)</h2>
+        <div class="stack" style="margin-top:1rem">
+          <div class="alert is-bad" role="alert">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p data-ne="उद्धार अभिलेख अहिले उपलब्ध छैन। पछि फेरि प्रयास गर्नुहोस्।">Rescued records are temporarily unavailable. Try again later.</p>
+          </div>
+          <div class="alert is-bad" role="alert">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p data-ne="बेपत्ता व्यक्तिका अभिलेख अहिले उपलब्ध छैनन्। पछि फेरि प्रयास गर्नुहोस्।">Missing-person records are temporarily unavailable. Try again later.</p>
+          </div>
+          <div class="cluster">
+            <a class="btn" href="https://ndrrma.gov.np/en/rescue"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span data-ne="आधिकारिक स्रोतमा पुष्टि गर्नुहोस्">Verify with the official source</span></a>
+            <a class="btn btn-quiet" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span data-ne="विपद् हटलाइन">Disaster hotline</span> <b class="num">1234</b></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// Mock: the search does not run; submitting moves to the example results.
+document.getElementById("find-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  document.getElementById("results").scrollIntoView();
+});
+</script>
+</body>
+</html>

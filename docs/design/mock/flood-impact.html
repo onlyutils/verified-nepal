@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: flood impact (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page head: the three facts sit beside the title on a wide screen */
+.facts { flex: 1 1 20rem; max-width: 30rem; }
+
+/* Two columns, 5/7, as in the home page's flood section */
+.two { display: grid; gap: 2.5rem; }
+.two > * { min-width: 0; }
+
+/* The flood record: copied from index.html so the two pages match */
+.flood { background: var(--ink); color: #fff; }
+.flood .src { color: var(--faint); }
+.flood .src a, .flood figcaption a { color: #fff; }
+.toll { margin-top: 2rem; }
+.toll > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: .625rem; padding-bottom: .625rem; border-top: 1px solid rgb(255 255 255 / .2); }
+.toll > div:last-child { border-bottom: 1px solid rgb(255 255 255 / .2); }
+.toll dt { color: var(--faint); }
+.toll dd { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.toll + .src { margin-top: 1rem; }
+.compare-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: #2a2927; --pos: 32%; container-type: size; }
+.compare-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.cmp-after { clip-path: inset(0 0 0 var(--pos)); }
+.cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.cmp-tag { position: absolute; top: .75rem; padding: .25rem .625rem; border-radius: var(--r); background: rgb(28 27 26 / .78); font-size: .8125rem; font-weight: 600; pointer-events: none; }
+.cmp-tag-b { left: .75rem; }
+.cmp-tag-a { right: .75rem; }
+.compare-frame input { position: absolute; top: 0; left: -1.375rem; width: calc(100% + 2.75rem); height: 100%; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: ew-resize; }
+.compare-frame input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.compare-frame input::-moz-range-track { height: 100%; background: transparent; }
+.compare-frame input::-webkit-slider-thumb { -webkit-appearance: none; width: 2.75rem; height: 2.75rem; margin-top: calc(50cqh - 1.375rem); border: 2px solid var(--ink); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.375rem no-repeat; box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+.compare-frame input::-moz-range-thumb { width: 2.5rem; height: 2.5rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.375rem no-repeat; box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+.cmp-load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 2rem); z-index: 2; }
+.compare-frame:not(.is-loaded) img, .compare-frame:not(.is-loaded) .cmp-line, .compare-frame:not(.is-loaded) input, .compare-frame:not(.is-loaded) .cmp-tag { visibility: hidden; }
+.compare-frame.is-loaded .cmp-load { display: none; }
+.compare-frame input:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.compare figcaption { margin-top: .75rem; font-size: .875rem; color: var(--faint); max-width: 70ch; }
+.compare figcaption p + p { margin-top: .375rem; }
+
+/* Deaths by district: the shared figures rows, at reading size */
+.by-district dd { font-size: 1.25rem; letter-spacing: 0; }
+.by-district dt { color: var(--ink); }
+.notes > * + * { margin-top: .875rem; }
+.notes p { max-width: 52ch; color: var(--muted); }
+.notes .cluster { margin-top: 1.5rem; }
+
+/* The corridor: one ruled row per point, distance first */
+.stops { border-top: 1px solid var(--faint); }
+.stops > li { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .5rem 1rem; padding-top: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.stop-km { font-size: 1.375rem; line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stop-km small { font-size: .8125rem; font-weight: 500; color: var(--muted); }
+.stop-name { font-size: 1.125rem; line-height: 1.35; font-weight: 700; }
+html[lang="ne"] .stop-name { line-height: 1.5; }
+.stop-name.is-plain { font-weight: 500; color: var(--muted); }
+.stop-when { display: flex; align-items: center; gap: .375rem; margin-top: .125rem; font-size: .9375rem; color: var(--muted); }
+.stop-when .i { width: 1rem; height: 1rem; }
+.stop-frame, .stop-none { grid-column: 2; }
+.stop-frame { aspect-ratio: 5 / 2; background: var(--bg); }
+.stop-none { font-size: .875rem; color: var(--muted); }
+.corridor-side > * + * { margin-top: 1rem; }
+.corridor-side p { max-width: 46ch; }
+
+/* The gallery: picture left, words right */
+.media > li { align-items: center; }
+.media .ph { max-width: 22rem; }
+.ph-video { background: var(--ink); }
+.credits { margin-top: 2rem; }
+.credits > * + * { margin-top: 1rem; }
+
+@media (min-width: 40rem) {
+  .media > li { grid-template-columns: 14rem minmax(0, 1fr); }
+}
+@media (min-width: 48rem) {
+  .stops > li { grid-template-columns: 5.5rem minmax(0, 1fr) 15rem; align-items: start; }
+  .stop-frame, .stop-none { grid-column: 3; }
+  .stop-none { padding-top: .25rem; }
+  .stop-frame { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 64rem) {
+  .two { grid-template-columns: 5fr 7fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+  .corridor-side { position: sticky; top: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="त्रिशूली आकस्मिक बाढी, १० भदौ २०८३">Trishuli flash flood, 26 August 2026</h1>
+        <p class="lead" data-ne="यही विपद्का लागि यो साइट बनेको हो। तथ्याङ्क सरकारका हुन्, र मितिसहित देखाइएका छन्।">The disaster this site was built for, on 10 Bhadra 2083. The figures are the government's, shown with their date.</p>
+      </div>
+      <dl class="kv facts">
+        <div><dt data-ne="कहिले">When</dt><dd data-ne="१० भदौ २०८३ (२६ अगस्ट २०२६) · ०८:३७">26 Aug 2026 (10 Bhadra 2083) · 08:37</dd></div>
+        <div><dt data-ne="कारण">Trigger</dt><dd data-ne="लाङटाङ लिरुङ हिमनदी पतन">Langtang Lirung glacier collapse</dd></div>
+        <div><dt data-ne="पहुँच">Reach</dt><dd data-ne="~२२५ किमी नदी, चितवनसम्म">~225 km of river, to Chitwan</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section class="sec flood on-dark" aria-labelledby="toll-title">
+    <div class="wrap two">
+      <div>
+        <h2 id="toll-title" data-ne="आधिकारिक क्षति विवरण">Official toll</h2>
+        <dl class="toll">
+          <div><dt data-ne="मृत्यु">Deaths</dt><dd data-ne="१,४५७">1,457</dd></div>
+          <div><dt data-ne="बेपत्ता (करिब)">Missing (approximate)</dt><dd data-ne="५,२८५">5,285</dd></div>
+          <div><dt data-ne="उद्धार">Rescued</dt><dd data-ne="१३,७९५">13,795</dd></div>
+        </dl>
+        <p class="src"><span lang="en">NDRRMA figures as of 12 October 2026 (26 Asoj 2083), published 3 November. This is a dated report, not a live count.</span><span lang="ne">२६ असोज २०८३ (१२ अक्टोबर २०२६) सम्मको NDRRMA को तथ्याङ्क, ३ नोभेम्बरमा प्रकाशित। यो मिति तोकिएको प्रतिवेदन हो, प्रत्यक्ष गणना होइन।</span> <a href="https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"><span lang="en">Read the report (PDF, in Nepali)</span><span lang="ne">प्रतिवेदन पढ्नुहोस् (PDF)</span></a></p>
+      </div>
+      <figure class="compare">
+        <div class="compare-frame" id="compare">
+          <img data-src="../../../public/images/esa-trishuli-2026-08-12.jpg" alt="Trishuli River north-west of Kathmandu on 12 August, before the flood">
+          <img class="cmp-after" data-src="../../../public/images/esa-trishuli-2026-08-27.jpg" alt="The same stretch of the Trishuli on 27 August, the day after the flood">
+          <span class="cmp-tag cmp-tag-b"><span lang="en">12 August, before</span><span lang="ne">१२ अगस्ट, बाढीअघि</span></span>
+          <span class="cmp-tag cmp-tag-a"><span lang="en">27 August, the day after</span><span lang="ne">२७ अगस्ट, बाढीको भोलिपल्ट</span></span>
+          <span class="cmp-line" aria-hidden="true"></span>
+          <button class="btn btn-light cmp-load" type="button"><span lang="en">Show the satellite images (about 1.4 MB)</span><span lang="ne">उपग्रह तस्बिर देखाउनुहोस् (करिब १.४ MB)</span></button>
+          <input type="range" min="0" max="100" value="32" aria-label="Drag to compare the river before and after the flood">
+        </div>
+        <figcaption>
+          <p><span lang="en">The Trishuli River north-west of Kathmandu. Drag the handle to compare.</span><span lang="ne">काठमाडौँको उत्तर-पश्चिममा त्रिशूली नदी। तुलना गर्न ह्यान्डल तान्नुहोस्।</span></p>
+          <p><span lang="en">Contains modified Copernicus Sentinel data (2026), processed by ESA; resized. CC BY-SA 3.0 IGO. Source:</span><span lang="ne">Copernicus Sentinel को परिमार्जित डाटा (२०२६), ESA द्वारा प्रशोधित; आकार घटाइएको। CC BY-SA 3.0 IGO। स्रोत:</span> <a href="https://www.esa.int/ESA_Multimedia/Images/2026/08/Sentinel-2_captures_before_and_after_Nepal_flash_flood">ESA</a></p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="district-title">
+    <div class="wrap two">
+      <div class="notes">
+        <h2 id="district-title" data-ne="जिल्लागत मृत्यु">Deaths by district</h2>
+        <p data-ne="NDRRMA को मृत्यु सङ्ख्यामा फेला परेका मानव अङ्ग पनि समावेश छन्।">NDRRMA's death count includes recovered body parts.</p>
+        <p data-ne="बेपत्ताको सङ्ख्यामा पहिचान नभएका शव, उद्धार भइसकेका केही व्यक्ति र दोहोरिएका विवरण पनि हुन सक्ने र रुजु हुँदै जाँदा सङ्ख्या थपघट हुन सक्ने NDRRMA ले जनाएको छ।">It says the missing figure may include unidentified bodies, some people already rescued and duplicate records, and may change as it is checked.</p>
+        <p data-ne="यस साइटमा अन्यत्र देखाइएको उद्धार सूचीको तथ्याङ्क NDRRMA कै फरक डेटासेटबाट आएकाले अङ्क मिल्दैनन्।">The rescue-list figures elsewhere on this site come from a different NDRRMA dataset, so the numbers do not match.</p>
+        <div class="cluster">
+          <a class="btn" href="find-person.html"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="व्यक्ति खोज्नुहोस्">Find a person</span></a>
+          <a class="link" href="missing.html"><span data-ne="कोही हराउनुभयो?">Someone is missing</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <dl class="figures by-district">
+          <div><dt><span lang="en">Chitwan</span><span lang="ne">चितवन</span></dt><dd><span lang="en">369</span><span lang="ne">३६९</span></dd></div>
+          <div><dt><span lang="en">Rasuwa</span><span lang="ne">रसुवा</span></dt><dd><span lang="en">236</span><span lang="ne">२३६</span></dd></div>
+          <div><dt><span lang="en">Nawalparasi East</span><span lang="ne">नवलपरासी पूर्व</span></dt><dd><span lang="en">232</span><span lang="ne">२३२</span></dd></div>
+          <div><dt><span lang="en">Nawalparasi West</span><span lang="ne">नवलपरासी पश्चिम</span></dt><dd><span lang="en">222</span><span lang="ne">२२२</span></dd></div>
+          <div><dt><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span></dt><dd><span lang="en">205</span><span lang="ne">२०५</span></dd></div>
+          <div><dt><span lang="en">Gorkha</span><span lang="ne">गोरखा</span></dt><dd><span lang="en">80</span><span lang="ne">८०</span></dd></div>
+          <div><dt><span lang="en">Dhading</span><span lang="ne">धादिङ</span></dt><dd><span lang="en">73</span><span lang="ne">७३</span></dd></div>
+          <div><dt><span lang="en">Tanahun</span><span lang="ne">तनहुँ</span></dt><dd><span lang="en">38</span><span lang="ne">३८</span></dd></div>
+          <div><dt><span lang="en">Died during treatment in Kathmandu</span><span lang="ne">उपचारका क्रममा काठमाडौँ</span></dt><dd><span lang="en">2</span><span lang="ne">२</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec sec-paper" aria-labelledby="corridor-title">
+    <div class="wrap two">
+      <div class="corridor-side">
+        <h2 id="corridor-title" data-ne="नदी किनारका १६ ठाउँ">16 points along the river</h2>
+        <p data-ne="दूरी पहिलो ठाउँदेखि नदीको बाटो नापिएको हो। समय अनुमानित हो: पतनपछि बाढी त्यो ठाउँमा कहिले पुग्यो भन्ने देखाउँछ।">Distance is measured down the river from the first point. Times are approximate: they show when the flood reached each place after the collapse.</p>
+        <p><span class="mock-note">Mock: the real page keeps its interactive map here. Each stop opens its before and after frames on the map.</span></p>
+      </div>
+      <ol class="stops">
+          <li>
+            <p class="stop-km"><span lang="en">0 <small>km</small></span><span lang="ne">० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Langtang Lirung glacial lake (modeled)</span><span lang="ne">लाङटाङ लिरुङ हिमताल (मोडेल)</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">Moment of collapse</span><span lang="ne">पतनको क्षण</span></p>
+            </div>
+            
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">15 <small>km</small></span><span lang="ne">१५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 15</span><span lang="ne">करिडोर किमी १५</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~5 min after the collapse</span><span lang="ne">पतनको करिब ५ मिनेटपछि</span></p>
+            </div>
+            
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">30 <small>km</small></span><span lang="ne">३० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 30</span><span lang="ne">करिडोर किमी ३०</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~39 min after the collapse</span><span lang="ne">पतनको करिब ३९ मिनेटपछि</span></p>
+            </div>
+            
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">44 <small>km</small></span><span lang="ne">४४ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Rasuwagadhi (Nepal–China border)</span><span lang="ne">रसुवागढी (नेपाल–चीन सीमा)</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~1h 36min after the collapse</span><span lang="ne">पतनको करिब १ घण्टा ३६ मिनेटपछि</span></p>
+            </div>
+            <div class="ph stop-frame"><span lang="en">Before and after satellite frame</span><span lang="ne">बाढीअघि र पछिको स्याटेलाइट तस्बिर</span></div>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">60 <small>km</small></span><span lang="ne">६० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Syabrubesi</span><span lang="ne">स्याफ्रुबेसी</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~2h 39min after the collapse</span><span lang="ne">पतनको करिब २ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <div class="ph stop-frame"><span lang="en">Before and after satellite frame</span><span lang="ne">बाढीअघि र पछिको स्याटेलाइट तस्बिर</span></div>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">75 <small>km</small></span><span lang="ne">७५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 75</span><span lang="ne">करिडोर किमी ७५</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~3h 39min after the collapse</span><span lang="ne">पतनको करिब ३ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">90 <small>km</small></span><span lang="ne">९० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Betrawati</span><span lang="ne">बेत्रावती</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~4h 39min after the collapse</span><span lang="ne">पतनको करिब ४ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <div class="ph stop-frame"><span lang="en">Before and after satellite frame</span><span lang="ne">बाढीअघि र पछिको स्याटेलाइट तस्बिर</span></div>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">105 <small>km</small></span><span lang="ne">१०५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Devighat</span><span lang="ne">देवीघाट</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~5h 39min after the collapse</span><span lang="ne">पतनको करिब ५ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <div class="ph stop-frame"><span lang="en">Before and after satellite frame</span><span lang="ne">बाढीअघि र पछिको स्याटेलाइट तस्बिर</span></div>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">120 <small>km</small></span><span lang="ne">१२० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Near Galchhi</span><span lang="ne">गल्छी नजिक</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~6h 39min after the collapse</span><span lang="ne">पतनको करिब ६ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <div class="ph stop-frame"><span lang="en">Before and after satellite frame</span><span lang="ne">बाढीअघि र पछिको स्याटेलाइट तस्बिर</span></div>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">135 <small>km</small></span><span lang="ne">१३५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name"><span lang="en">Ghatbesi</span><span lang="ne">घाटबेंसी</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~7h 39min after the collapse</span><span lang="ne">पतनको करिब ७ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <div class="ph stop-frame"><span lang="en">Before and after satellite frame</span><span lang="ne">बाढीअघि र पछिको स्याटेलाइट तस्बिर</span></div>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">150 <small>km</small></span><span lang="ne">१५० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 150</span><span lang="ne">करिडोर किमी १५०</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~8h 39min after the collapse</span><span lang="ne">पतनको करिब ८ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">165 <small>km</small></span><span lang="ne">१६५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 165</span><span lang="ne">करिडोर किमी १६५</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~9h 39min after the collapse</span><span lang="ne">पतनको करिब ९ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">180 <small>km</small></span><span lang="ne">१८० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 180</span><span lang="ne">करिडोर किमी १८०</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~10h 39min after the collapse</span><span lang="ne">पतनको करिब १० घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">195 <small>km</small></span><span lang="ne">१९५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 195</span><span lang="ne">करिडोर किमी १९५</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~11h 39min after the collapse</span><span lang="ne">पतनको करिब ११ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">210 <small>km</small></span><span lang="ne">२१० <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 210</span><span lang="ne">करिडोर किमी २१०</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~12h 39min after the collapse</span><span lang="ne">पतनको करिब १२ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+          <li>
+            <p class="stop-km"><span lang="en">225 <small>km</small></span><span lang="ne">२२५ <small>किमी</small></span></p>
+            <div>
+              <h3 class="stop-name is-plain"><span lang="en">Corridor km 225</span><span lang="ne">करिडोर किमी २२५</span></h3>
+              <p class="stop-when"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span lang="en">~13h 39min after the collapse</span><span lang="ne">पतनको करिब १३ घण्टा ३९ मिनेटपछि</span></p>
+            </div>
+            <p class="stop-none"><span lang="en">No post-flood imagery for this stretch</span><span lang="ne">यो खण्डको बाढीपछिको तस्बिर छैन</span></p>
+          </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="media-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="media-title" data-ne="मानिसहरूले देखेको बाढी">The flood, as people saw it</h2>
+        <p class="lead" data-ne="२६ अगस्टको बाढीका सार्वजनिक स्रोतबाट सङ्कलित भिडियो र स्याटेलाइट दृश्यहरू। हरेक सामग्रीले प्रकाशित ठाउँमा लिङ्क गर्छ।">Footage and satellite views of the 26 August flood, gathered from public sources. Each item links to where it was published.</p>
+      </header>
+      <p><span class="mock-note">Mock: three items stand in for the gallery. Nothing plays or loads until it is tapped.</span></p>
+      <ul class="rows media" style="margin-top:1rem">
+          <li>
+            <div class="ph ph-video"><button class="btn btn-light" type="button"><span lang="en">Play video</span><span lang="ne">भिडियो चलाउनुहोस्</span></button></div>
+            <div>
+              <p class="row-title">Surveillance video: the second wave at Gyirong Port</p>
+              <p class="row-meta">Unknown author · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Mudslide_at_Gyirong_Port_2.webm">Wikimedia Commons</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="ph"><span lang="en">Satellite image</span><span lang="ne">स्याटेलाइट तस्बिर</span></div>
+            <div>
+              <p class="row-title">Landsat 9 view of the corridor on the day of the flood</p>
+              <p class="row-meta">Landsat 9 via USGS, processed by User:Chorchapu · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Landsat_Nepal_flood_2026-08-26.png">Wikimedia Commons</a></p>
+            </div>
+          </li>
+          <li>
+            <div class="ph"><span lang="en">Satellite image</span><span lang="ne">स्याटेलाइट तस्बिर</span></div>
+            <div>
+              <p class="row-title">Sentinel-2 view two days before the flood</p>
+              <p class="row-meta">European Space Agency · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Nepal_flood_before_2026-08-24_Copernicus_Sentinel2-L1C.png">Wikimedia Commons</a></p>
+            </div>
+          </li>
+      </ul>
+      <div class="credits">
+        <p class="src" data-ne="विकिमिडिया कमन्स र ESA बाट सार्वजनिक र क्रिएटिभ कमन्स सामग्री; भिडियो क्लिपहरू युट्युबबाट इम्बेड गरिएका हुन् र तिनका प्रकाशकको स्वामित्वमा रहन्छन्।">Public-domain and Creative Commons material via Wikimedia Commons and ESA; video clips are embedded from YouTube and remain the property of their publishers.</p>
+        <p class="src" data-ne="स्याटेलाइट तस्बिर: कोपरनिकस सेन्टिनल-२ (ESA); बाढीपछिको उच्च-रिजोल्युसन तस्बिर: Vantor Open Data (CC BY-NC 4.0), OpenAerialMap मार्फत। आधार नक्सा: Esri, Maxar, Earthstar Geographics।">Satellite photographs: Copernicus Sentinel-2 (ESA); post-flood high-resolution imagery: Vantor Open Data (CC BY-NC 4.0) via OpenAerialMap. Base map: Esri, Maxar, Earthstar Geographics.</p>
+        <div class="share" data-share="https://verifiednepal.com/flood-impact" data-share-text="Before-and-after satellite imagery of the Trishuli flood corridor."></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div>
+        <h2 class="h3">While the imagery is being prepared</h2>
+        <p class="empty" style="margin-top:.75rem" data-ne="तस्बिर तयार गर्दै…">Preparing imagery…</p>
+      </div>
+      <div>
+        <h2 class="h3">Not published yet</h2>
+        <div class="empty" style="margin-top:.75rem"><strong data-ne="यो दृश्यावलोकन अझै प्रकाशित भएको छैन।">This visualization isn't published yet.</strong></div>
+      </div>
+      <div>
+        <h2 class="h3">The imagery could not be loaded</h2>
+        <div class="alert is-bad" style="margin-top:.75rem"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="बाढीको तस्बिर लोड गर्न सकिएन। पछि फेरि प्रयास गर्नुहोस्।">Couldn't load the flood imagery. Please try again later.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+(() => {
+  // As on the home page: on a phone the two satellite images (about 1.4 MB) wait for a tap.
+  const frame = document.getElementById("compare");
+  const loadImages = () => { frame.querySelectorAll("img[data-src]").forEach((img) => { img.src = img.dataset.src; }); frame.classList.add("is-loaded"); };
+  frame.querySelector(".cmp-load").addEventListener("click", loadImages);
+  if (matchMedia("(min-width: 64rem)").matches || new URLSearchParams(location.search).get("images") !== null) loadImages();
+  frame.querySelector("input").addEventListener("input", (event) => frame.style.setProperty("--pos", event.target.value + "%"));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: report a local incident (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level styles: not in vn.css. Listed in the hand-off report. */
+.blocks > * + * { margin-top: 2rem; }
+.file-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-top: .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.verify { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .375rem .875rem; border: 1px dashed var(--faint); border-radius: var(--r); color: var(--muted); font-size: .9375rem; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <a class="back" href="incidents.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="प्रमाणित विपद्हरू">Verified incidents</span></a>
+    <h1 data-ne="स्थानीय विपद् रिपोर्ट गर्नुहोस्">Report a local incident</h1>
+    <p class="lead" data-ne="अहिलेसम्म सूचीमा नभएको आपतकाल रिपोर्ट गरेर समुदायलाई प्रतिक्रिया दिन सहयोग गर्नुहोस्।">Help the community respond by reporting an emergency that is not yet listed.</p>
+  </div>
+
+  <div class="wrap wrap-narrow page-body">
+    <div class="blocks">
+      <div class="alert is-bad">
+        <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+        <p><span lang="en"><strong>In danger?</strong> Call <a class="tel" href="tel:1234">1234</a> first.</span><span lang="ne"><strong>जोखिममा?</strong> पहिले <a class="tel" href="tel:1234">1234</a> मा फोन गर्नुहोस्।</span></p>
+      </div>
+
+      <form class="form" id="incident-form" novalidate>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <div class="field-row">
+          <div class="field">
+            <label for="incident-name" data-ne="विपद्को नाम *">Incident name *</label>
+            <input class="input" id="incident-name" maxlength="150" value="Landslide in Rasuwa" data-ne-value="रसुवामा पहिरो">
+          </div>
+          <div class="field">
+            <label for="incident-kind" data-ne="आपतकालको प्रकार *">Type of emergency *</label>
+            <input class="input" id="incident-kind" maxlength="50" value="Landslide" data-ne-value="पहिरो" placeholder="e.g. flood, landslide" data-ne-placeholder="जस्तै: बाढी, पहिरो">
+          </div>
+        </div>
+        <div class="field">
+          <label for="incident-district" data-ne="जिल्ला *">District *</label>
+          <select class="input" id="incident-district">
+            <option value="" data-ne="जिल्ला छान्नुहोस्">Select district</option>
+            <option data-ne="काठमाडौँ">Kathmandu</option>
+            <option data-ne="चितवन">Chitwan</option>
+            <option data-ne="धादिङ">Dhading</option>
+            <option data-ne="नुवाकोट">Nuwakot</option>
+            <option selected data-ne="रसुवा">Rasuwa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="incident-description" data-ne="विवरण *">Description *</label>
+          <textarea class="input" id="incident-description" rows="5" maxlength="2000" data-ne="बाटो बन्द छ। केही घरमा क्षति पुगेको छ।">The road is blocked. Some houses are damaged.</textarea>
+          <p class="hint" data-ne="के भयो, कहाँ भयो र कस्तो सहयोग चाहिन सक्छ बताउनुहोस्।">Describe what happened, where, and what kind of help may be needed.</p>
+        </div>
+        <div>
+          <div class="field-row">
+            <div class="field">
+              <span class="label" data-ne="तस्बिर (आवश्यक)">Photo (required)</span>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span data-ne="तस्बिर थप्नुहोस्">Add a photo</span></button>
+              <p class="file-row"><span>IMG_2041.jpg</span><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></p>
+            </div>
+            <div class="field">
+              <span class="label" data-ne="भिडियो (ऐच्छिक)">Video (optional)</span>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="भिडियो थप्नुहोस्">Add a video</span></button>
+            </div>
+          </div>
+          <p class="hint" data-ne="प्रमाणका लागि तस्बिर आवश्यक छ। एउटा ऐच्छिक भिडियो थप्न सक्नुहुन्छ।">A photo is required as proof. You may add one optional video.</p>
+        </div>
+        <p><span class="verify"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रमाणीकरण आवश्यक छ">Verification required</span></span></p>
+        <div>
+          <button class="btn btn-lg btn-block" type="submit"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="विपद् रिपोर्ट गर्नुहोस्">Report incident</span></button>
+          <p class="hint" data-ne="मोडरेटरले यो स्थानीय विपद् रिपोर्ट समीक्षा गर्नेछन्।">A moderator will review this local incident report.</p>
+        </div>
+      </form>
+
+      <p class="cluster"><span data-ne="आफैँलाई सहयोग चाहिएको छ?">Do you need help yourself?</span><a class="link" href="get-help.html"><span data-ne="सहयोग माग्नुहोस्">Ask for help</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Signed out: the gate replaces the form (the emergency line above stays)</h2>
+        <div class="panel panel-blue stack" style="--gap:1rem">
+          <h3 class="h2" data-ne="स्थानीय विपद् रिपोर्ट गर्न साइन इन गर्नुहोस्">Sign in to report a local incident</h3>
+          <p data-ne="विपद् रिपोर्टमा सम्पर्क गर्न सकियोस् भनेर साइन इन गरेको खाता आवश्यक छ।">A signed-in account is required so moderators can follow up on incident reports.</p>
+          <div class="form-actions">
+            <a class="btn btn-lg" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Sent with something missing</h2>
+        <div class="alert is-bad" role="alert">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="आवश्यक विवरण पूरा गरी तस्बिर थप्नुहोस्।">Complete all required fields and add a photo.</strong></p>
+        </div>
+        <button class="btn btn-lg btn-block" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="विपद् रिपोर्ट गर्नुहोस्">Report incident</span></button>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">After sending: success</h2>
+        <div class="alert is-ok" role="status">
+          <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+          <p><strong data-ne="विपद् रिपोर्ट प्राप्त भयो">Incident report received</strong></p>
+          <p data-ne="धन्यवाद। मोडरेटरले यो स्थानीय विपद् रिपोर्ट समीक्षा गर्नेछन्।">Thank you. A moderator will review this local incident report.</p>
+        </div>
+        <div class="codebox">
+          <p><span class="label" data-ne="विपद् सन्दर्भ">Incident reference</span><span class="code">INC-7Q2M</span></p>
+          <button class="btn btn-quiet btn-sm" type="button" data-copy="INC-7Q2M"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+        </div>
+        <div class="form-actions">
+          <a class="btn" href="get-help.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="सहयोग माग्नुहोस्">Ask for help</span></a>
+          <a class="btn btn-quiet" href="me.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="मेरो पृष्ठ">My page</span></a>
+          <a class="btn btn-quiet" href="incidents.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="प्रमाणित विपद्हरू">Verified incidents</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+(() => {
+  // Mock only: example values in text inputs follow the page language (vn.js swaps text and placeholders, not values).
+  const fill = () => document.querySelectorAll("[data-ne-value]").forEach((el) => {
+    if (el.dataset.enValue === undefined) el.dataset.enValue = el.value;
+    el.value = document.documentElement.lang === "ne" ? el.dataset.neValue : el.dataset.enValue;
+  });
+  fill();
+  document.querySelectorAll("[data-lang-toggle]").forEach((button) => button.addEventListener("click", fill));
+  document.getElementById("incident-form").addEventListener("submit", (event) => event.preventDefault());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: My organization, overview (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level additions (not in vn.css). Top bar: on a phone the organization moves to its own line and the account shows as an icon. */
+.app-top .org { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; }
+.app-top .acct { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-left: .5rem; font-size: .9375rem; font-weight: 600; }
+@media (max-width: 47.99rem) {
+  .app-top .org { order: 3; flex-basis: 100%; padding-bottom: .625rem; }
+  .app-top .acct span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<a class="skip" href="#main" data-ne="मुख्य सामग्रीमा जानुहोस्">Skip to main content</a>
+<header class="app-top">
+  <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="" width="32" height="32"><span data-ne="मेरो संस्था">My organization</span></a>
+  <p class="org">
+    <strong data-ne="उदाहरण राहत समूह">Example Relief Group</strong>
+    <span class="badge is-ok" data-ne="प्रमाणित — जमानत प्राप्त">Verified — vouched</span>
+    <span class="tag-example" data-ne="उदाहरण">Example</span>
+  </p>
+  <div class="tools">
+    <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+    <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+    <span class="acct"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Sita R.</span></span>
+  </div>
+</header>
+<div class="app-body">
+  <nav class="app-nav" aria-label="My organization">
+    <a href="org.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-ne="अवलोकन">Overview</span></a>
+    <a href="org-needs.html"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span data-ne="आवश्यकता">Needs</span></a>
+    <a href="org-centers.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="सङ्कलन केन्द्र">Drop centres</span></a>
+    <a href="org-center-ledger.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="केन्द्रको लेजर">Centre ledger</span></a>
+    <a href="org-distributions.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="वितरणहरू">Distributions</span></a>
+    <a href="org-team.html"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="टोली">Team</span></a>
+  </nav>
+  <main class="app-main" id="main">
+<div>
+  <h1 data-ne="उदाहरण राहत समूह">Example Relief Group</h1>
+  <p class="muted" data-ne="आफ्नो संस्था, केन्द्र र सामानको गतिविधि एउटै ठाउँमा हेर्नुहोस्।">Keep your organization, centres and goods activity in view.</p>
+</div>
+
+<section class="panel" aria-labelledby="today">
+  <div class="panel-head">
+    <h2 class="h3" id="today" data-ne="आज ध्यान दिनुपर्ने">Needs attention today</h2>
+    <span class="small muted" data-ne="१५ मंसिर २०८३, ०९:५२">1 Dec 2026, 09:52</span>
+  </div>
+  <ul class="rows">
+    <li class="row-split">
+      <div>
+        <p class="row-title"><span class="badge is-wait is-plain num" data-ne="२">2</span> <span data-ne="पुष्टि गर्न बाँकी आवत स्थानान्तरण">Inbound transfers awaiting confirmation</span></p>
+        <p class="row-meta" data-ne="धुन्चे उदाहरण केन्द्र">Dhunche example centre</p>
+      </div>
+      <div class="row-side"><a class="btn btn-quiet btn-sm" href="org-center-ledger.html#inbound"><span data-ne="लेजर खोल्नुहोस्">Open ledger</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </li>
+    <li class="row-split">
+      <div>
+        <p class="row-title"><span class="badge is-wait is-plain num" data-ne="३">3</span> <span data-ne="पुष्टि गर्न बाँकी दाताका ड्रपहरू">Donor drops awaiting confirmation</span></p>
+        <p class="row-meta" data-ne="धुन्चे उदाहरण केन्द्र">Dhunche example centre</p>
+      </div>
+      <div class="row-side"><a class="btn btn-quiet btn-sm" href="org-center-ledger.html#drops"><span data-ne="लेजर खोल्नुहोस्">Open ledger</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </li>
+    <li class="row-split">
+      <div>
+        <p class="row-title"><span class="badge is-wait is-plain num" data-ne="२">2</span> <span data-ne="खुला लिएका अनुरोध">Open taken needs</span></p>
+        <p class="row-meta"><span>Gita S.</span><span data-ne="४ दिनमा खुला सूचीमा फर्कन्छ">Returns to the open pool in 4 days</span></p>
+      </div>
+      <div class="row-side"><a class="btn btn-quiet btn-sm" href="org-needs.html"><span data-ne="आवश्यकता">Needs</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </li>
+    <li class="row-split" style="border-bottom:0;padding-bottom:0">
+      <div>
+        <p class="row-title"><span class="badge is-wait is-plain num" data-ne="३">3</span> <span data-ne="प्रविष्टि सिङ्क हुन बाँकी">entries waiting to sync</span></p>
+        <p class="row-meta" data-ne="पठाउन नमिलेसम्म यी इन्ट्रीहरू यही उपकरणमा सुरक्षित छन्।">These entries are saved on this device until they can be sent.</p>
+      </div>
+      <div class="row-side"><button class="btn btn-quiet btn-sm" type="button" data-ne="अहिले पठाउनुहोस्">Send now</button></div>
+    </li>
+  </ul>
+</section>
+
+<div class="split split-aside">
+  <section class="panel" aria-labelledby="details">
+    <div class="panel-head">
+      <h2 class="h3" id="details" data-ne="संस्थाको विवरण">Organization details</h2>
+      <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="संस्था सम्पादन गर्नुहोस्">Edit organization</span></button>
+    </div>
+    <dl class="kv">
+      <div><dt data-ne="संस्थाको नाम">Organization name</dt><dd data-ne="उदाहरण राहत समूह">Example Relief Group</dd></div>
+      <div><dt data-ne="संस्थाको प्रकार">Organization type</dt><dd data-ne="सामुदायिक समूह">Community group</dd></div>
+      <div><dt data-ne="स्थिति">Status</dt><dd data-ne="प्रमाणित — जमानत प्राप्त">Verified — vouched</dd></div>
+      <div><dt data-ne="सिफारिसहरू">Vouches</dt><dd data-ne="उदाहरण साझेदार समूह · १६ कात्तिक २०८३">Example Partner Group · 2 Nov 2026</dd></div>
+      <div><dt data-ne="सम्पर्क व्यक्ति">Contact person</dt><dd>Sita R.</dd></div>
+      <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd class="num">98XXXXXXXX</dd></div>
+      <div><dt data-ne="सम्पर्क इमेल">Contact email</dt><dd>contact@example.org</dd></div>
+      <div><dt data-ne="कार्य जिल्लाहरू">Working districts</dt><dd data-ne="रसुवा · नुवाकोट">Rasuwa · Nuwakot</dd></div>
+      <div><dt data-ne="बारेमा">About</dt><dd style="font-weight:400" data-ne="रसुवा र नुवाकोटका बाढी प्रभावित परिवारलाई खाद्यान्न र त्रिपाल पुर्‍याउने स्वयंसेवी समूह। यो संस्था नमुनाका लागि बनाइएको उदाहरण हो।">A volunteer group that takes food and tarpaulins to flood-affected families in Rasuwa and Nuwakot. This organization is an example made for the mock.</dd></div>
+      <div><dt data-ne="वेबसाइट">Website</dt><dd>https://example.org</dd></div>
+    </dl>
+  </section>
+
+  <div class="stack" style="--gap:1.5rem">
+    <section class="stack" style="--gap:.5rem" aria-labelledby="orgid">
+      <h2 class="h3" id="orgid" data-ne="संस्था आईडी">Organization ID</h2>
+      <div class="codebox">
+        <div><span class="code" style="font-size:1.25rem">EXMPL0RG7K2Q</span></div>
+        <button class="btn btn-quiet btn-sm" type="button" data-copy="EXMPL0RG7K2Q"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="आईडी कपी गर्नुहोस्">Copy ID</span></button>
+      </div>
+      <p class="hint" data-ne="तपाईंलाई जमानत दिन चाहने प्रमाणित संस्थासँग यो आईडी साझा गर्नुहोस्।">Share this ID with a verified organization if you want them to vouch for you.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="vouch">
+      <h2 class="h3" id="vouch" data-ne="संस्थाको लागि जमानत दिनुहोस्">Vouch for an organization</h2>
+      <p class="hint" data-ne="तपाईंले जमानत दिन चाहनुभएको विचाराधीन संस्थाको आईडी भर्नुहोस्। एउटा संस्थालाई एक पटक मात्र जमानत दिन सकिन्छ।">Enter the ID of a pending organization you want to vouch for. You can only vouch once per organization.</p>
+      <form class="stack" style="margin-top:1rem" onsubmit="return false">
+        <div class="field">
+          <label for="vouchId" data-ne="विचाराधीन संस्था आईडी">Pending organization ID</label>
+          <input class="input input-code" id="vouchId" autocomplete="off" placeholder="Paste organization ID" data-ne-placeholder="संस्था आईडी पेस्ट गर्नुहोस्">
+        </div>
+        <button class="btn btn-block" type="submit"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="जमानत दिनुहोस्">Vouch</span></button>
+      </form>
+    </section>
+  </div>
+</div>
+
+<p class="small muted" data-ne="स्वयंसेवकले चलाएको स्वतन्त्र साइट। यो सरकारी वेबसाइट होइन।">An independent site run by volunteers. It is not a government website.</p>
+
+<section class="mock-states">
+  <div class="wrap" style="padding:0;margin:0;max-width:46rem">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div class="stack">
+      <h2 class="h3">Pending verification</h2>
+      <div class="alert is-wait">
+        <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+        <strong data-ne="प्रमाणीकरण पर्खँदै — केन्द्रहरू प्रमाणित नभएको ब्याजसहित सार्वजनिक सूचीमा छन्">Pending verification — centres are publicly listed with an unverified badge</strong>
+        <p><span lang="en"><b>What happens next.</b> A moderator will review your organization. You can continue setting up centres and logging goods while it is pending.</span><span lang="ne"><b>अब के हुन्छ।</b> मोडरेटरले तपाईंको संस्था जाँच गर्नेछन्। विचाराधीन अवस्थामा पनि केन्द्र तयार र सामान लग गर्न सक्नुहुन्छ।</span></p>
+      </div>
+      <div class="panel stack">
+        <h3 class="h3" data-ne="प्रमाणित संस्थालाई आफ्नो लागि जमानत दिन आग्रह गर्नुहोस्">Ask a verified organization to vouch for you</h3>
+        <p data-ne="आफ्नो संस्था आईडी प्रमाणित संस्थासँग साझा गर्नुहोस्। उनीहरूले जमानत दिएपछि मोडरेटरले तपाईंलाई &quot;सिफारिस गरिएको&quot; तहमा प्रमाणित गर्न सक्छन्।">Share your organization ID with a verified organization. When they vouch for you, moderators can verify you under the &quot;vouched&quot; tier.</p>
+        <div class="field">
+          <label for="pendingId" data-ne="तपाईंको संस्था आईडी">Your organization ID</label>
+          <div class="cluster">
+            <input class="input input-code" id="pendingId" value="EXMPL0RG7K2Q" readonly style="flex:1 1 12rem;width:auto">
+            <button class="btn btn-quiet" type="button" data-copy="EXMPL0RG7K2Q"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="आईडी कपी गर्नुहोस्">Copy ID</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Offline: entries waiting to sync</h2>
+      <div class="alert is-wait">
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <strong data-ne="३ प्रविष्टि सिङ्क हुन बाँकी">3 entries waiting to sync</strong>
+        <p data-ne="पठाउन नमिलेसम्म यी इन्ट्रीहरू यही उपकरणमा सुरक्षित छन्।">These entries are saved on this device until they can be sent.</p>
+        <p><button class="btn btn-quiet btn-sm" type="button" data-ne="अहिले पठाउनुहोस्">Send now</button></p>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Before vouching: confirm</h2>
+      <div class="dialog" role="dialog" aria-labelledby="dlgVouch">
+        <h3 class="h3" id="dlgVouch" data-ne="यो संस्थाको लागि जमानत दिने?">Vouch for this organization?</h3>
+        <p class="hint"><span class="code">EXMPL9PND4T2</span></p>
+        <p style="margin-top:.75rem" data-ne="एउटा संस्थालाई एक पटक मात्र जमानत दिन सकिन्छ।">You can only vouch once per organization.</p>
+        <div class="dialog-actions">
+          <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+          <button class="btn" type="button" data-ne="जमानत दिनुहोस्">Vouch</button>
+        </div>
+      </div>
+      <p class="alert is-ok" role="status"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><strong data-ne="सफलतापूर्वक जमानत दिइयो।">Vouched successfully.</strong></p>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">No organization yet</h2>
+      <div class="panel">
+        <div class="panel-head" style="margin-bottom:0">
+          <div>
+            <h3 class="h3" data-ne="तपाईंलाई आएका निमन्त्रणा">Invitations to you</h3>
+            <p data-ne="उदाहरण राहत समूह ले तपाईंलाई कर्मचारीको रूपमा सामेल हुन निमन्त्रणा गर्‍यो।">Example Relief Group invited you to join as staff.</p>
+          </div>
+          <div class="cluster" style="--gap:.5rem">
+            <button class="btn btn-sm" type="button" data-ne="स्वीकार गर्नुहोस्">Accept</button>
+            <button class="btn btn-quiet btn-sm" type="button" data-ne="अस्वीकार गर्नुहोस्">Decline</button>
+          </div>
+        </div>
+      </div>
+      <div class="empty">
+        <strong data-ne="अझै कुनै संस्था छैन">No organization yet</strong>
+        <span data-ne="तपाईंले अझै संस्था दर्ता गर्नुभएको छैन। ड्रप सेन्टर बनाउन र सामान लग गर्न संस्था दर्ता गर्नुहोस्।">You haven’t registered an organization. Register one to create drop centres and log goods.</span>
+        <div><a class="btn" href="register-organization.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="आफ्नो संस्था दर्ता गर्नुहोस्">Register your organization</span></a></div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2 class="h3">Signed out</h2>
+      <div class="panel stack" style="max-width:28rem;text-align:center">
+        <h3 class="h3" data-ne="मेरो संस्था">My organization</h3>
+        <p class="muted" data-ne="आफ्नो संस्था र ड्रप सेन्टर हेर्न र व्यवस्थापन गर्न Google बाट साइन इन गर्नुहोस्।">Sign in with Google to view and manage your organizations and drop centres.</p>
+        <a class="btn btn-block" href="sign-in.html" data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+</div>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

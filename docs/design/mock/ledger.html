@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: ledger (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Record tables on the three public-record pages (ledger, audit, coverage). */
+.showing { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: .75rem; }
+.mock-states .table-wrap { background: var(--bg); }
+.explain { max-width: 52rem; }
+.explain th { width: 15rem; }
+@media (max-width: 47.99rem) {
+  /* Phone: the column name sits beside its value, so one record takes half the height. */
+  .table-stack td[data-label] { display: grid; grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); gap: .75rem; align-items: baseline; justify-items: start; }
+  .table-stack td.num { text-align: start; }
+  .explain th { width: auto; }
+}
+/* A4 portrait is narrower than the 48rem stacking breakpoint in vn.css, so the record prints in landscape to stay a table. */
+@page { size: A4 landscape; margin: 12mm; }
+@media print {
+  /* A4, black and white: black rules, no tints, a status reads as an outlined word. */
+  .table-wrap, .table th, .table td { border-color: #000; }
+  .table thead th { background: none; color: #000; }
+  .table tr { break-inside: avoid; }
+  .table .badge { background: none; color: #000; border: 1px solid #000; }
+  .muted, .src, .lead { color: #000; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back no-print" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="सार्वजनिक लेजर">Public ledger</h1>
+        <p class="lead" data-ne="वास्तवमा वितरण भएको सहयोगको सार्वजनिक अभिलेख — कसले, के, कहाँ र कहिले पायो। निजी विवरण देखाइँदैन।">The public record of aid that was handed over: who received it, what, where and when. Nothing private is shown.</p>
+      </div>
+      <div class="page-actions no-print">
+        <button class="btn btn-quiet" type="button" onclick="window.print()"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट">Print</span></button>
+        <a class="btn btn-quiet" href="#csv"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="CSV डाउनलोड गर्नुहोस्">Download CSV</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <form class="filters no-print" aria-label="Filter the ledger">
+      <div class="field">
+        <label for="ledger-district" data-ne="जिल्ला">District</label>
+        <select class="input" id="ledger-district"><option value="" data-ne="सबै जिल्ला">All districts</option><option value="Rasuwa" data-ne="रसुवा">Rasuwa</option><option value="Nuwakot" data-ne="नुवाकोट">Nuwakot</option><option value="Sindhupalchok" data-ne="सिन्धुपाल्चोक">Sindhupalchok</option><option value="Achham" data-ne="अछाम">Achham</option><option value="Arghakhanchi" data-ne="अर्घाखाँची">Arghakhanchi</option><option value="Baglung" data-ne="बागलुङ">Baglung</option><option value="Baitadi" data-ne="बैतडी">Baitadi</option><option value="Bajhang" data-ne="बझाङ">Bajhang</option><option value="Bajura" data-ne="बाजुरा">Bajura</option><option value="Banke" data-ne="बाँके">Banke</option><option value="Bara" data-ne="बारा">Bara</option><option value="Bardiya" data-ne="बर्दिया">Bardiya</option><option value="Bhaktapur" data-ne="भक्तपुर">Bhaktapur</option><option value="Bhojpur" data-ne="भोजपुर">Bhojpur</option><option value="Chitwan" data-ne="चितवन">Chitwan</option><option value="Dadeldhura" data-ne="डडेल्धुरा">Dadeldhura</option><option value="Dailekh" data-ne="दैलेख">Dailekh</option><option value="Dang" data-ne="दाङ">Dang</option><option value="Darchula" data-ne="दार्चुला">Darchula</option><option value="Dhading" data-ne="धादिङ">Dhading</option><option value="Dhankuta" data-ne="धनकुटा">Dhankuta</option><option value="Dhanusha" data-ne="धनुषा">Dhanusha</option><option value="Dolakha" data-ne="दोलखा">Dolakha</option><option value="Dolpa" data-ne="डोल्पा">Dolpa</option><option value="Doti" data-ne="डोटी">Doti</option><option value="Gorkha" data-ne="गोरखा">Gorkha</option><option value="Gulmi" data-ne="गुल्मी">Gulmi</option><option value="Humla" data-ne="हुम्ला">Humla</option><option value="Ilam" data-ne="इलाम">Ilam</option><option value="Jajarkot" data-ne="जाजरकोट">Jajarkot</option><option value="Jhapa" data-ne="झापा">Jhapa</option><option value="Jumla" data-ne="जुम्ला">Jumla</option><option value="Kailali" data-ne="कैलाली">Kailali</option><option value="Kalikot" data-ne="कालिकोट">Kalikot</option><option value="Kanchanpur" data-ne="कञ्चनपुर">Kanchanpur</option><option value="Kapilvastu" data-ne="कपिलवस्तु">Kapilvastu</option><option value="Kaski" data-ne="कास्की">Kaski</option><option value="Kathmandu" data-ne="काठमाडौं">Kathmandu</option><option value="Kavrepalanchok" data-ne="काभ्रेपलाञ्चोक">Kavrepalanchok</option><option value="Khotang" data-ne="खोटाङ">Khotang</option><option value="Lalitpur" data-ne="ललितपुर">Lalitpur</option><option value="Lamjung" data-ne="लमजुङ">Lamjung</option><option value="Mahottari" data-ne="महोत्तरी">Mahottari</option><option value="Makwanpur" data-ne="मकवानपुर">Makwanpur</option><option value="Manang" data-ne="मनाङ">Manang</option><option value="Morang" data-ne="मोरङ">Morang</option><option value="Mugu" data-ne="मुगु">Mugu</option><option value="Mustang" data-ne="मुस्ताङ">Mustang</option><option value="Myagdi" data-ne="म्याग्दी">Myagdi</option><option value="Nawalpur" data-ne="नवलपुर">Nawalpur</option><option value="NawalparasiWest" data-ne="नवलपरासी (बर्दघाट सुस्ता पश्चिम)">Nawalparasi West</option><option value="Okhaldhunga" data-ne="ओखलढुङ्गा">Okhaldhunga</option><option value="Palpa" data-ne="पाल्पा">Palpa</option><option value="Panchthar" data-ne="पाँचथर">Panchthar</option><option value="Parbat" data-ne="पर्वत">Parbat</option><option value="Parsa" data-ne="पर्सा">Parsa</option><option value="Pyuthan" data-ne="प्यूठान">Pyuthan</option><option value="Ramechhap" data-ne="रामेछाप">Ramechhap</option><option value="Rautahat" data-ne="रौतहट">Rautahat</option><option value="Rolpa" data-ne="रोल्पा">Rolpa</option><option value="RukumEast" data-ne="रुकुम (पूर्व)">Rukum East</option><option value="RukumWest" data-ne="रुकुम (पश्चिम)">Rukum West</option><option value="Rupandehi" data-ne="रुपन्देही">Rupandehi</option><option value="Salyan" data-ne="सल्यान">Salyan</option><option value="Sankhuwasabha" data-ne="सङ्खुवासभा">Sankhuwasabha</option><option value="Saptari" data-ne="सप्तरी">Saptari</option><option value="Sarlahi" data-ne="सर्लाही">Sarlahi</option><option value="Sindhuli" data-ne="सिन्धुली">Sindhuli</option><option value="Siraha" data-ne="सिराहा">Siraha</option><option value="Solukhumbu" data-ne="सोलुखुम्बु">Solukhumbu</option><option value="Sunsari" data-ne="सुनसरी">Sunsari</option><option value="Surkhet" data-ne="सुर्खेत">Surkhet</option><option value="Syangja" data-ne="स्याङ्जा">Syangja</option><option value="Tanahun" data-ne="तनहुँ">Tanahun</option><option value="Taplejung" data-ne="ताप्लेजुङ">Taplejung</option><option value="Tehrathum" data-ne="तेह्रथुम">Tehrathum</option><option value="Udayapur" data-ne="उदयपुर">Udayapur</option></select>
+      </div>
+      <div class="field">
+        <label for="ledger-ward" data-ne="वडा">Ward</label>
+        <select class="input" id="ledger-ward"><option value="" data-ne="सबै वडा">All wards</option><option value="1" data-ne="वडा १">Ward 1</option><option value="2" data-ne="वडा २">Ward 2</option><option value="3" data-ne="वडा ३">Ward 3</option><option value="4" data-ne="वडा ४">Ward 4</option><option value="5" data-ne="वडा ५">Ward 5</option><option value="6" data-ne="वडा ६">Ward 6</option><option value="7" data-ne="वडा ७">Ward 7</option><option value="8" data-ne="वडा ८">Ward 8</option><option value="9" data-ne="वडा ९">Ward 9</option><option value="10" data-ne="वडा १०">Ward 10</option><option value="11" data-ne="वडा ११">Ward 11</option><option value="12" data-ne="वडा १२">Ward 12</option><option value="13" data-ne="वडा १३">Ward 13</option><option value="14" data-ne="वडा १४">Ward 14</option><option value="15" data-ne="वडा १५">Ward 15</option><option value="16" data-ne="वडा १६">Ward 16</option><option value="17" data-ne="वडा १७">Ward 17</option><option value="18" data-ne="वडा १८">Ward 18</option><option value="19" data-ne="वडा १९">Ward 19</option><option value="20" data-ne="वडा २०">Ward 20</option><option value="21" data-ne="वडा २१">Ward 21</option><option value="22" data-ne="वडा २२">Ward 22</option><option value="23" data-ne="वडा २३">Ward 23</option><option value="24" data-ne="वडा २४">Ward 24</option><option value="25" data-ne="वडा २५">Ward 25</option><option value="26" data-ne="वडा २६">Ward 26</option><option value="27" data-ne="वडा २७">Ward 27</option><option value="28" data-ne="वडा २८">Ward 28</option><option value="29" data-ne="वडा २९">Ward 29</option><option value="30" data-ne="वडा ३०">Ward 30</option><option value="31" data-ne="वडा ३१">Ward 31</option><option value="32" data-ne="वडा ३२">Ward 32</option><option value="33" data-ne="वडा ३३">Ward 33</option></select>
+      </div>
+    </form>
+
+    <p class="showing"><strong data-ne="सबै जिल्ला · सबै वडा">All districts · All wards</strong></p>
+
+    <div class="empty">
+      <strong data-ne="यस फिल्टरमा अझै कुनै वितरण भएको सहयोग छैन।">No delivery has been confirmed yet for this filter.</strong>
+      <p data-ne="वितरण पुष्टि हुँदै जाँदा लेजर भरिन्छ। तपाईंको जिल्लामा खाली छ भने त्यहाँ अझै कुनै वितरण पुष्टि भएको छैन।">The ledger fills as deliveries are confirmed. If it is empty for your district, no delivery has been confirmed there yet.</p>
+      <a class="btn btn-quiet no-print" href="give-help.html"><span data-ne="जाँच गरिएका अनुरोध हेर्नुहोस्">See checked requests</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+
+    <section class="stack" style="--gap:1rem; margin-top:3.5rem" aria-labelledby="explain-title">
+      <h2 class="h2" id="explain-title" data-ne="हरेक लाइनमा के हुन्छ">What each line shows</h2>
+      <div class="table-wrap explain">
+        <table class="table table-stack">
+          <tbody>
+            <tr><th scope="row" data-ne="नाम">Name</th><td data-ne="सार्वजनिक नाम छोटो पारिन्छ, जस्तै “Sita R.”।">The public name is shortened, like “Sita R.”.</td></tr>
+            <tr><th scope="row" data-ne="जिल्ला, वडा">District, ward</th><td data-ne="ठेगाना वडासम्म मात्र देखिन्छ।">The location stops at the ward.</td></tr>
+            <tr><th scope="row" data-ne="श्रेणी">Category</th><td data-ne="सामग्री, आवास, यातायात, स्वास्थ्य, दक्ष श्रम, वा रकम / मार्गदर्शन।">Goods, shelter, transport, medical, skilled labor, or funds guidance.</td></tr>
+            <tr><th scope="row" data-ne="मिति">Date</th><td data-ne="सहयोग हस्तान्तरण भएको मिति र समय।">The date and time the aid was handed over.</td></tr>
+            <tr><th scope="row" data-ne="पुर्‍याउने">Delivered by</th><td data-ne="संस्था, सहयोगी, सहयोगी समूह, वा मैदानमा दाबी कोड प्रयोग गर्ने मोडरेटर।">An organization, a helper, a helper group, or a moderator using the claim code in the field.</td></tr>
+            <tr><th scope="row" data-ne="घरधुरी">Households</th><td data-ne="सेवा पुगेका घरधुरीको संख्या, पुर्‍याउनेले लेखेको भए।">How many households were served, when the person delivering recorded it.</td></tr>
+            <tr><th scope="row" data-ne="लाभग्राहीले पुष्टि गर्नुभयो">Confirmed by the family</th><td data-ne="परिवारले आफ्नो दाबी कोडबाट हस्तान्तरण पुष्टि गरेको हो। यसले उहाँहरूको पहिचान खुलाउँदैन।">The family confirmed the handover with their claim code. It does not reveal who they are.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cluster no-print" style="--gap:.25rem 1.5rem">
+        <a class="link" href="coverage.html"><span data-ne="वडा अनुसार पहुँच">Coverage by ward</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="audit.html"><span data-ne="अडिट लग">Audit log</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="link" href="how-to.html#giving-help"><span data-ne="कसरी काम गर्छ">How it works</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </p>
+    </section>
+  </div>
+</main>
+
+<section class="mock-states">
+  <div class="wrap">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+
+    <div>
+      <h2 class="h3">With confirmed deliveries</h2>
+      <p class="showing" style="margin-top:1rem"><strong data-ne="सबै जिल्ला · सबै वडा">All districts · All wards</strong><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+      <div class="table-wrap">
+        <table class="table table-stack">
+          <thead>
+            <tr>
+              <th scope="col" data-ne="नाम">Name</th>
+              <th scope="col" data-ne="जिल्ला">District</th>
+              <th scope="col" data-ne="श्रेणी">Category</th>
+              <th scope="col" data-ne="वडा">Ward</th>
+              <th scope="col" data-ne="मिति">Date</th>
+              <th scope="col" data-ne="पुर्‍याउने">Delivered by</th>
+              <th scope="col" class="num" data-ne="घरधुरी">Households</th>
+              <th scope="col" data-ne="लाभग्राहीले पुष्टि गर्नुभयो">Confirmed by the family</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Sita R.</th>
+              <td data-ne="रसुवा">Rasuwa</td>
+              <td data-ne="सामग्री">Goods</td>
+              <td data-ne="वडा ४">Ward 4</td>
+              <td data-ne="१२ मंसिर २०८३, १४:३२">28 Nov 2026, 14:32</td>
+              <td><div><span lang="en">Helper group (3)</span><span lang="ne">सहयोगी समूह (३)</span> <span class="tag" data-ne="समूह">Group</span></div></td>
+              <td class="num" data-ne="५">5</td>
+              <td><span class="badge is-ok" data-ne="पुष्टि भयो">Confirmed</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Ram B.</th>
+              <td data-ne="नुवाकोट">Nuwakot</td>
+              <td data-ne="आवास">Shelter</td>
+              <td data-ne="वडा २">Ward 2</td>
+              <td data-ne="८ मंसिर २०८३, ११:०५">24 Nov 2026, 11:05</td>
+              <td><div><span lang="en">Example organization</span><span lang="ne">उदाहरण संस्था</span> <span class="tag" data-ne="संस्था">Organization</span></div></td>
+              <td class="num" data-ne="१२">12</td>
+              <td><span class="badge is-ok" data-ne="पुष्टि भयो">Confirmed</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Maya T.</th>
+              <td data-ne="रसुवा">Rasuwa</td>
+              <td data-ne="स्वास्थ्य">Medical</td>
+              <td data-ne="वडा ६">Ward 6</td>
+              <td data-ne="३ मंसिर २०८३, ०९:४०">19 Nov 2026, 09:40</td>
+              <td><div>Bikash G. <span class="tag" data-ne="सहयोगी">Helper</span></div></td>
+              <td class="num"><span class="muted" data-ne="उल्लेख छैन">Not recorded</span></td>
+              <td><span class="badge is-off" data-ne="अझै पुष्टि भएको छैन">Not yet confirmed</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Dawa L.</th>
+              <td data-ne="रसुवा">Rasuwa</td>
+              <td data-ne="यातायात">Transport</td>
+              <td data-ne="वडा १">Ward 1</td>
+              <td data-ne="२६ कात्तिक २०८३, १६:२०">12 Nov 2026, 16:20</td>
+              <td><div><span lang="en">Claim code · moderator</span><span lang="ne">दाबी कोड · मोडरेटर</span> <span class="tag" data-ne="मैदान">Field</span></div></td>
+              <td class="num" data-ne="१">1</td>
+              <td><span class="badge is-ok" data-ne="पुष्टि भयो">Confirmed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="csv">
+      <h2 class="h3">Download CSV, after the button is pressed</h2>
+      <div class="dialog" style="margin-top:1rem" role="dialog" aria-labelledby="csv-title">
+        <h3 class="h3" id="csv-title" data-ne="CSV डाउनलोड गर्नुहोस्">Download CSV</h3>
+        <p style="margin-top:.5rem" data-ne="पत्रकार र अनुसन्धानकर्ताका लागि CSV">CSV for journalists and researchers</p>
+        <p class="hint" data-ne="प्रमाणीकरण आवश्यक हुन सक्छ">Verification may be required</p>
+        <div class="dialog-actions">
+          <button class="btn" type="button" disabled><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="CSV डाउनलोड गर्नुहोस्">Download CSV</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="h3">The ledger could not load</h2>
+      <div class="alert is-bad" style="margin-top:1rem; max-width:46rem" role="alert">
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p><strong data-ne="लेजर लोड गर्न सकिएन।">Could not load ledger.</strong> <span data-ne="तपाईं अफलाइन देखिनुहुन्छ। जडान जाँच गरी फेरि प्रयास गर्नुहोस्।">You appear to be offline. Check your connection and try again.</span></p>
+        <p><button class="btn btn-quiet btn-sm" type="button" data-ne="फेरि प्रयास गर्नुहोस्">Try again</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

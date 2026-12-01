@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: info and help (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Emergency numbers: one list, two columns on a wide screen so rows line up. The number is the thing to tap, so it is larger than the label. */
+.nums { display: grid; column-gap: clamp(2rem, 5vw, 4rem); border-top: 0; }
+.nums > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-top: .625rem; padding-bottom: .625rem; border-top: 1px solid var(--line); border-bottom: 0; }
+.nums .tel { font-size: 1.375rem; white-space: nowrap; }
+.nums .row-title { font-size: 1.0625rem; }
+/* The official QR code needs a white ground and a quiet frame. */
+.qr { width: fit-content; }
+.qr img { width: 10rem; height: 10rem; padding: .5rem; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.qr figcaption { max-width: 12rem; margin-top: .5rem; font-size: .875rem; color: var(--muted); }
+.qr figcaption b { display: block; color: var(--ink); overflow-wrap: anywhere; }
+.figures-sm dd { font-size: 1.5rem; }
+.linklist > li { align-items: center; padding-top: .25rem; padding-bottom: .25rem; }
+@media (min-width: 40rem) {
+  .nums { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  .tel, .link { color: #000; }
+  .sec-paper { background: none; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back no-print" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1 data-ne="जानकारी / सहयोग">Info and help</h1>
+    <p class="lead" data-ne="भेरिफाइड नेपालले नेपालका विपद् र राहतसम्बन्धी जाँच गरिएको जानकारी राख्छ। यहाँ सहयोग माग्न वा सहयोग चाहिएका व्यक्तिलाई सघाउन सक्नुहुन्छ।">verifiedNepal keeps a checked record of disaster and relief information for Nepal. Ask for help here, or find someone you can help.</p>
+  </div>
+
+  <section class="wrap wrap-mid" aria-labelledby="numbers-title" style="padding-bottom:clamp(2.5rem, 5vw, 3.5rem)">
+    <h2 class="h2" id="numbers-title" data-ne="आपतकालीन सम्पर्कहरू">Emergency contacts</h2>
+    <p style="margin-top:.5rem; max-width:60ch" data-ne="आकस्मिक उद्धार, उपचार वा सुरक्षाका लागि पहिले आधिकारिक आपतकालीन नम्बरमा फोन गर्नुहोस्।">For urgent rescue, medical or safety needs, call the official emergency numbers first.</p>
+    <ul class="rows nums" style="margin-top:1.25rem">
+      <li><div><p class="row-title"><span lang="en">Disaster hotline, NEOC / DEOC</span><span lang="ne">विपद् हटलाइन, NEOC / DEOC</span></p><p class="row-meta" data-ne="२४ घण्टा, देशभर">24 hours, nationwide</p></div><a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a></li>
+      <li><div><p class="row-title" data-ne="बाढी नियन्त्रण कक्ष">Flood control room</p><p class="row-meta" data-ne="गृह मन्त्रालय, नि:शुल्क">Home Ministry, toll-free</p></div><a class="tel" href="tel:1112"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1112</a></li>
+      <li><div><p class="row-title" data-ne="नेपाल प्रहरी">Nepal Police</p></div><a class="tel" href="tel:100"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>100</a></li>
+      <li><div><p class="row-title" data-ne="एम्बुलेन्स">Ambulance</p></div><a class="tel" href="tel:102"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>102</a></li>
+      <li><div><p class="row-title" data-ne="दमकल">Fire brigade</p></div><a class="tel" href="tel:101"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>101</a></li>
+      <li><div><p class="row-title" data-ne="नेपाल रेडक्रस हटलाइन">Nepal Red Cross hotline</p></div><a class="tel" href="tel:1130"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1130</a></li>
+      <li><div><p class="row-title" data-ne="बाल हेल्पलाइन">Child Helpline</p><p class="row-meta" data-ne="CWIN नेपाल">CWIN Nepal</p></div><a class="tel" href="tel:1098"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1098</a></li>
+      <li><div><p class="row-title" data-ne="पर्यटक प्रहरी">Tourist Police</p></div><a class="tel" href="tel:1144"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1144</a></li>
+      <li><div><p class="row-title" data-ne="बाढी नियन्त्रण कक्ष">Flood control room</p><p class="row-meta" data-ne="गृह मन्त्रालय, ल्यान्डलाइन">Home Ministry, landline</p></div><a class="tel" href="tel:+97714211208"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977 1 4211208</a></li>
+      <li><div><p class="row-title" data-ne="विदेशी नागरिकका लागि">Foreign nationals</p><p class="row-meta" data-ne="परराष्ट्र मन्त्रालय, बिहान ७ – राति १०, WhatsApp">Foreign Ministry, 7am to 10pm, WhatsApp</p></div><a class="tel" href="tel:+9779744441227"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977 974 444 1227</a></li>
+    </ul>
+  </section>
+
+  <section class="sec-tight sec-paper" aria-labelledby="fund-title">
+    <div class="wrap wrap-mid split split-aside">
+      <div class="stack" style="--gap:1rem">
+        <div class="cluster" style="--gap:.5rem 1rem">
+          <h2 class="h2" id="fund-title" data-ne="प्रधानमन्त्री विपद् राहत कोष">Prime Minister Disaster Relief Fund</h2>
+          <span class="badge is-info" data-ne="सार्वजनिक सूचना">Public notice</span>
+        </div>
+        <p style="max-width:60ch" data-ne="सहयोग सिधै उद्धार, उपचार, राहत र पुनर्स्थापनामा जान्छ। नेपाल सरकारको आधिकारिक भुक्तानी माध्यम (प्रधानमन्त्री कार्यालयका लागि नेपाल क्लियरिङ हाउसद्वारा सञ्चालित) प्रयोग गर्नुहोस्।">Donations go directly to rescue, treatment, relief and rehabilitation. Give through the Government of Nepal's official gateway, run by Nepal Clearing House Ltd for the Prime Minister's Office.</p>
+        <p style="max-width:60ch" data-ne="पैसा हामीमार्फत कहिल्यै जाँदैन। चन्दाको एक मात्र लिङ्क सरकारको राहत कोष हो।">Money never passes through us. The only donation link is the government relief fund.</p>
+        <div class="cluster no-print">
+          <a class="btn" href="https://pmdrf.nchl.com.np/"><span data-ne="अहिले सहयोग गर्नुहोस्">Donate now</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="btn btn-quiet" href="https://opmcm.gov.np/content/586/heartfelt-appeal/"><span data-ne="प्रधानमन्त्री कार्यालयको अपीलमा पुष्टि गर्नुहोस्">Verify on the Prime Minister's Office appeal</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="alert is-wait" style="max-width:46rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p data-ne='नक्कली राहत QR घुमिरहेको भनी नेपाल प्रहरीले सचेत गराएको छ। भुक्तानीअघि खाता नाम "Prime Minister Disaster Relief Fund" भएको पक्का गर्नुहोस्।'>Nepal Police has warned that fake relief QR codes are circulating. Before you pay, confirm that the account name reads "Prime Minister Disaster Relief Fund".</p>
+        </div>
+      </div>
+      <figure class="qr">
+        <img src="../../../public/brand/pmdrf-qr.svg" alt="QR code for pmdrf.nchl.com.np" width="160" height="160">
+        <figcaption><span data-ne="आधिकारिक दान पृष्ठ खोल्न स्क्यान गर्नुहोस्">Scan to open the official donation page</span><b>pmdrf.nchl.com.np</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-label="About this site and its data">
+    <div class="wrap wrap-mid split split-even">
+      <div class="stack" style="--gap:1rem">
+        <h2 class="h2" data-ne="यो साइट के हो">What this site is</h2>
+        <p data-ne="स्वयंसेवकले चलाएको स्वतन्त्र साइट। यो सरकारी वेबसाइट होइन। आपतकालमा आधिकारिक नम्बरमा फोन गर्नुहोस्।">An independent site run by volunteers. It is not a government website. In an emergency, call the official numbers.</p>
+        <p data-ne="यो साइटले कुकी राख्दैन, ट्र्याकर चलाउँदैन, र यसको कोड सार्वजनिक छ।">The site sets no cookies and runs no trackers, and its code is public.</p>
+        <ul class="rows linklist">
+          <li><a class="link" href="how-to.html"><span data-ne="भेरिफाइड नेपाल कसरी काम गर्छ">How verifiedNepal works</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="link" href="privacy.html"><span data-ne="गोपनीयता र सर्त">Privacy and terms</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="link" href="https://github.com/onlyutils/verified-nepal"><span data-ne="GitHub मा स्रोत कोड">Source code on GitHub</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="stack" style="--gap:1rem">
+        <h2 class="h2" data-ne="तथ्यांक स्रोत र सिंक">Data source and sync</h2>
+        <p data-ne="स्थानीय तथ्यांक pnpm sync बाट NDRRMA को सार्वजनिक API मार्फत तयार हुन्छ। पृष्ठमा देखिएको समय मिरर सिंक समय हो, स्रोत त्यही समयमा अद्यावधिक भयो भन्ने दाबी होइन।">The official figures on this site are a copy, made by a sync job (pnpm sync) from NDRRMA's public API. The time shown on each page is when we last copied the data. It does not claim that the source was updated at that moment.</p>
+        <dl class="kv">
+          <div><dt data-ne="स्रोत">Source</dt><dd data-ne="NDRRMA — नेपाल सरकार">NDRRMA, Government of Nepal</dd></div>
+          <div><dt data-ne="अन्तिम सिंक">Last synced</dt><dd data-ne="१५ मंसिर २०८३, २०:३८">1 Dec 2026, 20:38 NPT</dd></div>
+        </dl>
+        <h3 class="h3" style="margin-top:1.75rem" data-ne="उद्धार अभिलेखको स्थिति">Status of verified records</h3>
+        <dl class="figures figures-sm">
+          <div><dt data-ne="उद्दार गरिएको प्राप्त नामावली">Obtained Rescued Name List</dt><dd data-ne="४,८९८">4,898</dd></div>
+        </dl>
+        <h3 class="h3" style="margin-top:1.75rem" data-ne="राष्ट्रियता अनुसार">By nationality</h3>
+        <dl class="figures figures-sm">
+          <div><dt data-ne="नेपाली">Nepali</dt><dd data-ne="४,५९५">4,595</dd></div>
+          <div><dt data-ne="विदेशी">Foreign</dt><dd data-ne="३०३">303</dd></div>
+        </dl>
+        <p class="src" data-ne="देश उपलब्ध भए देश देखाइन्छ; नभए राष्ट्रियता प्रयोग गरिएको छ।">Country is shown when the official record includes it. Otherwise nationality is used.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight" aria-label="Official links and relief organisations" style="padding-top:0; padding-bottom:var(--section)">
+    <div class="wrap wrap-mid split split-even">
+      <div class="stack" style="--gap:1rem">
+        <h2 class="h2" data-ne="आधिकारिक लिंकहरू">Official links</h2>
+        <ul class="rows linklist">
+          <li class="row-split"><a class="link" href="https://ndrrma.gov.np">NDRRMA<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">ndrrma.gov.np</span></li>
+          <li class="row-split"><a class="link" href="https://moha.gov.np"><span data-ne="गृह मन्त्रालय">Ministry of Home Affairs</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">moha.gov.np</span></li>
+          <li class="row-split"><a class="link" href="https://ndrrma.gov.np/en/rescue"><span data-ne="आधिकारिक उद्धार पेज">Official rescue page</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">ndrrma.gov.np/en/rescue</span></li>
+        </ul>
+      </div>
+      <div class="stack" style="--gap:1rem">
+        <h2 class="h2" data-ne="राहत प्रतिक्रिया">Relief response</h2>
+        <p data-ne="राहत संस्थाहरूले नेपाल सम्बन्धी सार्वजनिक जानकारी राखेका छन्। उद्धार अभिलेख र आकस्मिक निर्णयका लागि सधैं आधिकारिक निकायमा भर पर्नुहोस्।">These relief organisations publish information about their response in Nepal. For rescue records and urgent decisions, always rely on the official authorities.</p>
+        <ul class="rows linklist">
+          <li class="row-split"><a class="link" href="https://www.directrelief.org/emergency/nepal/">Direct Relief<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">directrelief.org</span></li>
+          <li class="row-split"><a class="link" href="https://www.oxfam.org/en/nepal">Oxfam<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">oxfam.org</span></li>
+          <li class="row-split"><a class="link" href="https://www.care.org/our-work/where-we-work/nepal/">CARE<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">care.org</span></li>
+          <li class="row-split"><a class="link" href="https://www.unicef.org/nepal/">UNICEF<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a><span class="row-meta">unicef.org</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: Desk, organizations (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Desk: most values in these lists are 44px phone links, so key-value rows are centred and tighter than the shared .kv. */
+.app-main .kv > div { align-items: center; min-height: 2.75rem; padding-top: .25rem; padding-bottom: .25rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="skip" href="#main"><span lang="en">Skip to main content</span><span lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+  <header class="app-top">
+    <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="verifiedNepal" width="32" height="32"><span data-ne="डेस्क">Desk</span></a>
+    <span class="badge is-info" data-ne="क्षेत्र: रसुवा, नुवाकोट">Scope: Rasuwa, Nuwakot</span>
+    <a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a>
+    <div class="tools">
+      <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+      <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+      <span class="cluster small" style="--gap:.375rem"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Maya T.</span>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Desk">
+      <span class="group" data-ne="केसहरू">Cases</span>
+      <a href="desk.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="क्यु">Queue</span><span class="num small muted" data-ne="४">4</span></a>
+      <a href="desk-flags.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="फ्ल्याग">Flags</span><span class="num small muted" data-ne="३">3</span></a>
+      <span class="group" data-ne="कागज र बोर्ड">Paper & boards</span>
+      <a href="desk-boards.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="प्रकाशित बोर्ड">Published boards</span></a>
+      <a href="desk-print.html"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट र कागज सिंक">Print and paper sync</span></a>
+      <span class="group" data-ne="प्रकाशन">Publish</span>
+      <a href="desk-review.html"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span data-ne="समीक्षा">Review</span><span class="num small muted" data-ne="६">6</span></a>
+      <span class="group" data-ne="राहत कार्य">Relief work</span>
+      <a href="desk-orgs.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्थाहरू">Organizations</span><span class="num small muted" data-ne="२">2</span></a>
+      <span class="group" data-ne="प्रशासन">Admin</span>
+      <a href="desk-admin.html"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रशासक">Admin</span></a>
+    </nav>
+    <main class="app-main" id="main">
+      <div class="page-head-row">
+        <div>
+          <h1 data-ne="संस्थाहरू">Organizations</h1>
+          <p class="muted" data-ne="संस्थाका आवेदन र प्रमाणीकरण प्रमाणहरू जाँच्नुहोस्।">Review organization applications and their verification evidence.</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-quiet btn-sm" type="button" data-ne="ताजा गर्नुहोस्">Refresh</button></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Status">
+        <button role="tab" type="button" id="tab-pending" aria-controls="panel-pending" aria-selected="true"><span data-ne="विचाराधीन">Pending</span><span class="num" data-ne="२">2</span></button>
+        <button role="tab" type="button" id="tab-verified" aria-controls="panel-verified" aria-selected="false"><span data-ne="प्रमाणित">Verified</span><span class="num" data-ne="१">1</span></button>
+        <button role="tab" type="button" id="tab-rejected" aria-controls="panel-rejected" aria-selected="false"><span data-ne="अस्वीकृत">Rejected</span><span class="num" data-ne="१">1</span></button>
+        <button role="tab" type="button" id="tab-suspended" aria-controls="panel-suspended" aria-selected="false"><span data-ne="निलम्बित">Suspended</span><span class="num" data-ne="१">1</span></button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-pending" aria-labelledby="tab-pending">
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title" data-ne="उदाहरण युवा क्लब">Example youth club</h2>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="सामुदायिक समूह · दर्ता नं. उपलब्ध छैन · २ दिन पहिले · ० केन्द्र">Community group · Registration no. Not available · 2 days ago · 0 centers</p>
+            <p class="row-text" data-ne="तीन वडाका युवा, जसले राहत सामग्री जम्मा गर्छन् र बोकेर पुर्‍याउँछन्। हामी विद्यालयमा एउटा सङ्कलन केन्द्र सूचीमा राख्न चाहन्छौं।">Young people from three wards who collect and carry relief goods. We want to list one collection point at the school.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="सम्पर्क नाम">Contact name</dt><dd>Nima S.</dd></div>
+              <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              <div><dt data-ne="सम्पर्क इमेल">Contact email</dt><dd>contact@example.org</dd></div>
+              <div><dt data-ne="स्वामी इमेल">Owner email</dt><dd>owner@example.org</dd></div>
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="रसुवा">Rasuwa</span></dd></div>
+              <div><dt data-ne="सिफारिस">Vouches</dt><dd><span data-ne="उदाहरण राहत सञ्जाल द्वारा सिफारिस · ३ दिन पहिले">Vouched by Example relief network · 3 days ago</span></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="प्रमाणित गर्नुहोस्">Verify</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+          </li>
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title" data-ne="उदाहरण राहत कम्पनी">Example relief company</h2>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="कम्पनी · दर्ता नं. XXXXXX · ५ दिन पहिले · ० केन्द्र">Company · Registration no. XXXXXX · 5 days ago · 0 centers</p>
+            <p class="row-text" data-ne="त्रिशूली सडकमा राहत सामग्रीका लागि दुईवटा ट्रक दिन चाहने यातायात कम्पनी।">A transport company offering two trucks for relief goods on the Trishuli road.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="सम्पर्क नाम">Contact name</dt><dd>Bir B.</dd></div>
+              <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              <div><dt data-ne="सम्पर्क इमेल">Contact email</dt><dd>office@example.com</dd></div>
+              <div><dt data-ne="स्वामी इमेल">Owner email</dt><dd>owner@example.com</dd></div>
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="रसुवा, नुवाकोट">Rasuwa, Nuwakot</span></dd></div>
+              <div><dt data-ne="वेबसाइट">Website</dt><dd><a href="https://example.org" rel="noreferrer">https://example.org</a></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="प्रमाणित गर्नुहोस्">Verify</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-verified" aria-labelledby="tab-verified" hidden>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title" data-ne="उदाहरण राहत सञ्जाल">Example relief network</h2>
+              <span class="badge is-ok" data-ne="प्रमाणित">Verified</span>
+            </div>
+            <p class="row-meta" data-ne="गैरसरकारी संस्था · दर्ता नं. XXXXXX · भदौ २९, २०८३ · ३ केन्द्र">NGO · Registration no. XXXXXX · Bhadra 29, 2083 (14 Sep 2026) · 3 centers</p>
+            <p class="row-text" data-ne="सङ्कलन केन्द्र चलाउँछ र बाटो नपुग्ने वडासम्म सामग्री पुर्‍याउँछ।">Runs collection points and carries goods to wards the road does not reach.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="सम्पर्क नाम">Contact name</dt><dd>Kamala B.</dd></div>
+              <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              <div><dt data-ne="सम्पर्क इमेल">Contact email</dt><dd>info@example.org</dd></div>
+              <div><dt data-ne="स्वामी इमेल">Owner email</dt><dd>owner@example.org</dd></div>
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="रसुवा, नुवाकोट, धादिङ">Rasuwa, Nuwakot, Dhading</span></dd></div>
+              <div><dt data-ne="वेबसाइट">Website</dt><dd><a href="https://example.org" rel="noreferrer">https://example.org</a></dd></div>
+              <div><dt data-ne="तह">Tier</dt><dd><span class="badge is-info" data-ne="चिनिएको संस्था">Known organization</span></dd></div>
+              <div><dt data-ne="प्रमाणीकरण टिप्पणी">Verification note</dt><dd><span data-ne="जिल्ला कार्यालयमा दर्ता जाँचियो। सम्पर्क व्यक्तिलाई फोन गरियो।">Registration checked with the district office. Called the contact person.</span></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn btn-danger" type="button" data-ne="निलम्बन गर्नुहोस्">Suspend</button></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-rejected" aria-labelledby="tab-rejected" hidden>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title" data-ne="उदाहरण व्यापार पसल">Example trading shop</h2>
+              <span class="badge is-bad" data-ne="अस्वीकृत">Rejected</span>
+            </div>
+            <p class="row-meta" data-ne="कम्पनी · दर्ता नं. उपलब्ध छैन · कात्तिक ३, २०८३ · ० केन्द्र">Company · Registration no. Not available · Kartik 3, 2083 (20 Oct 2026) · 0 centers</p>
+            <p class="row-text" data-ne="साइटमार्फत त्रिपाल बेच्न चाहन्छ।">Wants to sell tarpaulins through the site.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="सम्पर्क नाम">Contact name</dt><dd>Pasang T.</dd></div>
+              <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              <div><dt data-ne="सम्पर्क इमेल">Contact email</dt><dd>shop@example.com</dd></div>
+              <div><dt data-ne="स्वामी इमेल">Owner email</dt><dd>owner@example.com</dd></div>
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="नुवाकोट">Nuwakot</span></dd></div>
+              <div><dt data-ne="अस्वीकृतिको कारण">Rejection reason</dt><dd><span data-ne="यो साइट राहत कार्यका लागि हो, सामान बेच्नका लागि होइन।">This site is for relief work, not for selling goods.</span></dd></div>
+            </dl>
+            
+          </li>
+        </ul>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-suspended" aria-labelledby="tab-suspended" hidden>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title" data-ne="उदाहरण सहयोग समूह">Example aid group</h2>
+              <span class="badge is-off" data-ne="निलम्बित">Suspended</span>
+            </div>
+            <p class="row-meta" data-ne="सामुदायिक समूह · दर्ता नं. उपलब्ध छैन · कात्तिक २६, २०८३ · १ केन्द्र">Community group · Registration no. Not available · Kartik 26, 2083 (12 Nov 2026) · 1 centers</p>
+            <p class="row-text" data-ne="बसपार्क नजिकको भाडाको कोठामा सामग्री जम्मा गर्छ।">Collects goods at a rented room near the bus park.</p>
+            <dl class="kv" style="max-width:44rem">
+              <div><dt data-ne="सम्पर्क नाम">Contact name</dt><dd>Mina G.</dd></div>
+              <div><dt data-ne="सम्पर्क फोन">Contact phone</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              <div><dt data-ne="सम्पर्क इमेल">Contact email</dt><dd>group@example.org</dd></div>
+              <div><dt data-ne="स्वामी इमेल">Owner email</dt><dd>owner@example.org</dd></div>
+              <div><dt data-ne="जिल्लाहरू">Districts</dt><dd><span data-ne="नुवाकोट">Nuwakot</span></dd></div>
+              <div><dt data-ne="निलम्बनको कारण">Suspension reason</dt><dd><span data-ne="दुईवटा रिपोर्टले सामग्री बेचिएको भनेका छन्। प्रशासकले लेजर नजाँचेसम्म निलम्बित।">Two reports say goods were sold. Suspended until an admin has checked the ledger.</span></dd></div>
+            </dl>
+            <div class="form-actions" style="margin-top:.5rem"><button class="btn" type="button" data-ne="पुनर्स्थापना गर्नुहोस्">Reinstate</button></div>
+          </li>
+        </ul>
+      </div>
+    </main>
+  </div>
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note" data-ne="नमुना: यस पृष्ठका अन्य अवस्था">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3" data-ne="प्रमाणीकरण: तह छान्नुहोस् र कसरी जाँचियो लेख्नुहोस्">Verify: choose the tier and write how it was checked</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="संस्था प्रमाणित गर्नुहोस्">Verify organization</h3>
+          <p class="muted"><span lang="en">Choose a verification tier and add a note. The tier and note are shown publicly.</span><span lang="ne">प्रमाणीकरण तह छान्नुहोस् र टिप्पणी लेख्नुहोस्। तह र टिप्पणी सार्वजनिक रूपमा देखाइन्छ।</span></p>
+          <div class="stack">
+            <fieldset class="field">
+              <legend class="label" data-ne="तह *">Tier *</legend>
+              <p><label class="check"><input type="radio" name="tier"><span data-ne="चिनिएको — सूचीकृत वा अन्यथा स्थापित">Known — on a seed list or otherwise established</span></label></p>
+              <p><label class="check"><input type="radio" name="tier" checked><span data-ne="सिफारिस गरिएको — पहिले नै प्रमाणित संस्थाले सिफारिस गरेको">Vouched for — an already-verified organization vouched for them</span></label></p>
+              <p><label class="check"><input type="radio" name="tier"><span data-ne="स्वघोषित — मोडरेटरले सक्दो जाँच गरेको">Self-declared — moderator checked what they could</span></label></p>
+            </fieldset>
+            <div class="field"><label for="org-note" data-ne="प्रमाणीकरण टिप्पणी *">Verification note *</label><textarea class="input" id="org-note" rows="3" required placeholder="How was this organization verified? Required, at least 5 characters." data-ne-placeholder="यो संस्था कसरी प्रमाणित गरियो? आवश्यक, कम्तीमा ५ अक्षर।"></textarea></div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="प्रमाणित गर्नुहोस्">Verify</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="टिप्पणी बिना प्रमाणीकरण">Verify without a note</h2>
+        <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="टिप्पणी आवश्यक छ (कम्तीमा ५ अक्षर)।">Note is required (at least 5 characters).</span></p>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="आवेदन अस्वीकार">Reject an application</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="संस्था अस्वीकार गर्नुहोस्">Reject organization</h3>
+          <p class="muted"><span lang="en">Give a reason — it will be shown to the owner.</span><span lang="ne">कारण लेख्नुहोस् — यो स्वामीलाई देखाइनेछ।</span></p>
+          <div class="stack">
+            <div class="field"><label for="org-reject-reason" data-ne="कारण *">Reason *</label><textarea class="input" id="org-reject-reason" rows="3" required placeholder="Why is this being rejected? Required, at least 5 characters." data-ne-placeholder="किन अस्वीकार गरिएको? आवश्यक, कम्तीमा ५ अक्षर।"></textarea></div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn btn-danger" type="button" data-ne="अस्वीकार गर्नुहोस्">Reject</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="प्रमाणित संस्था निलम्बन">Suspend a verified organization</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="संस्था निलम्बन गर्नुहोस्">Suspend organization</h3>
+          <p class="muted"><span lang="en">Give a reason — it will be shown to the owner and the centers will be hidden.</span><span lang="ne">कारण लेख्नुहोस् — यो स्वामीलाई देखाइनेछ र केन्द्रहरू लुकाइनेछ।</span></p>
+          <div class="stack">
+            <div class="field"><label for="org-suspend-reason" data-ne="कारण *">Reason *</label><textarea class="input" id="org-suspend-reason" rows="3" required aria-invalid="true" placeholder="Why is this being suspended? Required, at least 5 characters." data-ne-placeholder="किन निलम्बन गरिएको? आवश्यक, कम्तीमा ५ अक्षर।"></textarea>
+              <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="कारण आवश्यक छ (कम्तीमा ५ अक्षर)।">Reason is required (at least 5 characters).</span></p>
+            </div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn btn-danger" type="button" data-ne="निलम्बन गर्नुहोस्">Suspend</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="यस स्थितिमा संस्था छैन">No organizations in a status</h2>
+        <div class="empty"><strong data-ne="यस स्थितिमा कुनै संस्था छैन।">No organizations in this status.</strong></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

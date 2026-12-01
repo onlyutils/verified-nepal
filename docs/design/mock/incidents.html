@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: verified incidents (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level styles: not in vn.css. Listed in the hand-off report. */
+.blocks > * + * { margin-top: 2rem; }
+/* Inside .field, chip labels pick up the field label's bottom margin and the inputs keep a default margin. */
+.chips label { margin-bottom: 0; }
+.chips input { margin: 0; }
+/* An incident row: photo, record, then one line of actions. "Share poster" opens the share block on its own line. */
+.rows > li.inc { grid-template-columns: 5rem minmax(0, 1fr); gap: .75rem 1rem; }
+.inc .ph { aspect-ratio: 1; padding: .25rem; }
+.inc .row-title + .row-meta { margin-top: .375rem; }
+.inc .row-text { margin-top: .5rem; }
+.inc .row-side { grid-column: 1 / -1; align-items: flex-start; }
+.inc summary { list-style: none; }
+.inc summary::-webkit-details-marker { display: none; }
+.inc details[open] { flex: 1 1 100%; }
+.inc details[open] summary { background: var(--chip); border-color: var(--faint); }
+.inc details[open] .share { margin-top: .5rem; }
+@media (min-width: 48rem) {
+  .rows > li.inc { grid-template-columns: 11rem minmax(0, 1fr); gap: .75rem 2rem; }
+  .inc .ph { grid-row: span 2; align-self: start; aspect-ratio: 16 / 10; }
+  .inc .row-side { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="प्रमाणित विपद्हरू">Verified incidents</h1>
+        <p class="lead" data-ne="समुदायले रिपोर्ट गरेका, मोडरेटरद्वारा प्रमाणित वर्तमान तथा विगतका आपतकालहरू।">Community-reported emergencies that moderators have verified, current and past.</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn" href="report-incident.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="स्थानीय विपद् रिपोर्ट गर्नुहोस्">Report a local incident</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="blocks">
+      <form class="grid-2" id="incident-filters">
+        <div class="field">
+          <label for="incidents-search" data-ne="खोज्नुहोस्">Search</label>
+          <input class="input" id="incidents-search" type="search" autocomplete="off" placeholder="Search by district or incident name" data-ne-placeholder="जिल्ला वा विपद्को नामले खोज्नुहोस्">
+        </div>
+        <fieldset class="field">
+          <legend class="label" data-ne="जिल्लाअनुसार फिल्टर गर्नुहोस्">Filter by district</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="district" value="Chitwan"><span data-ne="चितवन">Chitwan</span></label>
+            <label><input type="checkbox" name="district" value="Dhading"><span data-ne="धादिङ">Dhading</span></label>
+            <label><input type="checkbox" name="district" value="Nuwakot"><span data-ne="नुवाकोट">Nuwakot</span></label>
+            <button class="btn btn-quiet" type="reset"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Clear</span></button>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="stack" style="--gap:.75rem">
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows">
+          <li class="inc">
+            <div class="ph" data-ne="तस्बिर">Photo</div>
+            <div>
+              <h2 class="row-title" data-ne="नुवाकोटमा बाढी">Flood in Nuwakot</h2>
+              <p class="row-meta"><span class="badge is-ok" data-ne="सक्रिय">Active</span><span class="tag" data-ne="बाढी">Flood</span><span><span lang="en">Nuwakot, Dhading</span><span lang="ne">नुवाकोट, धादिङ</span></span><time datetime="2026-11-29T06:30"><span lang="en">29 November 2026, 06:30 · 2 days ago</span><span lang="ne">१३ मंसिर २०८३, ०६:३० · २ दिन पहिले</span></time></p>
+              <p class="row-text" data-ne="नदी किनारका घर डुबेका छन्। बाटो बन्द छ।">Houses by the river are flooded. The road is closed.</p>
+            </div>
+            <div class="row-side">
+              <a class="btn btn-quiet btn-sm" href="#main"><span data-ne="स्रोत हेर्नुहोस्">View source</span><svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="पोस्टर डाउनलोड गर्नुहोस्">Download poster</span></button>
+              <details open>
+                <summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="पोस्टर साझा गर्नुहोस्">Share poster</span></summary>
+                <div class="share" data-share="https://verifiednepal.com/incidents" data-share-text="verifiedNepal मा प्रमाणित विपद्: नुवाकोटमा बाढी"></div>
+              </details>
+            </div>
+          </li>
+          <li class="inc">
+            <div class="ph" data-ne="तस्बिर">Photo</div>
+            <div>
+              <h2 class="row-title" data-ne="धादिङमा पहिरो">Landslide in Dhading</h2>
+              <p class="row-meta"><span class="badge is-ok" data-ne="सक्रिय">Active</span><span class="tag" data-ne="पहिरो">Landslide</span><span data-ne="धादिङ">Dhading</span><time datetime="2026-11-20T15:10"><span lang="en">20 November 2026, 15:10 · 11 days ago</span><span lang="ne">४ मंसिर २०८३, १५:१० · ११ दिन पहिले</span></time></p>
+              <p class="row-text" data-ne="बाटो बन्द छ। केही घरमा क्षति पुगेको छ।">The road is blocked. Some houses are damaged.</p>
+            </div>
+            <div class="row-side">
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="पोस्टर डाउनलोड गर्नुहोस्">Download poster</span></button>
+              <details>
+                <summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="पोस्टर साझा गर्नुहोस्">Share poster</span></summary>
+                <div class="share" data-share="https://verifiednepal.com/incidents" data-share-text="verifiedNepal मा प्रमाणित विपद्: धादिङमा पहिरो"></div>
+              </details>
+            </div>
+          </li>
+          <li class="inc">
+            <div class="ph" data-ne="तस्बिर">Photo</div>
+            <div>
+              <h2 class="row-title" data-ne="चितवनमा आगलागी">Fire in Chitwan</h2>
+              <p class="row-meta"><span class="badge is-off" data-ne="अभिलेखित">Archived</span><span class="tag" data-ne="आगलागी">Fire</span><span data-ne="चितवन">Chitwan</span><time datetime="2026-11-08T19:45"><span lang="en">8 November 2026, 19:45 · 23 days ago</span><span lang="ne">२२ कात्तिक २०८३, १९:४५ · २३ दिन पहिले</span></time></p>
+              <p class="row-text" data-ne="आगो नियन्त्रणमा आइसकेको छ।">The fire is now under control.</p>
+            </div>
+            <div class="row-side">
+              <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="पोस्टर डाउनलोड गर्नुहोस्">Download poster</span></button>
+              <details>
+                <summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="पोस्टर साझा गर्नुहोस्">Share poster</span></summary>
+                <div class="share" data-share="https://verifiednepal.com/incidents" data-share-text="verifiedNepal मा प्रमाणित विपद्: चितवनमा आगलागी"></div>
+              </details>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel panel-blue">
+        <div class="page-head-row">
+          <p data-ne="अहिलेसम्म सूचीमा नभएको आपतकाल रिपोर्ट गरेर समुदायलाई प्रतिक्रिया दिन सहयोग गर्नुहोस्।">Help the community respond by reporting an emergency that is not yet listed.</p>
+          <a class="btn" href="report-incident.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="स्थानीय विपद् रिपोर्ट गर्नुहोस्">Report a local incident</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Empty: no verified incidents yet (production today)</h2>
+        <div class="empty">
+          <strong data-ne="अहिलेसम्म कुनै प्रमाणित विपद् छैन।">No verified incidents yet.</strong>
+          <span data-ne="अहिलेसम्म सूचीमा नभएको आपतकाल रिपोर्ट गरेर समुदायलाई प्रतिक्रिया दिन सहयोग गर्नुहोस्।">Help the community respond by reporting an emergency that is not yet listed.</span>
+          <br><a class="btn" href="report-incident.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="स्थानीय विपद् रिपोर्ट गर्नुहोस्">Report a local incident</span></a>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Empty after a search or a district filter</h2>
+        <div class="empty">
+          <strong data-ne="छानिएका जिल्लामा कुनै प्रमाणित विपद् छैन।">No verified incidents in the selected districts.</strong>
+          <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Clear</span></button>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Loading</h2>
+        <p class="muted" role="status" data-ne="विपद्हरू लोड हुँदैछन्…">Loading incidents…</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+document.getElementById("incident-filters").addEventListener("submit", (event) => event.preventDefault());
+</script>
+</body>
+</html>

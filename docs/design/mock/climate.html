@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: climate (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Charts on this page: one blue for every country, ink and a soft blue row for Nepal. */
+.two { display: grid; gap: 2.5rem; }
+.two > * { min-width: 0; }
+.bar-track { display: block; height: .75rem; border-radius: 99rem; background: var(--chip); }
+.bar-track i { display: block; height: 100%; min-width: 3px; border-radius: inherit; background: var(--blue); }
+.sec-paper .bar-track { background: var(--bg); }
+.is-nepal .bar-track i { background: var(--ink); }
+
+/* Page head: the whole argument in two bars */
+.pair > div { padding-top: .875rem; padding-bottom: 1rem; border-top: 1px solid var(--line); }
+.pair > div:last-child { border-bottom: 1px solid var(--line); }
+.pair dt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; font-weight: 700; }
+.pair dt small { font-size: .9375rem; font-weight: 400; color: var(--muted); }
+.pair dd b { display: block; margin-bottom: .375rem; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pair + .src { margin-top: .75rem; }
+.head-text .src { margin-top: 1rem; }
+
+/* Ranking: horizontal bars, value written on every row */
+.bars { border-top: 1px solid var(--faint); }
+.bars > li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; align-items: baseline; gap: .375rem .5rem; padding-top: .75rem; padding-bottom: .875rem; border-bottom: 1px solid var(--line); }
+.bar-rank { color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar-name { font-weight: 600; }
+.bar-val { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.bar-val span { margin-left: .375rem; color: var(--muted); }
+.bars .bar-track { grid-column: 2 / -1; align-self: center; }
+.bars-nepal { margin-top: 1.5rem; border-top: 0; }
+.bars-nepal > li { margin-left: -.75rem; margin-right: -.75rem; padding-left: .75rem; padding-right: .75rem; border: 0; border-radius: var(--r); background: var(--blue-soft); }
+.bars-nepal .bar-name { font-weight: 700; }
+.bars-nepal + p { margin-top: .75rem; max-width: 62ch; color: var(--muted); }
+
+/* A table under each chart */
+.alt { margin-top: 1.5rem; }
+.alt summary { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; color: var(--blue); font-weight: 600; cursor: pointer; list-style: none; }
+.alt summary::-webkit-details-marker { display: none; }
+.alt summary .i { width: 1rem; height: 1rem; transition: transform .2s; }
+.alt[open] summary .i { transform: rotate(180deg); }
+.alt .table-wrap { margin-top: .5rem; background: var(--bg); }
+.alt .table th { font-weight: 600; }
+
+/* The shared chip hides its checkbox at the checkbox's own size; here it fills the chip so the whole chip is the control. */
+.chips input { width: 100%; height: 100%; margin: 0; }
+
+/* Trend */
+.trend { width: 100%; height: auto; margin-top: 1rem; }
+.tr-grid { stroke: var(--line); stroke-width: 1; }
+.tr-base { stroke: var(--muted); stroke-width: 1; }
+.tr-line { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.tr-dash { stroke-dasharray: 1 8; }
+.tr-nepal { stroke: var(--ink); stroke-width: 4; }
+.tr-axis { font-size: 15px; fill: var(--muted); }
+.tr-label { font-size: 16px; font-weight: 700; fill: var(--blue); }
+.tr-label.is-nepal { fill: var(--ink); }
+.picked { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.sub { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.sub > .h2 + p { margin-top: .5rem; max-width: 60ch; }
+
+/* By gas and by source: the table is the chart */
+.comp { width: 100%; border-collapse: collapse; }
+.comp caption { padding-bottom: .5rem; text-align: start; font-size: 1.125rem; font-weight: 700; }
+.comp th, .comp td { padding: .75rem .75rem .75rem 0; text-align: start; vertical-align: top; border-top: 1px solid var(--line); }
+.comp thead th, .comp thead td { padding-bottom: .5rem; border-top: 0; font-weight: 700; }
+.comp tbody th { width: 30%; font-weight: 500; }
+.comp td { width: 35%; }
+.comp td:last-child { padding-right: 0; }
+.comp td b { display: block; margin-bottom: .25rem; font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.comp td small { display: block; margin-top: .25rem; font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.comp tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+.finding { max-width: 34ch; font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.32; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
+html[lang="ne"] .finding { letter-spacing: 0; line-height: 1.55; font-size: clamp(1.125rem, 1.8vw, 1.5rem); }
+.finding + .kv { margin-top: 1.5rem; }
+.comp-pair { gap: 2.5rem clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+
+/* The ask */
+.case { background: var(--blue); color: #fff; }
+.case p { max-width: 56ch; margin-top: 1rem; color: var(--on-blue); }
+.case p.strong { color: #fff; font-weight: 600; font-size: 1.125rem; }
+.case-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.case-share { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .26); }
+.case-share p { margin-top: 0; }
+.source > * + * { margin-top: .625rem; }
+.source a { color: var(--blue); }
+
+@media (min-width: 40rem) {
+  .picked { grid-template-columns: minmax(0, 1fr) 16rem; align-items: end; }
+}
+@media (min-width: 48rem) {
+  .bars > li { grid-template-columns: 2rem 10rem minmax(0, 1fr) 11rem; align-items: center; }
+  .bars .bar-track { grid-column: 3; grid-row: 1; }
+  .bar-val { grid-column: 4; }
+}
+@media (min-width: 64rem) {
+  .two { grid-template-columns: 7fr 5fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: end; }
+  .two-top { align-items: start; }
+}
+@media (max-width: 47.99rem) {
+  .tr-axis { font-size: 21px; }
+  .tr-label { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="two">
+      <div class="head-text">
+        <h1 data-ne="पृथ्वी नेपालले तताएको होइन। मूल्य भने नेपालले चुकाइरहेको छ।">Nepal didn't heat the planet. Nepal pays for it.</h1>
+        <p class="lead" data-ne="विश्वव्यापी तापवृद्धिमा नेपालको योगदान ०.१४%, २१९ देशमध्ये ८६औं स्थान। अमेरिकाले १३० गुणा बढी गरेको छ। बाढी, पहिरो र पग्लिँदै गरेका हिमनदी भने यहीँ आइपुग्छन्।">Nepal caused 0.14% of global warming, rank 86 of 219. USA caused 130 times more. The floods, landslides and melting glaciers arrive here anyway.</p>
+        <p class="src"><span lang="en">Every number on this page is from a peer-reviewed dataset of emissions since 1851.</span><span lang="ne">यस पृष्ठका सबै अङ्क सन् १८५१ देखिको उत्सर्जनको समीक्षित तथ्याङ्कबाट लिइएका हुन्।</span> <a href="#source" style="white-space:nowrap">Jones et al. (2025.1)</a></p>
+      </div>
+      <div>
+        <dl class="pair">
+          <div class="is-nepal"><dt><span data-ne="नेपाल">Nepal</span><small data-ne="२१९ मध्ये ८६औं">rank 86 of 219</small></dt><dd><b data-ne="०.१४%">0.14%</b><span class="bar-track"><i style="width:0.8%"></i></span></dd></div>
+          <div><dt><span data-ne="अमेरिका">USA</span><small data-ne="१३० गुणा बढी">130 times more</small></dt><dd><b data-ne="१७.६५%">17.65%</b><span class="bar-track"><i style="width:100%"></i></span></dd></div>
+        </dl>
+        <p class="src" data-ne="विश्वव्यापी तापवृद्धिको हिस्सा, सन् २०२४">Share of global warming, 2024</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="rank-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="rank-title" data-ne="शीर्ष योगदानकर्ता">Top contributors</h2>
+        <p class="lead" data-ne="अनुमानित तापवृद्धि योगदान। पछिल्लो वर्ष (२०२४) देखाइँदैछ।">Estimated warming contribution. Showing the latest year (2024).</p>
+      </header>
+      <ol class="bars">
+        <li>
+          <span class="bar-rank"><span lang="en">1</span><span lang="ne">१</span></span>
+          <span class="bar-name"><span lang="en">USA</span><span lang="ne">अमेरिका</span></span>
+          <span class="bar-val"><b><span lang="en">0.296</span><span lang="ne">०.२९६</span> °C</b> <span><span lang="en">17.65</span><span lang="ne">१७.६५</span>%</span></span>
+          <span class="bar-track"><i style="width:100.0%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">2</span><span lang="ne">२</span></span>
+          <span class="bar-name"><span lang="en">China</span><span lang="ne">चीन</span></span>
+          <span class="bar-val"><b><span lang="en">0.217</span><span lang="ne">०.२१७</span> °C</b> <span><span lang="en">12.95</span><span lang="ne">१२.९५</span>%</span></span>
+          <span class="bar-track"><i style="width:73.4%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">3</span><span lang="ne">३</span></span>
+          <span class="bar-name"><span lang="en">Russia</span><span lang="ne">रुस</span></span>
+          <span class="bar-val"><b><span lang="en">0.118</span><span lang="ne">०.११८</span> °C</b> <span><span lang="en">7.03</span><span lang="ne">७.०३</span>%</span></span>
+          <span class="bar-track"><i style="width:39.8%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">4</span><span lang="ne">४</span></span>
+          <span class="bar-name"><span lang="en">Brazil</span><span lang="ne">ब्राजिल</span></span>
+          <span class="bar-val"><b><span lang="en">0.088</span><span lang="ne">०.०८८</span> °C</b> <span><span lang="en">5.25</span><span lang="ne">५.२५</span>%</span></span>
+          <span class="bar-track"><i style="width:29.8%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">5</span><span lang="ne">५</span></span>
+          <span class="bar-name"><span lang="en">India</span><span lang="ne">भारत</span></span>
+          <span class="bar-val"><b><span lang="en">0.080</span><span lang="ne">०.०८०</span> °C</b> <span><span lang="en">4.75</span><span lang="ne">४.७५</span>%</span></span>
+          <span class="bar-track"><i style="width:26.9%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">6</span><span lang="ne">६</span></span>
+          <span class="bar-name"><span lang="en">Indonesia</span><span lang="ne">इन्डोनेसिया</span></span>
+          <span class="bar-val"><b><span lang="en">0.056</span><span lang="ne">०.०५६</span> °C</b> <span><span lang="en">3.34</span><span lang="ne">३.३४</span>%</span></span>
+          <span class="bar-track"><i style="width:18.9%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">7</span><span lang="ne">७</span></span>
+          <span class="bar-name"><span lang="en">Germany</span><span lang="ne">जर्मनी</span></span>
+          <span class="bar-val"><b><span lang="en">0.049</span><span lang="ne">०.०४९</span> °C</b> <span><span lang="en">2.92</span><span lang="ne">२.९२</span>%</span></span>
+          <span class="bar-track"><i style="width:16.5%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">8</span><span lang="ne">८</span></span>
+          <span class="bar-name"><span lang="en">United Kingdom</span><span lang="ne">बेलायत</span></span>
+          <span class="bar-val"><b><span lang="en">0.040</span><span lang="ne">०.०४०</span> °C</b> <span><span lang="en">2.37</span><span lang="ne">२.३७</span>%</span></span>
+          <span class="bar-track"><i style="width:13.4%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">9</span><span lang="ne">९</span></span>
+          <span class="bar-name"><span lang="en">Canada</span><span lang="ne">क्यानडा</span></span>
+          <span class="bar-val"><b><span lang="en">0.038</span><span lang="ne">०.०३८</span> °C</b> <span><span lang="en">2.27</span><span lang="ne">२.२७</span>%</span></span>
+          <span class="bar-track"><i style="width:12.9%"></i></span>
+        </li>
+        <li>
+          <span class="bar-rank"><span lang="en">10</span><span lang="ne">१०</span></span>
+          <span class="bar-name"><span lang="en">Japan</span><span lang="ne">जापान</span></span>
+          <span class="bar-val"><b><span lang="en">0.036</span><span lang="ne">०.०३६</span> °C</b> <span><span lang="en">2.14</span><span lang="ne">२.१४</span>%</span></span>
+          <span class="bar-track"><i style="width:12.1%"></i></span>
+        </li>
+      </ol>
+      <ul class="bars bars-nepal">
+        <li class="is-nepal">
+          <span class="bar-rank"><span lang="en">86</span><span lang="ne">८६</span></span>
+          <span class="bar-name"><span lang="en">Nepal</span><span lang="ne">नेपाल</span></span>
+          <span class="bar-val"><b><span lang="en">0.0023</span><span lang="ne">०.००२३</span> °C</b> <span><span lang="en">0.14</span><span lang="ne">०.१४</span>%</span></span>
+          <span class="bar-track"><i style="width:0.8%"></i></span>
+        </li>
+      </ul>
+      <p data-ne="नेपाल: २१९ मध्ये ८६औं, विश्वव्यापी तापवृद्धिको ०.१४%। यो स्केलमा नदेखिने भएकाले छुट्टै देखाइएको छ।">Nepal: rank 86 of 219, 0.14% of global warming. Shown separately because at this scale it would be invisible.</p>
+      <details class="alt">
+        <summary><span data-ne="तालिका">Table</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">#</th><th scope="col" data-ne="देश">Country</th><th scope="col" class="num" data-ne="तापवृद्धि">Warming</th><th scope="col" class="num" data-ne="हिस्सा">Share</th><th scope="col" class="num" data-ne="सञ्चित (Pg CO₂-e100)">Cumulative (Pg CO₂-e100)</th></tr></thead>
+            <tbody>
+            <tr><td><span lang="en">1</span><span lang="ne">१</span></td><th scope="row"><span lang="en">USA</span><span lang="ne">अमेरिका</span></th><td class="num"><span lang="en">0.2962</span><span lang="ne">०.२९६२</span> °C</td><td class="num"><span lang="en">17.65</span><span lang="ne">१७.६५</span>%</td><td class="num"><span lang="en">657.8455</span><span lang="ne">६५७.८४५५</span></td></tr>
+            <tr><td><span lang="en">2</span><span lang="ne">२</span></td><th scope="row"><span lang="en">China</span><span lang="ne">चीन</span></th><td class="num"><span lang="en">0.2174</span><span lang="ne">०.२१७४</span> °C</td><td class="num"><span lang="en">12.95</span><span lang="ne">१२.९५</span>%</td><td class="num"><span lang="en">482.6937</span><span lang="ne">४८२.६९३७</span></td></tr>
+            <tr><td><span lang="en">3</span><span lang="ne">३</span></td><th scope="row"><span lang="en">Russia</span><span lang="ne">रुस</span></th><td class="num"><span lang="en">0.1179</span><span lang="ne">०.११७९</span> °C</td><td class="num"><span lang="en">7.03</span><span lang="ne">७.०३</span>%</td><td class="num"><span lang="en">261.9061</span><span lang="ne">२६१.९०६१</span></td></tr>
+            <tr><td><span lang="en">4</span><span lang="ne">४</span></td><th scope="row"><span lang="en">Brazil</span><span lang="ne">ब्राजिल</span></th><td class="num"><span lang="en">0.0881</span><span lang="ne">०.०८८१</span> °C</td><td class="num"><span lang="en">5.25</span><span lang="ne">५.२५</span>%</td><td class="num"><span lang="en">195.718</span><span lang="ne">१९५.७१८</span></td></tr>
+            <tr><td><span lang="en">5</span><span lang="ne">५</span></td><th scope="row"><span lang="en">India</span><span lang="ne">भारत</span></th><td class="num"><span lang="en">0.0798</span><span lang="ne">०.०७९८</span> °C</td><td class="num"><span lang="en">4.75</span><span lang="ne">४.७५</span>%</td><td class="num"><span lang="en">177.1906</span><span lang="ne">१७७.१९०६</span></td></tr>
+            <tr><td><span lang="en">6</span><span lang="ne">६</span></td><th scope="row"><span lang="en">Indonesia</span><span lang="ne">इन्डोनेसिया</span></th><td class="num"><span lang="en">0.0561</span><span lang="ne">०.०५६१</span> °C</td><td class="num"><span lang="en">3.34</span><span lang="ne">३.३४</span>%</td><td class="num"><span lang="en">124.5022</span><span lang="ne">१२४.५०२२</span></td></tr>
+            <tr><td><span lang="en">7</span><span lang="ne">७</span></td><th scope="row"><span lang="en">Germany</span><span lang="ne">जर्मनी</span></th><td class="num"><span lang="en">0.049</span><span lang="ne">०.०४९</span> °C</td><td class="num"><span lang="en">2.92</span><span lang="ne">२.९२</span>%</td><td class="num"><span lang="en">108.8504</span><span lang="ne">१०८.८५०४</span></td></tr>
+            <tr><td><span lang="en">8</span><span lang="ne">८</span></td><th scope="row"><span lang="en">United Kingdom</span><span lang="ne">बेलायत</span></th><td class="num"><span lang="en">0.0397</span><span lang="ne">०.०३९७</span> °C</td><td class="num"><span lang="en">2.37</span><span lang="ne">२.३७</span>%</td><td class="num"><span lang="en">88.2058</span><span lang="ne">८८.२०५८</span></td></tr>
+            <tr><td><span lang="en">9</span><span lang="ne">९</span></td><th scope="row"><span lang="en">Canada</span><span lang="ne">क्यानडा</span></th><td class="num"><span lang="en">0.0381</span><span lang="ne">०.०३८१</span> °C</td><td class="num"><span lang="en">2.27</span><span lang="ne">२.२७</span>%</td><td class="num"><span lang="en">84.6293</span><span lang="ne">८४.६२९३</span></td></tr>
+            <tr><td><span lang="en">10</span><span lang="ne">१०</span></td><th scope="row"><span lang="en">Japan</span><span lang="ne">जापान</span></th><td class="num"><span lang="en">0.0359</span><span lang="ne">०.०३५९</span> °C</td><td class="num"><span lang="en">2.14</span><span lang="ne">२.१४</span>%</td><td class="num"><span lang="en">79.6608</span><span lang="ne">७९.६६०८</span></td></tr>
+            <tr><td><span lang="en">86</span><span lang="ne">८६</span></td><th scope="row"><span lang="en">Nepal</span><span lang="ne">नेपाल</span></th><td class="num"><span lang="en">0.0023</span><span lang="ne">०.००२३</span> °C</td><td class="num"><span lang="en">0.14</span><span lang="ne">०.१४</span>%</td><td class="num"><span lang="en">5.0592</span><span lang="ne">५.०५९२</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="sec sec-paper" aria-labelledby="compare-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="compare-title" data-ne="देशहरू तुलना गर्नुहोस्">Compare countries</h2>
+        <p class="lead" data-ne="सन् १८५१ देखि हरेक देशको अनुमानित तापवृद्धि योगदान कसरी बढ्यो, एकसाथ हेर्नुहोस्, र यो के-केबाट बनेको छ हेर्नुहोस्।">See how each country's estimated warming contribution has grown since 1851, side by side, and break down what it's made of.</p>
+      </header>
+
+      <div class="picked">
+        <fieldset class="field">
+          <legend class="label" data-ne="तुलना गरिँदै भएका देशहरू">Countries being compared</legend>
+          <div class="chips">
+            <label><input type="checkbox" checked><span data-ne="नेपाल">Nepal</span></label>
+            <label><input type="checkbox" checked><span data-ne="अमेरिका">USA</span></label>
+            <label><input type="checkbox" checked><span data-ne="चीन">China</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label class="sr-only" for="add-country" data-ne="देश थप्नुहोस्…">Add a country…</label>
+          <select class="input" id="add-country">
+            <option data-ne="देश थप्नुहोस्…">Add a country…</option>
+            <option data-ne="रुस">Russia</option>
+            <option data-ne="ब्राजिल">Brazil</option>
+            <option data-ne="भारत">India</option>
+            <option data-ne="इन्डोनेसिया">Indonesia</option>
+            <option data-ne="जर्मनी">Germany</option>
+            <option data-ne="बेलायत">United Kingdom</option>
+            <option data-ne="क्यानडा">Canada</option>
+            <option data-ne="जापान">Japan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sub two two-top">
+        <div>
+        <h3 class="h2" data-ne="समयसँगै तापवृद्धि योगदान">Warming contribution over time</h3>
+        <figure>
+<svg class="trend" viewBox="0 0 600 380" role="img" aria-labelledby="trend-svg-title">
+<title id="trend-svg-title">Line chart, 1851 to 2024: the USA rises to 0.296 °C and China to 0.217 °C, while Nepal stays on the baseline at 0.0023 °C</title>
+<path class="tr-grid" d="M8 238.7H472"/><text class="tr-axis" x="8" y="230.7"><tspan lang="en">0.1</tspan><tspan lang="ne">०.१</tspan> °C</text><path class="tr-grid" d="M8 141.3H472"/><text class="tr-axis" x="8" y="133.3"><tspan lang="en">0.2</tspan><tspan lang="ne">०.२</tspan> °C</text><path class="tr-grid" d="M8 44.0H472"/><text class="tr-axis" x="8" y="36.0"><tspan lang="en">0.3</tspan><tspan lang="ne">०.३</tspan> °C</text>
+<path class="tr-base" d="M8 336.0H472"/>
+<path class="tr-line" d="M8.0 335.6 L10.7 335.2 L13.4 334.8 L16.0 334.3 L18.7 333.9 L21.4 333.4 L24.1 332.9 L26.8 332.4 L29.5 331.9 L32.1 331.4 L34.8 331.0 L37.5 330.5 L40.2 330.1 L42.9 329.7 L45.5 329.2 L48.2 328.8 L50.9 328.4 L53.6 327.9 L56.3 327.5 L59.0 327.0 L61.6 326.4 L64.3 325.7 L67.0 325.1 L69.7 324.4 L72.4 323.7 L75.1 323.0 L77.7 322.2 L80.4 321.5 L83.1 320.7 L85.8 319.9 L88.5 319.1 L91.1 318.4 L93.8 317.6 L96.5 316.8 L99.2 316.0 L101.9 315.2 L104.6 314.4 L107.2 313.6 L109.9 312.7 L112.6 311.9 L115.3 310.9 L118.0 310.0 L120.6 309.1 L123.3 308.2 L126.0 307.2 L128.7 306.3 L131.4 305.3 L134.1 304.3 L136.7 303.2 L139.4 302.2 L142.1 301.1 L144.8 300.0 L147.5 298.8 L150.2 297.6 L152.8 296.4 L155.5 295.2 L158.2 293.8 L160.9 292.5 L163.6 291.2 L166.2 289.8 L168.9 288.4 L171.6 287.1 L174.3 285.6 L177.0 284.2 L179.7 282.9 L182.3 281.4 L185.0 279.8 L187.7 278.2 L190.4 276.8 L193.1 275.3 L195.7 273.9 L198.4 272.5 L201.1 270.9 L203.8 269.4 L206.5 267.9 L209.2 266.4 L211.8 264.9 L214.5 263.4 L217.2 261.8 L219.9 260.4 L222.6 259.3 L225.2 258.3 L227.9 257.2 L230.6 256.2 L233.3 255.1 L236.0 253.9 L238.7 252.6 L241.3 251.6 L244.0 250.5 L246.7 249.3 L249.4 247.8 L252.1 246.3 L254.8 244.8 L257.4 243.1 L260.1 241.5 L262.8 239.9 L265.5 238.2 L268.2 236.4 L270.8 234.9 L273.5 233.1 L276.2 231.3 L278.9 229.4 L281.6 227.6 L284.3 225.7 L286.9 223.8 L289.6 221.8 L292.3 219.8 L295.0 217.8 L297.7 215.7 L300.3 213.6 L303.0 211.6 L305.7 209.5 L308.4 207.3 L311.1 205.1 L313.8 202.8 L316.4 200.3 L319.1 197.6 L321.8 194.7 L324.5 191.8 L327.2 188.8 L329.8 185.9 L332.5 182.8 L335.2 179.7 L337.9 176.7 L340.6 173.8 L343.3 170.9 L345.9 168.0 L348.6 165.0 L351.3 162.0 L354.0 159.1 L356.7 156.3 L359.4 153.7 L362.0 151.2 L364.7 148.7 L367.4 146.2 L370.1 143.8 L372.8 141.3 L375.4 138.8 L378.1 136.4 L380.8 133.8 L383.5 131.4 L386.2 128.9 L388.9 126.4 L391.5 123.8 L394.2 121.3 L396.9 118.7 L399.6 116.1 L402.3 113.4 L404.9 110.8 L407.6 108.1 L410.3 105.6 L413.0 103.0 L415.7 100.3 L418.4 97.6 L421.0 94.8 L423.7 92.1 L426.4 89.4 L429.1 86.7 L431.8 84.2 L434.5 81.7 L437.1 79.2 L439.8 76.9 L442.5 74.5 L445.2 72.0 L447.9 69.6 L450.5 67.3 L453.2 64.9 L455.9 62.4 L458.6 59.9 L461.3 57.7 L464.0 55.2 L466.6 52.7 L469.3 50.1 L472.0 47.7"/>
+<path class="tr-line tr-dash" d="M8.0 335.9 L10.7 335.8 L13.4 335.7 L16.0 335.6 L18.7 335.6 L21.4 335.5 L24.1 335.4 L26.8 335.4 L29.5 335.3 L32.1 335.3 L34.8 335.2 L37.5 335.2 L40.2 335.2 L42.9 335.2 L45.5 335.2 L48.2 335.2 L50.9 335.2 L53.6 335.2 L56.3 335.2 L59.0 335.2 L61.6 335.3 L64.3 335.3 L67.0 335.3 L69.7 335.3 L72.4 335.3 L75.1 335.3 L77.7 335.2 L80.4 335.2 L83.1 335.2 L85.8 335.1 L88.5 335.1 L91.1 335.0 L93.8 335.0 L96.5 334.9 L99.2 334.8 L101.9 334.8 L104.6 334.7 L107.2 334.6 L109.9 334.5 L112.6 334.4 L115.3 334.3 L118.0 334.1 L120.6 334.0 L123.3 333.9 L126.0 333.8 L128.7 333.6 L131.4 333.5 L134.1 333.4 L136.7 333.2 L139.4 333.1 L142.1 332.9 L144.8 332.7 L147.5 332.5 L150.2 332.4 L152.8 332.2 L155.5 332.0 L158.2 331.8 L160.9 331.6 L163.6 331.4 L166.2 331.2 L168.9 330.9 L171.6 330.7 L174.3 330.4 L177.0 330.2 L179.7 329.9 L182.3 329.7 L185.0 329.4 L187.7 329.1 L190.4 328.8 L193.1 328.5 L195.7 328.2 L198.4 327.9 L201.1 327.6 L203.8 327.3 L206.5 327.1 L209.2 326.8 L211.8 326.5 L214.5 326.2 L217.2 325.9 L219.9 325.6 L222.6 325.3 L225.2 324.9 L227.9 324.6 L230.6 324.3 L233.3 323.9 L236.0 323.5 L238.7 323.2 L241.3 322.8 L244.0 322.5 L246.7 322.1 L249.4 321.6 L252.1 321.2 L254.8 320.8 L257.4 320.3 L260.1 319.9 L262.8 319.5 L265.5 319.1 L268.2 318.7 L270.8 318.3 L273.5 317.7 L276.2 317.1 L278.9 316.5 L281.6 315.9 L284.3 315.2 L286.9 314.5 L289.6 313.9 L292.3 313.2 L295.0 312.4 L297.7 311.5 L300.3 310.5 L303.0 309.6 L305.7 308.8 L308.4 307.9 L311.1 307.0 L313.8 305.9 L316.4 304.9 L319.1 304.0 L321.8 303.0 L324.5 301.7 L327.2 300.4 L329.8 299.1 L332.5 297.6 L335.2 296.0 L337.9 294.5 L340.6 293.0 L343.3 291.4 L345.9 289.7 L348.6 287.8 L351.3 286.2 L354.0 284.7 L356.7 283.1 L359.4 281.4 L362.0 279.6 L364.7 277.9 L367.4 276.0 L370.1 274.2 L372.8 272.2 L375.4 270.1 L378.1 268.0 L380.8 265.9 L383.5 263.8 L386.2 261.6 L388.9 259.4 L391.5 257.1 L394.2 254.6 L396.9 252.0 L399.6 249.5 L402.3 247.0 L404.9 244.6 L407.6 242.1 L410.3 239.6 L413.0 237.0 L415.7 234.1 L418.4 230.8 L421.0 227.2 L423.7 223.3 L426.4 219.2 L429.1 214.8 L431.8 210.3 L434.5 205.5 L437.1 200.1 L439.8 194.6 L442.5 189.1 L445.2 183.6 L447.9 178.1 L450.5 173.0 L453.2 167.5 L455.9 161.9 L458.6 156.2 L461.3 150.3 L464.0 144.1 L466.6 137.7 L469.3 131.1 L472.0 124.4"/>
+<path class="tr-line tr-nepal" d="M8.0 336.0 L10.7 336.0 L13.4 336.0 L16.0 336.0 L18.7 336.0 L21.4 336.0 L24.1 336.0 L26.8 336.0 L29.5 336.0 L32.1 336.0 L34.8 336.0 L37.5 336.0 L40.2 336.0 L42.9 336.0 L45.5 336.0 L48.2 336.0 L50.9 335.9 L53.6 335.9 L56.3 335.9 L59.0 335.9 L61.6 335.9 L64.3 335.9 L67.0 335.9 L69.7 335.9 L72.4 335.9 L75.1 335.9 L77.7 335.9 L80.4 335.9 L83.1 335.9 L85.8 335.9 L88.5 335.9 L91.1 335.9 L93.8 335.9 L96.5 335.9 L99.2 335.9 L101.9 335.9 L104.6 335.9 L107.2 335.9 L109.9 335.9 L112.6 335.9 L115.3 335.9 L118.0 335.9 L120.6 335.9 L123.3 335.8 L126.0 335.8 L128.7 335.8 L131.4 335.8 L134.1 335.8 L136.7 335.8 L139.4 335.8 L142.1 335.8 L144.8 335.8 L147.5 335.8 L150.2 335.8 L152.8 335.8 L155.5 335.8 L158.2 335.8 L160.9 335.8 L163.6 335.8 L166.2 335.8 L168.9 335.8 L171.6 335.7 L174.3 335.7 L177.0 335.7 L179.7 335.7 L182.3 335.7 L185.0 335.7 L187.7 335.7 L190.4 335.7 L193.1 335.7 L195.7 335.7 L198.4 335.6 L201.1 335.6 L203.8 335.6 L206.5 335.6 L209.2 335.6 L211.8 335.6 L214.5 335.6 L217.2 335.6 L219.9 335.6 L222.6 335.6 L225.2 335.6 L227.9 335.5 L230.6 335.5 L233.3 335.5 L236.0 335.5 L238.7 335.5 L241.3 335.5 L244.0 335.5 L246.7 335.5 L249.4 335.5 L252.1 335.5 L254.8 335.4 L257.4 335.4 L260.1 335.4 L262.8 335.4 L265.5 335.4 L268.2 335.4 L270.8 335.4 L273.5 335.4 L276.2 335.4 L278.9 335.3 L281.6 335.3 L284.3 335.3 L286.9 335.3 L289.6 335.3 L292.3 335.3 L295.0 335.3 L297.7 335.2 L300.3 335.2 L303.0 335.2 L305.7 335.2 L308.4 335.2 L311.1 335.2 L313.8 335.2 L316.4 335.1 L319.1 335.1 L321.8 335.1 L324.5 335.1 L327.2 335.1 L329.8 335.0 L332.5 335.0 L335.2 335.0 L337.9 335.0 L340.6 334.9 L343.3 334.9 L345.9 334.9 L348.6 334.9 L351.3 334.8 L354.0 334.8 L356.7 334.8 L359.4 334.8 L362.0 334.8 L364.7 334.7 L367.4 334.7 L370.1 334.7 L372.8 334.7 L375.4 334.6 L378.1 334.6 L380.8 334.6 L383.5 334.6 L386.2 334.6 L388.9 334.5 L391.5 334.5 L394.2 334.5 L396.9 334.5 L399.6 334.4 L402.3 334.4 L404.9 334.4 L407.6 334.4 L410.3 334.4 L413.0 334.3 L415.7 334.3 L418.4 334.3 L421.0 334.3 L423.7 334.2 L426.4 334.2 L429.1 334.2 L431.8 334.2 L434.5 334.1 L437.1 334.1 L439.8 334.1 L442.5 334.1 L445.2 334.0 L447.9 334.0 L450.5 334.0 L453.2 334.0 L455.9 333.9 L458.6 333.9 L461.3 333.9 L464.0 333.9 L466.6 333.8 L469.3 333.8 L472.0 333.8"/>
+<text class="tr-label" x="482" y="45.7"><tspan lang="en">USA</tspan><tspan lang="ne">अमेरिका</tspan></text><text class="tr-label" x="482" y="70.7"><tspan lang="en">0.296</tspan><tspan lang="ne">०.२९६</tspan> °C</text><text class="tr-label" x="482" y="122.4"><tspan lang="en">China</tspan><tspan lang="ne">चीन</tspan></text><text class="tr-label" x="482" y="147.4"><tspan lang="en">0.217</tspan><tspan lang="ne">०.२१७</tspan> °C</text><text class="tr-label is-nepal" x="482" y="307.8"><tspan lang="en">Nepal</tspan><tspan lang="ne">नेपाल</tspan></text><text class="tr-label is-nepal" x="482" y="332.8"><tspan lang="en">0.0023</tspan><tspan lang="ne">०.००२३</tspan> °C</text>
+<text class="tr-axis" x="8.0" y="368" text-anchor="start"><tspan lang="en">1851</tspan><tspan lang="ne">१८५१</tspan></text><text class="tr-axis" x="139.4" y="368" text-anchor="middle"><tspan lang="en">1900</tspan><tspan lang="ne">१९००</tspan></text><text class="tr-axis" x="273.5" y="368" text-anchor="middle"><tspan lang="en">1950</tspan><tspan lang="ne">१९५०</tspan></text><text class="tr-axis" x="472.0" y="368" text-anchor="end"><tspan lang="en">2024</tspan><tspan lang="ne">२०२४</tspan></text>
+</svg>
+        </figure>
+        <details class="alt">
+          <summary><span data-ne="तालिका">Table</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col" data-ne="वर्ष">Year</th><th scope="col" class="num" data-ne="नेपाल">Nepal</th><th scope="col" class="num" data-ne="अमेरिका">USA</th><th scope="col" class="num" data-ne="चीन">China</th></tr></thead>
+              <tbody>
+            <tr><th scope="row"><span lang="en">1851</span><span lang="ne">१८५१</span></th><td class="num"><span lang="en">0</span><span lang="ne">०</span> °C</td><td class="num"><span lang="en">0.0004</span><span lang="ne">०.०००४</span> °C</td><td class="num"><span lang="en">0.0001</span><span lang="ne">०.०००१</span> °C</td></tr>
+            <tr><th scope="row"><span lang="en">1900</span><span lang="ne">१९००</span></th><td class="num"><span lang="en">0.0002</span><span lang="ne">०.०००२</span> °C</td><td class="num"><span lang="en">0.0348</span><span lang="ne">०.०३४८</span> °C</td><td class="num"><span lang="en">0.003</span><span lang="ne">०.००३</span> °C</td></tr>
+            <tr><th scope="row"><span lang="en">1950</span><span lang="ne">१९५०</span></th><td class="num"><span lang="en">0.0006</span><span lang="ne">०.०००६</span> °C</td><td class="num"><span lang="en">0.1057</span><span lang="ne">०.१०५७</span> °C</td><td class="num"><span lang="en">0.0188</span><span lang="ne">०.०१८८</span> °C</td></tr>
+            <tr><th scope="row"><span lang="en">2000</span><span lang="ne">२०००</span></th><td class="num"><span lang="en">0.0017</span><span lang="ne">०.००१७</span> °C</td><td class="num"><span lang="en">0.2341</span><span lang="ne">०.२३४१</span> °C</td><td class="num"><span lang="en">0.0965</span><span lang="ne">०.०९६५</span> °C</td></tr>
+            <tr><th scope="row"><span lang="en">2024</span><span lang="ne">२०२४</span></th><td class="num"><span lang="en">0.0023</span><span lang="ne">०.००२३</span> °C</td><td class="num"><span lang="en">0.2962</span><span lang="ne">०.२९६२</span> °C</td><td class="num"><span lang="en">0.2174</span><span lang="ne">०.२१७४</span> °C</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        </div>
+        <div>
+          <p class="finding" data-ne="नेपालको सानो योगदानको ८४% खेती र वनबाट आउँछ, जीवाश्म इन्धनबाट होइन।">84% of Nepal's tiny contribution comes from farming and forests, not fossil fuels.</p>
+          <dl class="kv">
+            <div><dt data-ne="तापवृद्धि योगदान">Warming contribution</dt><dd><span data-ne="नेपाल">Nepal</span> · <span lang="en">0.0023</span><span lang="ne">०.००२३</span> °C</dd></div>
+            <div><dt data-ne="विश्वव्यापी हिस्सा">Share of global warming</dt><dd><span lang="en">0.14% (calculated)</span><span lang="ne">०.१४% (गणना गरिएको)</span></dd></div>
+            <div><dt data-ne="सञ्चित उत्सर्जन">Cumulative emissions</dt><dd><span lang="en">5.0592</span><span lang="ne">५.०५९२</span> Pg CO₂-e100</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="sub grid-2 comp-pair">
+          <table class="comp">
+            <caption data-ne="जीवाश्म बनाम भू-उपयोग">Fossil vs. land use</caption>
+            <thead><tr><td></td><th scope="col" data-ne="नेपाल">Nepal</th><th scope="col" data-ne="अमेरिका">USA</th></tr></thead>
+            <tbody>
+            <tr><th scope="row"><span lang="en">Fossil sources</span><span lang="ne">जीवाश्म स्रोत</span></th><td class="is-nepal"><b><span lang="en">16</span><span lang="ne">१६</span>%</b><span class="bar-track"><i style="width:16%"></i></span><small><span lang="en">0.0004</span><span lang="ne">०.०००४</span> °C</small></td><td><b><span lang="en">77</span><span lang="ne">७७</span>%</b><span class="bar-track"><i style="width:77%"></i></span><small><span lang="en">0.2283</span><span lang="ne">०.२२८३</span> °C</small></td></tr>
+            <tr><th scope="row"><span lang="en">Land use (LULUCF)</span><span lang="ne">भू-उपयोग (LULUCF)</span></th><td class="is-nepal"><b><span lang="en">84</span><span lang="ne">८४</span>%</b><span class="bar-track"><i style="width:84%"></i></span><small><span lang="en">0.0019</span><span lang="ne">०.००१९</span> °C</small></td><td><b><span lang="en">23</span><span lang="ne">२३</span>%</b><span class="bar-track"><i style="width:23%"></i></span><small><span lang="en">0.068</span><span lang="ne">०.०६८</span> °C</small></td></tr>
+            </tbody>
+          </table>
+          <table class="comp">
+            <caption data-ne="ग्यास संरचना">Gas composition</caption>
+            <thead><tr><td></td><th scope="col" data-ne="नेपाल">Nepal</th><th scope="col" data-ne="अमेरिका">USA</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">CO₂</th><td class="is-nepal"><b><span lang="en">44</span><span lang="ne">४४</span>%</b><span class="bar-track"><i style="width:44%"></i></span><small><span lang="en">0.001</span><span lang="ne">०.००१</span> °C</small></td><td><b><span lang="en">83</span><span lang="ne">८३</span>%</b><span class="bar-track"><i style="width:83%"></i></span><small><span lang="en">0.2469</span><span lang="ne">०.२४६९</span> °C</small></td></tr>
+            <tr><th scope="row"><span lang="en">CH₄ (methane)</span><span lang="ne">CH₄ (मिथेन)</span></th><td class="is-nepal"><b><span lang="en">48</span><span lang="ne">४८</span>%</b><span class="bar-track"><i style="width:48%"></i></span><small><span lang="en">0.0011</span><span lang="ne">०.००११</span> °C</small></td><td><b><span lang="en">13</span><span lang="ne">१३</span>%</b><span class="bar-track"><i style="width:13%"></i></span><small><span lang="en">0.0381</span><span lang="ne">०.०३८१</span> °C</small></td></tr>
+            <tr><th scope="row">N₂O</th><td class="is-nepal"><b><span lang="en">8</span><span lang="ne">८</span>%</b><span class="bar-track"><i style="width:8%"></i></span><small><span lang="en">0.0002</span><span lang="ne">०.०००२</span> °C</small></td><td><b><span lang="en">4</span><span lang="ne">४</span>%</b><span class="bar-track"><i style="width:4%"></i></span><small><span lang="en">0.0113</span><span lang="ne">०.०११३</span> °C</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec case on-dark" aria-labelledby="case-title">
+    <div class="wrap">
+      <h2 id="case-title" data-ne="सहानुभूति होइन, क्षतिपूर्ति">Compensation, not sympathy</h2>
+      <p data-ne="कोइला र तेलमा औद्योगिकीकरण गरेका देशहरूले संयुक्त राष्ट्र जलवायु वार्तामा हानि तथा क्षति कोषमा सहमति जनाएका छन्। त्यसमा तिर्नु दान होइन, बिल चुक्ता गर्नु हो।">Countries that industrialised on coal and oil agreed to a Loss and Damage Fund at the UN climate talks. Paying into it is not charity. It is settling a bill.</p>
+      <p class="strong" data-ne="हरेक बाढीपछिको समवेदना नीति होइन। आफूले गरेको क्षतिको भुक्तानी नीति हो।">Condolences after each flood are not a policy. Paying for what you caused is.</p>
+      <div class="case-actions">
+        <a class="btn btn-light btn-lg" href="our-message.html"><span data-ne="आफ्नो आवाज थप्नुहोस् — सन्देश पठाउनुहोस्">Add your voice — send a message</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost-light btn-lg" href="index.html#flood" data-ne="२०२६ रसुवा बाढीले के गर्‍यो हेर्नुहोस्">See what the 2026 Rasuwa flood did</a>
+      </div>
+      <div class="case-share"><div class="share on-light" data-share="https://verifiednepal.com/climate" data-share-text="Nepal caused 0.14% of global warming. USA caused 17.65%."></div></div>
+    </div>
+  </section>
+
+  <section class="sec-tight" id="source" aria-label="Source">
+    <div class="wrap source">
+      <p class="src" data-ne="यी विश्वव्यापी सतही तापक्रम परिवर्तनमा अनुमानित योगदान हुन्, कुनै देशभित्र नाप्ने वास्तविक तापक्रम होइन।">These are estimated contributions to global mean surface temperature change, not observed temperature measured inside a country.</p>
+      <p class="src"><span lang="en">Data: Jones et al. (2025.1), "National contributions to climate change due to historical emissions of CO2, CH4 and N2O,"</span><span lang="ne">तथ्याङ्क स्रोत: Jones et al. (2025.1), "National contributions to climate change due to historical emissions of CO2, CH4 and N2O,"</span> <a href="https://zenodo.org/records/16640595"><span lang="en">Zenodo record</span><span lang="ne">Zenodo रेकर्ड</span></a> (<a href="https://github.com/jonesmattw/National_Warming_Contributions"><span lang="en">methodology on GitHub</span><span lang="ne">GitHub मा कार्यविधि</span></a>), <span lang="en">CC BY 4.0.</span><span lang="ne">CC BY 4.0।</span></p>
+      <p class="src"><span lang="en">Data last refreshed: 11 Oct 2026, 22:28 NPT</span><span lang="ne">तथ्याङ्क पछिल्लो पटक अद्यावधिक गरिएको: ११ अक्टोबर २०२६, २२:२८ NPT</span></p>
+    </div>
+  </section>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div>
+        <h2 class="h3">While the data loads</h2>
+        <p class="empty" style="margin-top:.75rem" data-ne="जलवायु तथ्याङ्क लोड हुँदैछ…">Loading climate data…</p>
+      </div>
+      <div>
+        <h2 class="h3">A country with no trend line is added</h2>
+        <div class="alert is-info" style="margin-top:.75rem"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p><span lang="en">This page doesn't include a multi-year trend for: Bangladesh.</span><span lang="ne">यस पृष्ठमा यिनका बहु-वर्षीय प्रवृत्ति समावेश छैन: बङ्गलादेश।</span> <a href="https://zenodo.org/records/16640595"><span lang="en">Zenodo record</span><span lang="ne">Zenodo रेकर्ड</span></a></p></div>
+      </div>
+      <div>
+        <h2 class="h3">The share picture cannot be saved</h2>
+        <div class="alert is-wait" style="margin-top:.75rem"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="तपाईंको ब्राउजरले तस्बिर सेभ गर्न सकेन। पूर्वावलोकनको स्क्रिनसट लिनुहोस्।">Your browser cannot save the picture. Take a screenshot of the preview instead.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

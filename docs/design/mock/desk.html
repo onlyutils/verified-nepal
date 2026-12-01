@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: Desk, queue (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Desk: most values in these lists are 44px phone links, so key-value rows are centred and tighter than the shared .kv. */
+.app-main .kv > div { align-items: center; min-height: 2.75rem; padding-top: .25rem; padding-bottom: .25rem; }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="skip" href="#main"><span lang="en">Skip to main content</span><span lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+  <header class="app-top">
+    <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="verifiedNepal" width="32" height="32"><span data-ne="डेस्क">Desk</span></a>
+    <span class="badge is-info" data-ne="क्षेत्र: रसुवा, नुवाकोट">Scope: Rasuwa, Nuwakot</span>
+    <a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a>
+    <div class="tools">
+      <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+      <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+      <span class="cluster small" style="--gap:.375rem"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Maya T.</span>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Desk">
+      <span class="group" data-ne="केसहरू">Cases</span>
+      <a href="desk.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="क्यु">Queue</span><span class="num small muted" data-ne="४">4</span></a>
+      <a href="desk-flags.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="फ्ल्याग">Flags</span><span class="num small muted" data-ne="३">3</span></a>
+      <span class="group" data-ne="कागज र बोर्ड">Paper & boards</span>
+      <a href="desk-boards.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="प्रकाशित बोर्ड">Published boards</span></a>
+      <a href="desk-print.html"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट र कागज सिंक">Print and paper sync</span></a>
+      <span class="group" data-ne="प्रकाशन">Publish</span>
+      <a href="desk-review.html"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span data-ne="समीक्षा">Review</span><span class="num small muted" data-ne="६">6</span></a>
+      <span class="group" data-ne="राहत कार्य">Relief work</span>
+      <a href="desk-orgs.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्थाहरू">Organizations</span><span class="num small muted" data-ne="२">2</span></a>
+      <span class="group" data-ne="प्रशासन">Admin</span>
+      <a href="desk-admin.html"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रशासक">Admin</span></a>
+    </nav>
+    <main class="app-main" id="main">
+      <div class="page-head-row">
+        <div>
+          <h1 data-ne="सम्पादन क्यु: पुरानो पहिले">Moderation queue: oldest first</h1>
+          <p class="muted" data-ne="पहिले फोन गर्नुहोस्, दोहोरिएको जाँच्नुहोस्, अनि सुरक्षित विवरण मात्र प्रकाशित गर्नुहोस्।">Call first, check duplicates, then publish only the details that are safe to share.</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-quiet btn-sm" type="button" data-ne="ताजा गर्नुहोस्">Refresh</button></div>
+      </div>
+
+      <div>
+        <form class="filters" onsubmit="return false">
+          <div class="field">
+            <label for="queue-district" data-ne="जिल्लाबाट छान्नुहोस्">Filter by district</label>
+            <select class="input" id="queue-district">
+              <option data-ne="सबै जिल्ला">All districts</option>
+              <option data-ne="रसुवा">Rasuwa</option>
+              <option data-ne="नुवाकोट">Nuwakot</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="queue-search" data-ne="क्यु खोज्नुहोस्">Search queue</label>
+            <input class="input" id="queue-search" type="search" placeholder="Search name or category" data-ne-placeholder="नाम वा श्रेणी खोज्नुहोस्">
+          </div>
+        </form>
+        <p><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+        <ul class="rows" style="margin-top:.75rem">
+
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title">Sita R.</h2>
+              <span class="tag" data-ne="सामग्री">Goods</span>
+              <span class="tag" data-ne="त्रिशूली बाढी">Trishuli flood</span>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+              <span class="badge is-info num"><span lang="en">You · 8:42</span><span lang="ne">तपाईं · ८:४२</span></span>
+            </div>
+            <p class="row-meta" data-ne="गोसाईकुण्ड, वडा ४ · रसुवा · ३ घण्टा पहिले">Gosaikunda, Ward 4 · Rasuwa · 3 hours ago</p>
+            <div class="grid-2" style="align-items:start">
+              <div class="panel stack" style="--gap:.375rem">
+              <h3 class="small muted" data-ne="सार्वजनिक पूर्वावलोकन">Public preview</h3>
+              <p><strong>Sita R.</strong></p>
+              <p class="small muted" data-ne="रसुवा · वडा ४ · सामग्री">Rasuwa · Ward 4 · Goods</p>
+              <p class="row-text" data-ne="बाढीले भण्डार गरेको चामल र ओढ्ने-ओछ्याउने बगायो। पाँच जनाको परिवारलाई कम्बल, त्रिपाल र दुई हप्ताको चामल चाहिएको छ।">The flood carried away our stored rice and bedding. A family of five needs blankets, a tarpaulin and rice for two weeks.</p>
+            </div>
+              <div class="stack" style="--gap:.5rem">
+                <h3 class="small muted" data-ne="निजी विवरण (सम्पादक मात्र)">Private details (moderators only)</h3>
+                <dl class="kv">
+                <div><dt data-ne="लाभार्थी">Beneficiary</dt><dd>Sita R.</dd></div>
+                <div><dt data-ne="सम्पर्क">Contact</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+                <div><dt data-ne="परिवार संख्या">Household size</dt><dd><span class="num" data-ne="५">5</span></dd></div>
+                <div><dt data-ne="दर्ता गर्ने">Registrant</dt><dd>Hari T. · <span class="small muted" data-ne="अरूका लागि दर्ता गरिएको">Registered for someone else</span><br><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              </dl>
+                <div class="alert is-wait"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><strong data-ne="सम्भावित दोहोरो">Possible duplicates</strong>
+                  <p><span lang="en">Sita R. · Ward 4</span><span lang="ne">Sita R. · वडा ४</span> <span class="code small">a3f81c2e</span></p>
+                  <p class="small" data-ne="उही नाम + वडा पहिले नै तालिकामा छ">Same beneficiary name + ward already in table</p>
+                </div>
+              </div>
+            </div>
+            <div class="stack" style="--gap:.25rem;margin-top:.5rem">
+              <p><label class="check"><input type="checkbox"><span data-ne="मैले दर्ताकर्तालाई फोन गरी विवरण पुष्टि गरें">I called the registrant and confirmed the details</span></label></p>
+              <div class="form-actions" style="margin-top:.5rem">
+                <button class="btn" type="button" disabled data-ne="प्रकाशित गर्नुहोस्">Publish</button>
+                <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg><span data-ne="सम्पादन गर्नुहोस्">Edit</span></button>
+                <button class="btn btn-danger" type="button" data-ne="अस्वीकृत गर्नुहोस्">Reject</button>
+                <button class="btn btn-quiet" type="button" data-ne="छोड्नुहोस्">Release</button>
+              </div>
+              <p class="hint row-text"><span lang="en">You have this for 10 minutes. Until you release it or the time runs out, no one else can act on it. Publishing, rejecting and editing are written to the public <a href="audit.html">audit log</a> with your name.</span><span lang="ne">यो १० मिनेटका लागि तपाईंसँग छ। तपाईंले नछोडेसम्म वा समय नसकिएसम्म अरू कसैले यसमा काम गर्न सक्दैन। प्रकाशन, अस्वीकृति र सम्पादन तपाईंको नामसहित सार्वजनिक <a href="audit.html">अडिट लग</a>मा लेखिन्छ।</span></p>
+            </div>
+          </li>
+
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title">Dawa L.</h2>
+              <span class="tag" data-ne="आवास">Shelter</span>
+              <span class="tag" data-ne="त्रिशूली बाढी">Trishuli flood</span>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+            </div>
+            <p class="row-meta" data-ne="उत्तरगया, वडा २ · रसुवा · ५ घण्टा पहिले">Uttargaya, Ward 2 · Rasuwa · 5 hours ago</p>
+            <div class="grid-2" style="align-items:start">
+              <div class="panel stack" style="--gap:.375rem">
+              <h3 class="small muted" data-ne="सार्वजनिक पूर्वावलोकन">Public preview</h3>
+              <p><strong>Dawa L.</strong></p>
+              <p class="small muted" data-ne="रसुवा · वडा २ · आवास">Rasuwa · Ward 2 · Shelter</p>
+              <p class="row-text" data-ne="हाम्रो घर चर्किएको छ र सुत्न सुरक्षित छैन। मर्मत नहुन्जेल चार जनाका लागि पाल वा एउटा कोठा चाहिएको छ।">Our house is cracked and not safe to sleep in. We need a tent or a room for four people until it is repaired.</p>
+            </div>
+              <div class="stack" style="--gap:.5rem">
+                <h3 class="small muted" data-ne="निजी विवरण (सम्पादक मात्र)">Private details (moderators only)</h3>
+                <dl class="kv">
+                <div><dt data-ne="लाभार्थी">Beneficiary</dt><dd>Dawa L.</dd></div>
+                <div><dt data-ne="सम्पर्क">Contact</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+                <div><dt data-ne="परिवार संख्या">Household size</dt><dd><span class="num" data-ne="४">4</span></dd></div>
+                <div><dt data-ne="दर्ता गर्ने">Registrant</dt><dd><span data-ne="दर्ता गर्ने छैन: आफैं दर्ता">No registrant: self-registered</span></dd></div>
+              </dl>
+                <p class="small muted" data-ne="दोहोरो भेटिएन">No duplicates found</p>
+              </div>
+            </div>
+            <div class="form-actions" style="margin-top:.5rem">
+              <button class="btn" type="button" data-ne="दाबी गर्नुहोस्">Claim</button>
+            </div>
+          </li>
+
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title">Pemba S.</h2>
+              <span class="tag" data-ne="यातायात">Transport</span>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+              <span class="badge is-off num"><span lang="en">Bikash G. · 6:10</span><span lang="ne">Bikash G. · ६:१०</span></span>
+            </div>
+            <p class="row-meta" data-ne="रसुवा, नुवाकोट · हिजो">Rasuwa, Nuwakot · yesterday</p>
+            <div class="grid-2" style="align-items:start">
+              <div class="panel stack" style="--gap:.375rem">
+              <h3 class="small muted" data-ne="सार्वजनिक पूर्वावलोकन">Public preview</h3>
+              <p><strong>Pemba S.</strong></p>
+              <p class="small muted" data-ne="रसुवा, नुवाकोट · यातायात">Rasuwa, Nuwakot · Transport</p>
+              <p class="row-text" data-ne="मसँग पिकअप गाडी छ। हप्ताको दुई दिन त्रिशूलीबाट धुन्चेसम्म सामान पुर्‍याउन सक्छु।">I have a pickup truck. I can carry goods from Trishuli to Dhunche two days a week.</p>
+            </div>
+              <div class="stack" style="--gap:.5rem">
+                <h3 class="small muted" data-ne="निजी विवरण (सम्पादक मात्र)">Private details (moderators only)</h3>
+                <dl class="kv">
+                <div><dt data-ne="सम्पर्क">Contact</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+                <div><dt data-ne="इमेल">Email</dt><dd>pemba@example.com</dd></div>
+                <div><dt data-ne="दर्ता गर्ने">Registrant</dt><dd><span data-ne="दर्ता गर्ने छैन: आफैं दर्ता">No registrant: self-registered</span></dd></div>
+              </dl>
+                <p class="small muted" data-ne="दोहोरो भेटिएन">No duplicates found</p>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <div class="cluster" style="--gap:.5rem">
+              <h2 class="row-title">Kamala B.</h2>
+              <span class="tag" data-ne="स्वास्थ्य">Medical</span>
+              <span class="badge is-wait" data-ne="विचाराधीन">Pending</span>
+              <span class="badge is-wait" data-ne="उच्च प्राथमिकता: आफैंले दर्ता गरेको">High priority: self-registered</span>
+            </div>
+            <p class="row-meta" data-ne="विदुर, वडा ९ · नुवाकोट · २ दिन पहिले">Bidur, Ward 9 · Nuwakot · 2 days ago</p>
+            <div class="grid-2" style="align-items:start">
+              <div class="panel stack" style="--gap:.375rem">
+              <h3 class="small muted" data-ne="सार्वजनिक पूर्वावलोकन">Public preview</h3>
+              <p><strong>Kamala B.</strong></p>
+              <p class="small muted" data-ne="नुवाकोट · वडा ९ · स्वास्थ्य">Nuwakot · Ward 9 · Medical</p>
+              <p class="row-text" data-ne="मेरी आमालाई ब्लड प्रेसरको औषधि चाहिएको छ। स्वास्थ्य चौकी बन्द छ र विदुर जाने बाटो अवरुद्ध छ।">My mother needs her blood pressure medicine. The health post is closed and the road to Bidur is blocked.</p>
+            </div>
+              <div class="stack" style="--gap:.5rem">
+                <h3 class="small muted" data-ne="निजी विवरण (सम्पादक मात्र)">Private details (moderators only)</h3>
+                <dl class="kv">
+                <div><dt data-ne="लाभार्थी">Beneficiary</dt><dd>Kamala B.</dd></div>
+                <div><dt data-ne="सम्पर्क">Contact</dt><dd><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+                <div><dt data-ne="दर्ता गर्ने">Registrant</dt><dd>Maya T.<br><a class="tel" href="tel:98XXXXXXXX"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>98XXXXXXXX</a></dd></div>
+              </dl>
+                <p class="small muted" data-ne="दोहोरो भेटिएन">No duplicates found</p>
+              </div>
+            </div>
+            <div class="alert" style="margin-top:.5rem"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p data-ne="यो वस्तु एक सम्पादकले आफैंले दर्ता गरेको हो, त्यसैले उनी यसलाई दाबी, प्रकाशित वा अस्वीकृत गर्न सक्दैनन्। अर्को सम्पादकले उच्च प्राथमिकतामा समीक्षा गर्नुपर्छ।">A moderator registered this item themselves, so they cannot claim, publish, or reject it. Another moderator should review it as high priority.</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <section class="stack" style="--gap:.5rem" aria-labelledby="work-h">
+        <div class="cluster"><h2 class="h3" id="work-h" data-ne="तपाईंको काम">Your work</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+        <dl class="tally">
+          <div><dt data-ne="प्रकाशित">Published</dt><dd data-ne="१४">14</dd></div>
+          <div><dt data-ne="अस्वीकृत">Rejected</dt><dd data-ne="३">3</dd></div>
+          <div><dt data-ne="सम्पादन गरिएको">Edited</dt><dd data-ne="५">5</dd></div>
+          <div><dt data-ne="दाबी कोड प्रयोग गरिएको">Claim codes redeemed</dt><dd data-ne="९">9</dd></div>
+          <div><dt data-ne="यो महिना">This month</dt><dd data-ne="३१">31</dd></div>
+          <div><dt data-ne="हालसम्म">Lifetime</dt><dd data-ne="११२">112</dd></div>
+        </dl>
+        <p class="hint" data-ne="यो महिनामा तपाईंले गर्नुभएको कामको गणना, तपाईंका लागि मात्र।">Counts of what you did this month, private to you.</p>
+      </section>
+    </main>
+  </div>
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note" data-ne="नमुना: यस पृष्ठका अन्य अवस्था">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3" data-ne="अस्वीकृति: तयार कारण र लेखिएको टिप्पणी">Reject: a preset reason and a written note</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="अस्वीकृतिको कारण">Reason for rejection</h3>
+          <p class="muted"><span lang="en">Choose a reason: this becomes the explanation when you call the registrant.</span><span lang="ne">कारण छान्नुहोस्: फोन गर्दा यही व्याख्या दर्ताकर्तालाई दिइनेछ।</span></p>
+          <div class="stack">
+            <div class="field">
+              <label for="need-reject-code" data-ne="कारण *">Reason *</label>
+              <select class="input" id="need-reject-code" required>
+                <option value="" data-ne="कारण छान्नुहोस्">Select a reason</option>
+                <option data-ne="सहमति नभएको">Not consented</option>
+                <option selected data-ne="दोहोरिएको">Duplicate</option>
+                <option data-ne="सम्पर्क हुन नसकेको">Unreachable</option>
+                <option data-ne="क्षेत्रबाहिर">Out of scope</option>
+                <option data-ne="विवरण अपुग">Insufficient detail</option>
+                <option data-ne="ठगीको शंका">Suspected fraud</option>
+                <option data-ne="पहिले नै सहयोग पाइसकेको">Already assisted</option>
+                <option data-ne="योग्यता मापदण्ड नपुगेको">Does not meet eligibility criteria</option>
+                <option data-ne="पहिचान प्रमाणित गर्न नसकिएको">Identity could not be verified</option>
+                <option data-ne="लाभग्राहीको विवरण अपूर्ण">Incomplete beneficiary information</option>
+                <option data-ne="स्प्याम / वास्तविक अनुरोध होइन">Spam / not a genuine request</option>
+                <option data-ne="अन्य">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="need-reject-detail" data-ne="विवरण *">Details *</label>
+              <textarea class="input" id="need-reject-detail" rows="3" required placeholder="Explain why this is rejected: required" data-ne-placeholder="किन अस्वीकृत: कारण आवश्यक छ"></textarea>
+              <p class="hint" data-ne="यो कारण फोन गर्दा दर्ताकर्ताले सुन्नुहुन्छ।">The registrant hears this reason when called.</p>
+            </div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn btn-danger" type="button" data-ne="अस्वीकृत गर्नुहोस्">Reject</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="कारण बिना अस्वीकृति">Reject without a reason</h2>
+        <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="कारण आवश्यक छ">Reason is required</span></p>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="प्रकाशन अघि सम्पादन">Edit before publishing</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="विवरण सच्याउनुहोस्">Correct details</h3>
+          <p class="muted"><span lang="en">Leave a field blank to keep it unchanged.</span><span lang="ne">नबदल्ने फिल्ड खाली छोड्नुहोस्।</span></p>
+          <div class="stack">
+            <div class="field"><label for="edit-description" data-ne="विवरण">Description</label><textarea class="input" id="edit-description" rows="3"></textarea></div>
+            <div class="field"><label for="edit-category" data-ne="श्रेणी">Category</label>
+              <select class="input" id="edit-category">
+                <option data-ne="सामग्री">Goods</option><option data-ne="आवास">Shelter</option><option data-ne="यातायात">Transport</option><option data-ne="स्वास्थ्य">Medical</option><option data-ne="दक्ष श्रम">Skilled labor</option><option data-ne="रकम / मार्गदर्शन">Funds guidance</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="edit-district" data-ne="जिल्ला">District</label><input class="input" id="edit-district"></div>
+              <div class="field"><label for="edit-ward" data-ne="वडा">Ward</label><input class="input" id="edit-ward" inputmode="numeric"></div>
+            </div>
+            <div class="field"><label for="edit-name" data-ne="लाभग्राहीको नाम (लुकेको: नबदल्ने भए खाली छोड्नुहोस्)">Beneficiary name (hidden: leave blank to keep unchanged)</label><input class="input" id="edit-name"></div>
+            <div class="field"><label for="edit-phone" data-ne="फोन (लुकेको: नबदल्ने भए खाली छोड्नुहोस्)">Phone (hidden: leave blank to keep unchanged)</label><input class="input" id="edit-phone" type="tel"></div>
+            <p><label class="check"><input type="checkbox"><span data-ne="मोडरेटर वा संस्थाले मात्र सहयोगी छान्न पाउने">Only a moderator or organization may choose who helps</span></label></p>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="सुरक्षित गर्नुहोस्">Save</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="अरू कसैले पहिले लियो">Someone else claimed it first</h2>
+        <div class="alert is-wait"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><p data-ne="अरू कसैले यो अहिले नै लिइसक्यो: पुनः लोड गर्दै।">Someone else just claimed this: refreshing.</p></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="खाली क्यु">Empty queue</h2>
+        <div class="empty"><strong data-ne="कुनै लम्बित विवरण छैन: क्यु खाली छ।">No pending items: queue is clear.</strong></div>
+      </div>
+
+      <div class="stack" id="guidelines">
+        <h2 class="h3" data-ne="निर्देशिका अझै स्वीकार नगरिएको">Guidelines not acknowledged yet</h2>
+        <div class="panel stack">
+          <h3 class="h3" data-ne="मोडरेसन निर्देशिका: मोडरेसन गर्नु अघि पढ्नुहोस्">Moderation guidelines: read before you moderate</h3>
+          <p class="muted" data-ne="कृपया तलको पूरा निर्देशिका पढ्नुहोस् र जारी राख्न पुछारमा स्वीकार गर्नुहोस्। प्रशासकहरूलाई यो आवश्यक छैन।">Please read the full guide below and accept at the bottom to continue. Admins skip this gate.</p>
+          <div class="prose" lang="en">
+            <ol>
+              <li>Verify before you publish</li>
+              <li>Call the registrant: every time</li>
+              <li>Masking rules (what the public sees vs. what you see)</li>
+              <li>When to reject</li>
+              <li>Never share private details</li>
+              <li>Claim-list handling</li>
+              <li>Conflicts of interest</li>
+              <li>Audit accountability</li>
+              <li>Useful scripts</li>
+              <li>Escalation</li>
+            </ol>
+          </div>
+          <p class="small muted" data-ne="यहाँ हरेक खण्डको पूरा पाठ देखिन्छ। निर्देशिका अहिले अंग्रेजीमा मात्र छ; नेपाली अनुवाद तयार हुँदैछ।">The full text of each section is shown here. The guidelines are in English for now; a Nepali version is planned.</p>
+          <p><label class="check"><input type="checkbox"><span data-ne="मैले मोडरेसन निर्देशिका पढें र पालना गर्नेछु">I have read and will follow the moderation guidelines</span></label></p>
+          <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="अगाडि बढ्न बाकसमा चिन्ह लगाउनुहोस्।">Check the box to continue.</span></p>
+          <div class="form-actions"><button class="btn" type="button" data-ne="मैले पढें र पालना गर्नेछु">I have read and will follow these</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="साइन इन भएको, तर मोडरेटर होइन">Signed in, but not a moderator</h2>
+        <div class="panel stack">
+          <h3 class="h3" data-ne="डेस्क मोडरेटरका लागि हो">The Desk is for moderators</h3>
+          <p class="muted" data-ne="तपाईं सहयोगीका रूपमा साइन-इन हुनुहुन्छ। मेरो पेज वा आफ्नो संस्थामा जानुहोस्।">You're signed in as a helper. Go to My page or your organization.</p>
+          <p class="small muted" data-ne="helper@example.com को रूपमा साइन-इन">Signed in as helper@example.com</p>
+          <div class="form-actions"><a class="btn" href="me.html" data-ne="मेरो पेजमा जानुहोस्">Go to My page</a><a class="btn btn-quiet" href="org.html" data-ne="मेरो संस्थामा जानुहोस्">Go to My organization</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

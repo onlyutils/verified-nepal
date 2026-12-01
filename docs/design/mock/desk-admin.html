@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: Desk, admin (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Desk: most values in these lists are 44px phone links, so key-value rows are centred and tighter than the shared .kv. */
+.app-main .kv > div { align-items: center; min-height: 2.75rem; padding-top: .25rem; padding-bottom: .25rem; }
+/* Desk: the work surface is paper-coloured, so tables need a white ground. */
+.app-main .table-wrap { background: var(--bg); }
+/* Reach: thirty days as plain bars. The numbers are in the tables; the strip only shows the shape. */
+.days { display: flex; align-items: flex-end; gap: 2px; height: 6rem; padding: .75rem .75rem 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+.days i { flex: 1; min-width: 2px; background: var(--blue); border-radius: 2px 2px 0 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="skip" href="#main"><span lang="en">Skip to main content</span><span lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+  <header class="app-top">
+    <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="verifiedNepal" width="32" height="32"><span data-ne="डेस्क">Desk</span></a>
+    <span class="badge is-info" data-ne="सबै जिल्लाहरू">All districts</span>
+    <a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a>
+    <div class="tools">
+      <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+      <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+      <span class="cluster small" style="--gap:.375rem"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Anil K.</span>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Desk">
+      <span class="group" data-ne="केसहरू">Cases</span>
+      <a href="desk.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="क्यु">Queue</span><span class="num small muted" data-ne="४">4</span></a>
+      <a href="desk-flags.html"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="फ्ल्याग">Flags</span><span class="num small muted" data-ne="३">3</span></a>
+      <span class="group" data-ne="कागज र बोर्ड">Paper & boards</span>
+      <a href="desk-boards.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="प्रकाशित बोर्ड">Published boards</span></a>
+      <a href="desk-print.html"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट र कागज सिंक">Print and paper sync</span></a>
+      <span class="group" data-ne="प्रकाशन">Publish</span>
+      <a href="desk-review.html"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span data-ne="समीक्षा">Review</span><span class="num small muted" data-ne="६">6</span></a>
+      <span class="group" data-ne="राहत कार्य">Relief work</span>
+      <a href="desk-orgs.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्थाहरू">Organizations</span><span class="num small muted" data-ne="२">2</span></a>
+      <span class="group" data-ne="प्रशासन">Admin</span>
+      <a href="desk-admin.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रशासक">Admin</span></a>
+    </nav>
+    <main class="app-main" id="main">
+      <div class="page-head-row">
+        <div>
+          <h1 data-ne="प्रशासक">Admin</h1>
+          <p class="muted" data-ne="मोडरेटर भूमिका, जिल्ला क्षेत्र र ड्यासबोर्डको अवस्था व्यवस्थापन गर्नुहोस्।">Manage moderator roles, district scope, and dashboard health.</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-quiet btn-sm" type="button" data-ne="ताजा गर्नुहोस्">Refresh</button></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Admin">
+        <button role="tab" type="button" id="tab-people" aria-controls="panel-people" aria-selected="true" data-ne="प्रशासक">Admin</button>
+        <button role="tab" type="button" id="tab-reach" aria-controls="panel-reach" aria-selected="false" data-ne="पहुँच">Reach</button>
+      </div>
+
+      <div class="tabpanel stack" style="--gap:2rem" role="tabpanel" id="panel-people" aria-labelledby="tab-people">
+        <section class="stack" style="--gap:.5rem" aria-labelledby="stats-h">
+          <div class="cluster"><h2 class="h3" id="stats-h" data-ne="मोडरेसन कत्तिको चलिरहेको छ? — तथ्याङ्क">Is moderation keeping up? — Stats</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+          <dl class="tally">
+            <div><dt data-ne="बाँकी आवश्यकताहरू">Needs pending</dt><dd data-ne="१२">12</dd></div>
+            <div><dt data-ne="प्रकाशित आवश्यकताहरू">Needs published</dt><dd data-ne="१४८">148</dd></div>
+            <div><dt data-ne="बाँकी प्रस्तावहरू">Offers pending</dt><dd data-ne="४">4</dd></div>
+            <div><dt data-ne="बाँकी परियोजनाहरू">Projects pending</dt><dd data-ne="२">2</dd></div>
+            <div><dt data-ne="सबैभन्दा पुरानो बाँकी उमेर">Oldest pending age</dt><dd style="color:var(--red)" data-ne="५३ घण्टा">53 hours</dd></div>
+            <div><dt data-ne="मोडरेटरहरू">Moderators</dt><dd data-ne="९">9</dd></div>
+          </dl>
+          <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="४८ घण्टाभन्दा बढी — ध्यान चाहिन्छ">Over 48h — needs attention</span></p>
+        </section>
+
+        <section class="stack" aria-labelledby="lookup-h">
+          <div class="cluster"><h2 class="h3" id="lookup-h" data-ne="इमेलबाट प्रयोगकर्ता खोज्नुहोस्">Lookup user by email</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+          <form class="panel stack" style="--gap:1.25rem;max-width:48rem" onsubmit="return false">
+            <div class="filters" style="margin-bottom:0">
+              <div class="field">
+                <label for="admin-email" data-ne="प्रयोगकर्ताको इमेल">User email</label>
+                <input class="input" id="admin-email" type="email" value="dawa@example.com" placeholder="user@example.com">
+              </div>
+              <button class="btn btn-quiet" type="button" data-ne="खोज्नुहोस्">Lookup</button>
+            </div>
+            <dl class="kv">
+              <div><dt data-ne="नाम">Name</dt><dd>Dawa L.</dd></div>
+              <div><dt data-ne="प्रयोगकर्ता ID">User ID</dt><dd><span class="code small">XXXXXXXX-XXXX</span></dd></div>
+              <div><dt data-ne="हालको भूमिका">Current role</dt><dd data-ne="सहयोगी">Helper</dd></div>
+              <div><dt data-ne="निर्देशिका स्वीकार गरिएको">Guidelines acknowledged</dt><dd data-ne="होइन">No</dd></div>
+            </dl>
+            <div class="field" style="max-width:16rem">
+              <label for="admin-role" data-ne="भूमिका">Role</label>
+              <select class="input" id="admin-role"><option data-ne="सहयोगी">Helper</option><option selected data-ne="मोडरेटर">Moderator</option><option data-ne="प्रशासक">Admin</option></select>
+            </div>
+            <fieldset class="field">
+              <legend class="label" data-ne="जिल्लाहरू (मोडरेटर सीमाः खाली = सबै)">Districts (moderator scope; empty = all)</legend>
+              <input class="input" type="search" aria-label="Search districts" placeholder="Search districts…" data-ne-placeholder="जिल्ला खोज्नुहोस्…" style="max-width:16rem;margin-bottom:.75rem">
+              <div class="chips">
+                <label><input type="checkbox" checked><span data-ne="रसुवा">Rasuwa</span></label>
+                <label><input type="checkbox"><span data-ne="नुवाकोट">Nuwakot</span></label>
+                <label><input type="checkbox"><span data-ne="धादिङ">Dhading</span></label>
+              </div>
+              <p class="hint" data-ne="यहाँ सबै ७७ जिल्ला सूचीमा हुन्छन्।">All 77 districts are listed here.</p>
+            </fieldset>
+            <div class="form-actions"><button class="btn" type="button" data-ne="भूमिका सेभ गर्नुहोस्">Save role</button></div>
+            <p class="hint"><span lang="en">Role and scope changes are written to the public <a href="audit.html">audit log</a> with your name.</span><span lang="ne">भूमिका र क्षेत्रको परिवर्तन तपाईंको नामसहित सार्वजनिक <a href="audit.html">अडिट लग</a>मा लेखिन्छ।</span></p>
+          </form>
+        </section>
+
+        <section class="stack" aria-labelledby="mods-h">
+          <div class="cluster"><h2 class="h3" id="mods-h" data-ne="मोडरेटरहरू">Moderators</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+          <div class="table-wrap">
+            <table class="table table-stack">
+              <thead><tr><th data-ne="इमेल">Email</th><th data-ne="नाम">Name</th><th data-ne="भूमिका">Role</th><th data-ne="जिल्लाहरू">Districts</th><th data-ne="सिर्जना मिति">Created</th><th data-ne="काम">Work</th></tr></thead>
+              <tbody>
+              <tr>
+                <td>maya@example.com</td>
+                <td>Maya T.</td>
+                <td data-ne="मोडरेटर">Moderator</td>
+                <td data-ne="रसुवा, नुवाकोट">Rasuwa, Nuwakot</td>
+                <td style="white-space:nowrap" data-ne="भदौ २९, २०८३">Bhadra 29, 2083 (14 Sep 2026)</td>
+                <td><button class="btn btn-quiet btn-sm" type="button" aria-expanded="true" data-ne="काम">Work</button></td>
+              </tr>
+              <tr>
+                <td colspan="6">
+                  <dl class="tally" style="border:0">
+                    <div><dt data-ne="प्रकाशित">Published</dt><dd data-ne="१४">14</dd></div>
+                    <div><dt data-ne="अस्वीकृत">Rejected</dt><dd data-ne="३">3</dd></div>
+                    <div><dt data-ne="सम्पादन गरिएको">Edited</dt><dd data-ne="५">5</dd></div>
+                    <div><dt data-ne="दाबी कोड प्रयोग गरिएको">Claim codes redeemed</dt><dd data-ne="९">9</dd></div>
+                    <div><dt data-ne="यो महिना">This month</dt><dd data-ne="३१">31</dd></div>
+                    <div><dt data-ne="हालसम्म">Lifetime</dt><dd data-ne="११२">112</dd></div>
+                  </dl>
+                </td>
+              </tr>
+              <tr>
+                <td>bikash@example.com</td>
+                <td>Bikash G.</td>
+                <td data-ne="मोडरेटर">Moderator</td>
+                <td data-ne="रसुवा">Rasuwa</td>
+                <td style="white-space:nowrap" data-ne="कात्तिक ३, २०८३">Kartik 3, 2083 (20 Oct 2026)</td>
+                <td><button class="btn btn-quiet btn-sm" type="button" aria-expanded="false" data-ne="काम">Work</button></td>
+              </tr>
+              <tr>
+                <td>anil@example.com</td>
+                <td>Anil K.</td>
+                <td data-ne="प्रशासक">Admin</td>
+                <td data-ne="सबै जिल्लाहरू">All districts</td>
+                <td style="white-space:nowrap" data-ne="भदौ २९, २०८३">Bhadra 29, 2083 (14 Sep 2026)</td>
+                <td><button class="btn btn-quiet btn-sm" type="button" aria-expanded="false" data-ne="काम">Work</button></td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="tabpanel stack" style="--gap:2rem" role="tabpanel" id="panel-reach" aria-labelledby="tab-reach" hidden>
+        <section class="stack" style="--gap:.5rem" aria-labelledby="reach-h">
+          <div class="cluster"><h2 class="h3" id="reach-h" data-ne="पृष्ठ पहुँच">Page reach</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+          <p class="muted" data-ne="verifiedNepal मा पृष्ठ हेराइ र भ्रमणको आफ्नै गणना।">First-party page views and visits across verifiedNepal.</p>
+          <dl class="tally">
+            <div><dt data-ne="आजका पृष्ठ हेराइ">Views today</dt><dd data-ne="५८">58</dd></div>
+            <div><dt data-ne="पछिल्लो ३० दिनका पृष्ठ हेराइ">Views in the last 30 days</dt><dd data-ne="१,२००">1,200</dd></div>
+            <div><dt data-ne="पछिल्लो ३० दिनका भ्रमण">Visits in the last 30 days</dt><dd data-ne="४००">400</dd></div>
+            <div><dt data-ne="हालसम्मका पृष्ठ हेराइ">Views all time</dt><dd data-ne="३,०००">3,000</dd></div>
+          </dl>
+        </section>
+
+        <section class="stack" style="--gap:.5rem" aria-labelledby="days-h">
+          <h3 class="h3" id="days-h" data-ne="पछिल्लो ३० दिन">Last 30 days</h3>
+          <div class="days" aria-hidden="true"><i style="height:22%"></i><i style="height:25%"></i><i style="height:31%"></i><i style="height:28%"></i><i style="height:24%"></i><i style="height:20%"></i><i style="height:19%"></i><i style="height:27%"></i><i style="height:33%"></i><i style="height:38%"></i><i style="height:36%"></i><i style="height:30%"></i><i style="height:26%"></i><i style="height:24%"></i><i style="height:29%"></i><i style="height:35%"></i><i style="height:41%"></i><i style="height:47%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:36%"></i><i style="height:42%"></i><i style="height:55%"></i><i style="height:63%"></i><i style="height:71%"></i><i style="height:100%"></i><i style="height:84%"></i><i style="height:66%"></i><i style="height:58%"></i></div>
+          <p class="row-meta" style="justify-content:space-between"><span data-ne="कात्तिक १६, २०८३">Kartik 16, 2083 (2 Nov 2026)</span><span data-ne="पृष्ठ हेराइ">Views</span><span data-ne="मंसिर १५, २०८३">Mangsir 15, 2083 (1 Dec 2026)</span></p>
+        </section>
+
+        <div class="grid-2">
+          <section class="stack" style="--gap:.5rem">
+            <h3 class="h3" data-ne="सङ्कलन केन्द्र">Drop centers</h3>
+            <p class="muted small" data-ne="पछिल्लो ३० दिन १८० · हालसम्म ४२०">Last 30 days 180 · All time 420</p>
+            <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th data-ne="मार्ग">Path</th><th class="num" data-ne="पृष्ठ हेराइ">Views</th></tr></thead>
+              <tbody>
+                <tr><td data-ne="उदाहरण सङ्कलन केन्द्र">Example collection centre</td><td class="num" data-ne="६०">60</td></tr>
+                <tr><td data-ne="उदाहरण विद्यालय केन्द्र">Example school centre</td><td class="num" data-ne="३५">35</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </section>
+          <section class="stack" style="--gap:.5rem">
+            <h3 class="h3" data-ne="बाढीको प्रभाव">Flood impact</h3>
+            <p class="muted small" data-ne="पछिल्लो ३० दिन २४० · हालसम्म ७००">Last 30 days 240 · All time 700</p>
+            <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th data-ne="मार्ग">Path</th><th class="num" data-ne="पृष्ठ हेराइ">Views</th></tr></thead>
+              <tbody>
+                <tr><td data-ne="स्याफ्रुबेसी">Syaphrubesi</td><td class="num" data-ne="९०">90</td></tr>
+                <tr><td data-ne="धुन्चे">Dhunche</td><td class="num" data-ne="७०">70</td></tr>
+                <tr><td data-ne="(स्थान छैन)">(no location)</td><td class="num" data-ne="४०">40</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </section>
+        </div>
+
+        <section class="stack" style="--gap:.5rem">
+          <h3 class="h3" data-ne="सबै पृष्ठ">All pages</h3>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th data-ne="पृष्ठ">Page</th><th class="num" data-ne="पछिल्लो ३० दिन">Last 30 days</th><th class="num" data-ne="हालसम्म">All time</th></tr></thead>
+              <tbody>
+                <tr><td data-ne="मुख्य पृष्ठ">Front page</td><td class="num" data-ne="४००">400</td><td class="num" data-ne="१,०००">1,000</td></tr>
+                <tr><td data-ne="व्यक्ति खोज्नुहोस्">Find a person</td><td class="num" data-ne="२६०">260</td><td class="num" data-ne="७००">700</td></tr>
+                <tr><td data-ne="बाढीको प्रभाव">Flood impact</td><td class="num" data-ne="२४०">240</td><td class="num" data-ne="७००">700</td></tr>
+                <tr><td data-ne="सङ्कलन केन्द्र">Drop centers</td><td class="num" data-ne="१८०">180</td><td class="num" data-ne="४२०">420</td></tr>
+                <tr><td data-ne="सहयोग माग्नुहोस्">Get help</td><td class="num" data-ne="८०">80</td><td class="num" data-ne="१२०">120</td></tr>
+                <tr><td data-ne="लेजर">Ledger</td><td class="num" data-ne="४०">40</td><td class="num" data-ne="६०">60</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <section class="stack" style="--gap:.5rem">
+            <h3 class="h3" data-ne="सन्दर्भ दिने साइटहरू">Referrers</h3>
+            <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th data-ne="होस्ट">Host</th><th class="num" data-ne="भ्रमण">Visits</th></tr></thead>
+              <tbody>
+                <tr><td>facebook.com</td><td class="num" data-ne="१५०">150</td></tr>
+                <tr><td>google.com</td><td class="num" data-ne="९०">90</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </section>
+          <section class="stack" style="--gap:.5rem">
+            <h3 class="h3" data-ne="भाषाहरू">Languages</h3>
+            <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th data-ne="भाषा">Language</th><th class="num" data-ne="पृष्ठ हेराइ">Views</th></tr></thead>
+              <tbody>
+                <tr><td data-ne="नेपाली">Nepali</td><td class="num" data-ne="८००">800</td></tr>
+                <tr><td data-ne="अंग्रेजी">English</td><td class="num" data-ne="४००">400</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note" data-ne="नमुना: यस पृष्ठका अन्य अवस्था">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3" data-ne="भूमिका परिवर्तन पुष्टि">Confirm a role change</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="भूमिका परिवर्तन पुष्टि गर्नुहोस्">Confirm role change</h3>
+          <p class="muted"><span lang="en">Change dawa@example.com to moderator with districts [Rasuwa]? This will be audited.</span><span lang="ne">dawa@example.com लाई [रसुवा] जिल्लासहित मोडरेटर बनाउने? यो अभिलेख गरिनेछ।</span></p>
+          
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="भूमिका सेभ गर्नुहोस्">Save role</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="सेभ गरेपछि">After saving</h2>
+        <div class="alert is-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><p data-ne="भूमिका अद्यावधिक भयो।">Role updated.</p></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="त्यो इमेलको प्रयोगकर्ता छैन">No user with that email</h2>
+        <div class="alert"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><p data-ne="प्रयोगकर्ता भेटिएन।">No user found.</p></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="प्रशासकले आफ्नै भूमिका हटाउन खोज्दा">An admin tries to remove their own role</h2>
+        <div class="alert is-bad"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="तपाईं आफूलाई हटाउन सक्नुहुन्न।">You cannot demote yourself.</p></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="पहुँचको तथ्याङ्क अझै छैन">No reach data yet</h2>
+        <div class="empty"><strong data-ne="अहिलेसम्म पृष्ठ पहुँचको तथ्याङ्क छैन।">No page reach data yet.</strong></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

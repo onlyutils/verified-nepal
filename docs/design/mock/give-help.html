@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: give help (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Board filters: the disaster picker is wide, district and category sit side by side even on a phone. */
+.filters-board { grid-template-columns: 1fr 1fr; }
+.filters-board > :first-child { grid-column: 1 / -1; }
+.filters-offers { grid-template-columns: 1fr 1fr; }
+.filters-offers > :first-child { grid-column: 1 / -1; }
+.board-note { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
+.board { padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+.board-proof { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: 1.5rem; max-width: 62rem; }
+
+/* One request: what and where on the left, what you can do on the right. */
+.need .row-title { font-size: 1.25rem; }
+.need .row-text { margin-top: .375rem; }
+.need-state { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .625rem; margin-top: .5rem; }
+.need-actions { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: .5rem; }
+.need-actions .btn-take { flex: 1 1 100%; }
+.need-share summary { list-style: none; }
+.need-share summary::-webkit-details-marker { display: none; }
+.need-share[open] { flex-basis: 100%; }
+.need-share[open] .share { margin-top: .5rem; }
+
+/* A helper group inside a request: its task list. */
+.group { margin-top: .75rem; max-width: 40rem; }
+.group-head { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
+.group-items { margin-top: .75rem; border-top: 1px solid var(--line); }
+.group-items li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.group-add { display: flex; gap: .5rem; margin-top: .75rem; }
+.group-add .input { flex: 1 1 8rem; min-width: 0; }
+
+/* Delivery timeline: every step is listed, done or not yet. */
+.tl li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem; padding: .5rem 0; }
+.tl .dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--faint); border-radius: 50%; }
+.tl .dot .i { display: none; width: 1rem; height: 1rem; stroke-width: 2.5; }
+.tl .is-done .dot { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+.tl .is-done .dot .i { display: block; }
+.tl strong { display: block; font-weight: 600; }
+.tl li:not(.is-done) strong { font-weight: 400; color: var(--muted); }
+.tl .when { font-size: .875rem; color: var(--muted); }
+.contact { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; font-size: 1.125rem; font-weight: 700; }
+.contact .num { font-family: var(--mono); letter-spacing: .04em; }
+/* vn.css leaves the browser's checkbox margin on these hidden inputs, which makes the tap area smaller than its label. */
+.chips input, .seg input { margin: 0; }
+
+@media (min-width: 40rem) {
+  .filters-board { grid-template-columns: minmax(14rem, 22rem) repeat(2, minmax(10rem, 14rem)); }
+  .filters-board > :first-child { grid-column: auto; }
+}
+@media (min-width: 48rem) {
+  .rows > li.need { grid-template-columns: minmax(0, 1fr) 21rem; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="सहयोग दिनुहोस्">Give help</h1>
+        <p class="lead" data-ne="यहाँको हरेक अनुरोध सूचीमा राख्नुअघि फोनबाट पुष्टि गरिएको हो। सार्वजनिक नाम छोटो पारिन्छ, र ठेगाना वडासम्म मात्र देखिन्छ।">Every request here was confirmed by phone before it was listed. Public names are shortened, and a location stops at the ward.</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-quiet" href="#offer"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="प्रस्ताव दर्ता गर्नुहोस्">Register an offer</span></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap board" aria-labelledby="board-title">
+    <h2 class="sr-only" id="board-title" data-ne="जाँच गरिएका अनुरोध">Checked requests</h2>
+    <form class="filters filters-board">
+      <div class="field">
+        <label for="f-incident" data-ne="आपतकाल वा विपद्">Emergency or incident</label>
+        <select class="input" id="f-incident">
+          <option data-ne="त्रिशूली आकस्मिक बाढी, १० भदौ २०८३">Trishuli flash flood, 26 August 2026</option>
+          <option data-ne="कुनै विशेष घटनासँग सम्बन्धित छैन">Not tied to a specific event</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-district" data-ne="जिल्ला">District</label>
+        <select class="input" id="f-district">
+          <option data-ne="सबै जिल्ला">All districts</option>
+          <option data-ne="रसुवा">Rasuwa</option>
+          <option data-ne="नुवाकोट">Nuwakot</option>
+          <option data-ne="धादिङ">Dhading</option>
+          <option data-ne="सिन्धुपाल्चोक">Sindhupalchok</option>
+          <option data-ne="काठमाडौँ">Kathmandu</option>
+          <option data-ne="चितवन">Chitwan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-category" data-ne="श्रेणी">Category</label>
+        <select class="input" id="f-category">
+          <option data-ne="सबै श्रेणी">All categories</option>
+          <option data-ne="सामग्री">Goods</option>
+          <option data-ne="आवास">Shelter</option>
+          <option data-ne="यातायात">Transport</option>
+          <option data-ne="स्वास्थ्य">Medical</option>
+          <option data-ne="दक्ष श्रम">Skilled labor</option>
+          <option data-ne="रकम / मार्गदर्शन">Funds guidance</option>
+        </select>
+      </div>
+    </form>
+
+    <p class="board-note"><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+
+    <ul class="rows">
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="सामग्री · गोसाईकुण्ड, वडा ४">Goods · Gosaikunda, Ward 4</h3>
+          <p class="row-meta"><span>Sita R.</span><span data-ne="रसुवा">Rasuwa</span><span data-ne="२ घण्टा पहिले">2 hours ago</span></p>
+          <p class="row-text" data-ne="५ जनाका लागि कम्बल र चामल।">Blankets and rice for 5 people.</p>
+          <p class="need-state"><span class="badge is-ok" data-ne="खुला">Open</span></p>
+        </div>
+        <div class="need-actions">
+          <button class="btn btn-take" type="button"><span data-ne="म यसमा सहयोग गर्छु">I'll help with this</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="समूह बनाउनुहोस्">Form a group</span></button>
+          <details class="need-share"><summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="साझा गर्नुहोस्">Share</span></summary><div class="share" data-share="https://verifiednepal.com/get-help?need=example" data-share-text="verifiedNepal"></div></details>
+          <button class="btn btn-plain btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></button>
+        </div>
+      </li>
+
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="आवास · विदुर, वडा २">Shelter · Bidur, Ward 2</h3>
+          <p class="row-meta"><span>Maya T.</span><span data-ne="नुवाकोट">Nuwakot</span><span data-ne="५ घण्टा पहिले">5 hours ago</span></p>
+          <p class="row-text" data-ne="दुई परिवारका लागि त्रिपाल र डोरी। घरको छाना बाढीले बगायो।">Tarpaulin and rope for two families. Their roof was washed away.</p>
+          <p class="need-state"><span class="badge is-ok" data-ne="खुला">Open</span></p>
+          <div class="panel panel-paper group">
+            <p class="group-head"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><strong><span lang="en">Help group: Maya T., Nuwakot</span><span lang="ne">सहयोगी समूह: Maya T., नुवाकोट</span></strong><span class="muted" data-ne="३ जना सहयोग गर्दै">3 helping</span></p>
+            <ul class="group-items">
+              <li><span><span lang="en">Transport to Rasuwa on Friday</span><span lang="ne">शुक्रबार रसुवासम्म ढुवानी</span> · Hari B.</span><span class="cluster" style="--gap:.5rem"><button class="btn btn-quiet btn-sm" type="button" data-ne="सम्पन्न भयो भनी चिन्ह लगाउनुहोस्">Mark done</button><button class="btn btn-plain btn-sm" type="button" data-ne="छोड्नुहोस्">Release</button></span></li>
+              <li><span data-ne="२ वटा त्रिपाल">2 tarpaulins</span><button class="btn btn-quiet btn-sm" type="button" data-ne="म यो गर्छु">I'll do this</button></li>
+              <li><span data-ne="३० मिटर डोरी">30 metres of rope</span><span class="badge is-ok" data-ne="सम्पन्न">Done</span></li>
+            </ul>
+            <div class="group-add">
+              <label class="sr-only" for="group-item" data-ne="थप्नुहोस्">Add</label>
+              <input class="input" id="group-item" maxlength="300" placeholder="e.g. Transport to Rasuwa on Friday" data-ne-placeholder="उदाहरण: शुक्रबार रसुवासम्म ढुवानी">
+              <button class="btn btn-quiet" type="button" data-ne="थप्नुहोस्">Add</button>
+            </div>
+            <p class="hint" data-ne="यो विपद् राहत हो, बजार होइन — समूहको नाम आफैं राख्न मिल्दैन।">This is disaster relief, not a marketplace. Group names cannot be changed.</p>
+          </div>
+        </div>
+        <div class="need-actions">
+          <button class="btn btn-take" type="button"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="सामेल हुनुहोस्">Join</span></button>
+          <button class="btn btn-quiet btn-sm" type="button" data-ne="म यसमा सहयोग गर्छु">I'll help with this</button>
+          <details class="need-share"><summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="साझा गर्नुहोस्">Share</span></summary><div class="share" data-share="https://verifiednepal.com/get-help?need=example" data-share-text="verifiedNepal"></div></details>
+          <button class="btn btn-plain btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></button>
+        </div>
+      </li>
+
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="यातायात · उत्तरगया, वडा १">Transport · Uttargaya, Ward 1</h3>
+          <p class="row-meta"><span>Ram K.</span><span data-ne="रसुवा">Rasuwa</span><span data-ne="हिजो">yesterday</span></p>
+          <p class="row-text" data-ne="दुई जना वृद्धलाई विदुरको अस्पताल पुर्‍याउन सवारी।">A vehicle to take two elderly people to the hospital in Bidur.</p>
+          <p class="need-state"><span class="badge is-info" data-ne="जिम्मा लिइयो">Taken</span><span><span lang="en">A helper has taken this: Hari B.</span><span lang="ne">एक सहयोगीले यो लिनुभएको छ: Hari B.</span></span></p>
+        </div>
+        <div class="need-actions">
+          <details class="need-share"><summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="साझा गर्नुहोस्">Share</span></summary><div class="share" data-share="https://verifiednepal.com/get-help?need=example" data-share-text="verifiedNepal"></div></details>
+          <button class="btn btn-plain btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></button>
+        </div>
+      </li>
+
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="सामग्री · नौकुण्ड, वडा ५">Goods · Naukunda, Ward 5</h3>
+          <p class="row-meta"><span>Pema L.</span><span data-ne="रसुवा">Rasuwa</span><span data-ne="२ दिन पहिले">2 days ago</span></p>
+          <p class="row-text" data-ne="विद्यालयमा बसेका तीन परिवारका लागि खाना र कम्बल।">Food and blankets for three families staying in a school.</p>
+          <p class="row-text"><strong data-ne="३ घरधुरीका लागि पारिवारिक किट">Family kit for 3 households</strong></p>
+          <p class="need-state"><span class="badge is-info" data-ne="जिम्मा लिइयो">Taken</span><span><span lang="en">A helper group has taken this: Helper group (3)</span><span lang="ne">एक सहयोगी समूहले यो लिनुभएको छ: सहयोगी समूह (३)</span></span></p>
+        </div>
+        <div class="need-actions">
+          <details class="need-share"><summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="साझा गर्नुहोस्">Share</span></summary><div class="share" data-share="https://verifiednepal.com/get-help?need=example" data-share-text="verifiedNepal"></div></details>
+          <button class="btn btn-plain btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></button>
+        </div>
+      </li>
+
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="स्वास्थ्य · बेनीघाट रोराङ, वडा ३">Medical · Benighat Rorang, Ward 3</h3>
+          <p class="row-meta"><span>Gita S.</span><span data-ne="धादिङ">Dhading</span><span data-ne="३ दिन पहिले">3 days ago</span></p>
+          <p class="row-text" data-ne="एक महिनाको लागि रक्तचापको औषधि।">Blood pressure medicine for one month.</p>
+          <p class="need-state"><span class="badge is-info" data-ne="जिम्मा लिइयो">Taken</span><span data-ne="उदाहरण संस्था ले सम्हाल्दैछ">Being handled by Example organization</span></p>
+        </div>
+        <div class="need-actions">
+          <details class="need-share"><summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="साझा गर्नुहोस्">Share</span></summary><div class="share" data-share="https://verifiednepal.com/get-help?need=example" data-share-text="verifiedNepal"></div></details>
+          <button class="btn btn-plain btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></button>
+        </div>
+      </li>
+
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="दक्ष श्रम · कालिका, वडा २">Skilled labor · Kalika, Ward 2</h3>
+          <p class="row-meta"><span>Dorje T.</span><span data-ne="रसुवा">Rasuwa</span><span data-ne="३ दिन पहिले">3 days ago</span></p>
+          <p class="row-text" data-ne="घरबाट लेदो हटाउन र एउटा भित्ता मर्मत गर्न सहयोग।">Help to clear mud from a house and repair one wall.</p>
+          <p class="need-state"><span class="badge is-wait" data-ne="खुला">Open</span><span data-ne="मोडरेटरले सहयोगी तोक्नुहुनेछ">A moderator will assign a helper</span></p>
+        </div>
+        <div class="need-actions">
+          <details class="need-share"><summary class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="साझा गर्नुहोस्">Share</span></summary><div class="share" data-share="https://verifiednepal.com/get-help?need=example" data-share-text="verifiedNepal"></div></details>
+          <button class="btn btn-plain btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></button>
+        </div>
+      </li>
+
+      <li class="need">
+        <div>
+          <h3 class="row-title" data-ne="सामग्री · गोसाईकुण्ड, वडा ६">Goods · Gosaikunda, Ward 6</h3>
+          <p class="row-meta"><span>Bina G.</span><span data-ne="रसुवा">Rasuwa</span><span data-ne="५ दिन पहिले">5 days ago</span></p>
+          <p class="row-text" data-ne="४ जनाका लागि पिउने पानी र सुक्खा खाना।">Drinking water and dry food for 4 people.</p>
+          <p class="need-state"><span class="badge is-ok" data-ne="हस्तान्तरण भयो">Handed over</span><span><span lang="en">Delivered by Asha M.</span><span lang="ne">Asha M. ले पुर्‍याउनुभयो</span></span></p>
+        </div>
+        <div class="need-actions">
+          <a class="btn btn-quiet btn-sm" href="ledger.html"><span data-ne="सार्वजनिक लेजरमा हेर्नुहोस्">See it on the public ledger</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </li>
+    </ul>
+
+    <p class="board-proof"><span data-ne="तपाईंको वितरण लेजरमा लेखिन्छ। परिवारले आफ्नो दाबी कोडबाट पुष्टि गर्न सक्छ।">Your delivery is written to the ledger. The family can confirm it with their claim code.</span><a class="link" href="ledger.html"><span data-ne="लेजर खोल्नुहोस्">Open the ledger</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link" href="drop-centers.html"><span data-ne="सङ्कलन केन्द्र खोज्नुहोस्">Find a drop centre</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </section>
+
+  <section class="sec-tight sec-paper" id="offer" aria-labelledby="offer-title">
+    <div class="wrap split">
+      <div>
+        <h2 class="h-sec" id="offer-title" data-ne="प्रस्ताव दर्ता गर्नुहोस्">Register an offer</h2>
+        <p class="lead" data-ne="तपाईंले दिन सक्ने सहयोग दर्ता गर्नुहोस्। सम्पादकले प्रमाणित आवश्यकतासँग मिलाउनेछ।">Register the help you can give. A moderator will match you with verified needs.</p>
+
+        <form class="form" style="margin-top:1.5rem">
+          <fieldset class="fieldset panel" aria-labelledby="offer-title">
+            <div class="field">
+              <span class="label" id="lbl-cat" data-ne="तपाईं के मा सहयोग गर्न सक्नुहुन्छ">What can you help with</span>
+              <div class="chips" role="group" aria-labelledby="lbl-cat">
+                <label><input type="checkbox" checked><span data-ne="सामग्री">Goods</span></label>
+                <label><input type="checkbox"><span data-ne="आवास">Shelter</span></label>
+                <label><input type="checkbox" checked><span data-ne="यातायात">Transport</span></label>
+                <label><input type="checkbox"><span data-ne="स्वास्थ्य">Medical</span></label>
+                <label><input type="checkbox"><span data-ne="दक्ष श्रम">Skilled labor</span></label>
+                <label><input type="checkbox"><span data-ne="रकम / मार्गदर्शन">Funds guidance</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="o-incident" data-ne="आपतकाल वा विपद्">Emergency or incident</label>
+              <select class="input" id="o-incident">
+                <option data-ne="विपद् छान्नुहोस्">Select an incident</option>
+                <option selected data-ne="त्रिशूली आकस्मिक बाढी, १० भदौ २०८३">Trishuli flash flood, 26 August 2026</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="o-district" data-ne="सहयोग गर्न सक्ने जिल्लाहरू">Districts you can help in</label>
+              <input class="input" id="o-district" type="search" placeholder="Districts you can help in" data-ne-placeholder="सहयोग गर्न सक्ने जिल्लाहरू">
+              <div class="chips" role="group" aria-labelledby="o-district" style="margin-top:.5rem">
+                <label><input type="checkbox" checked><span data-ne="रसुवा">Rasuwa</span></label>
+                <label><input type="checkbox" checked><span data-ne="नुवाकोट">Nuwakot</span></label>
+                <label><input type="checkbox"><span data-ne="धादिङ">Dhading</span></label>
+                <label><input type="checkbox"><span data-ne="सिन्धुपाल्चोक">Sindhupalchok</span></label>
+                <label><input type="checkbox"><span data-ne="काठमाडौँ">Kathmandu</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="o-desc" data-ne="प्रस्ताव विवरण">Offer description</label>
+              <textarea class="input" id="o-desc" rows="4"></textarea>
+              <p class="hint" data-ne="के दिन सक्नुहुन्छ, क्षमता, समय।">What you can provide, capacity, time window.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="o-phone" data-ne="तपाईंको फोन">Your phone</label>
+                <input class="input" id="o-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+977-98XXXXXXXX">
+                <p class="hint" data-ne="यो सम्पादकले मात्र देख्छ — मिलान भएपछि मात्र लाभार्थीसँग साझा हुन्छ।">Only moderators see this. It is shared with the beneficiary only when you are matched.</p>
+              </div>
+              <div class="field">
+                <label for="o-email" data-ne="तपाईंको इमेल (वैकल्पिक)">Your email (optional)</label>
+                <input class="input" id="o-email" type="email" autocomplete="email">
+              </div>
+            </div>
+            <p><label class="check"><input type="checkbox" id="o-org"><span data-ne="संस्थाको तर्फबाट">On behalf of an organization</span></label></p>
+            <div class="field-row" id="o-org-fields" hidden>
+              <div class="field">
+                <label for="o-org-name" data-ne="संस्थाको नाम">Organization name</label>
+                <input class="input" id="o-org-name">
+              </div>
+              <div class="field">
+                <label for="o-org-contact" data-ne="संस्थाको सम्पर्क">Organization contact</label>
+                <input class="input" id="o-org-contact">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-lg" type="button"><span data-ne="प्रस्ताव बुझाउनुहोस्">Submit offer</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="hint"><span lang="en">A moderator will call you on the number you gave. You'll get a reference to track your offer. You can withdraw at any time by emailing verifiednepal01@gmail.com.</span><span lang="ne">सम्पादकले तपाईंले दिएको नम्बरमा फोन गर्नेछ। तपाईंले आफ्नो प्रस्ताव ट्र्याक गर्न सन्दर्भ पाउनुहुनेछ। हटाउन चाहनुहुन्छ भने verifiednepal01@gmail.com मा इमेल गर्नुहोस्।</span></p>
+          </fieldset>
+        </form>
+      </div>
+
+      <div>
+        <div class="panel-head">
+          <h2 class="h2" data-ne="हालका प्रस्तावहरू">Recent offers</h2>
+          <span class="tag-example" data-ne="उदाहरण">Example</span>
+        </div>
+        <form class="filters filters-offers">
+          <div class="field">
+            <label for="of-incident" data-ne="आपतकाल वा विपद्">Emergency or incident</label>
+            <select class="input" id="of-incident"><option data-ne="त्रिशूली आकस्मिक बाढी, १० भदौ २०८३">Trishuli flash flood, 26 August 2026</option></select>
+          </div>
+          <div class="field">
+            <label for="of-district" data-ne="जिल्ला">District</label>
+            <select class="input" id="of-district"><option data-ne="सबै जिल्ला">All districts</option><option data-ne="रसुवा">Rasuwa</option><option data-ne="नुवाकोट">Nuwakot</option></select>
+          </div>
+          <div class="field">
+            <label for="of-category" data-ne="श्रेणी">Category</label>
+            <select class="input" id="of-category"><option data-ne="सबै श्रेणी">All categories</option><option data-ne="सामग्री">Goods</option><option data-ne="यातायात">Transport</option></select>
+          </div>
+        </form>
+        <ul class="rows">
+          <li>
+            <h3 class="row-title">Hari B.</h3>
+            <p class="row-meta"><span class="tag" data-ne="यातायात">Transport</span><span data-ne="रसुवा · नुवाकोट">Rasuwa · Nuwakot</span><span data-ne="३ घण्टा पहिले">3 hours ago</span></p>
+            <p class="row-text" data-ne="एउटा जिप, शुक्रबार र शनिबार। ६ जना वा ५०० केजी सामान बोक्न सक्छ।">One jeep, Friday and Saturday. It can carry 6 people or 500 kg of goods.</p>
+            <p class="need-state"><span class="badge is-ok" data-ne="प्रकाशित">Published</span><span class="tag" data-ne="तपाईंको">Yours</span></p>
+          </li>
+          <li>
+            <h3 class="row-title">Asha M.</h3>
+            <p class="row-meta"><span class="tag" data-ne="सामग्री">Goods</span><span class="tag" data-ne="आवास">Shelter</span><span data-ne="रसुवा">Rasuwa</span><span data-ne="हिजो">yesterday</span></p>
+            <p class="row-text" data-ne="२० वटा कम्बल र १० वटा त्रिपाल। काठमाडौँबाट पठाउन सक्छु।">20 blankets and 10 tarpaulins. I can send them from Kathmandu.</p>
+            <p class="need-state"><span class="badge is-info" data-ne="मिलान भयो">Matched</span></p>
+          </li>
+          <li>
+            <h3 class="row-title">Nima S.</h3>
+            <p class="row-meta"><span class="tag" data-ne="स्वास्थ्य">Medical</span><span data-ne="धादिङ">Dhading</span><span data-ne="२ दिन पहिले">2 days ago</span></p>
+            <p class="row-text" data-ne="नर्स, साताको अन्त्यमा उपलब्ध। प्राथमिक उपचार गर्न सक्छु।">Nurse, free at weekends. I can give first aid.</p>
+            <p class="need-state"><span class="badge is-ok" data-ne="प्रकाशित">Published</span></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack">
+        <h2 class="h3">Signed out: the offer prompt, and the prompt on a request</h2>
+        <div class="panel panel-blue stack">
+          <h3 class="h3" data-ne="प्रस्ताव दर्ता गर्नुहोस्">Register an offer</h3>
+          <p data-ne="तपाईंले दिन सक्ने सहयोग दर्ता गर्न Google बाट साइन-इन गर्नुहोस्। सम्पादकले प्रमाणित आवश्यकतासँग मिलाउनेछ।">Sign in with Google to register help you can give. A moderator will match you with verified needs.</p>
+          <a class="btn" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+        </div>
+        <div class="panel panel-blue stack">
+          <h3 class="h3" data-ne="यो समूहमा सहयोग गर्न साइन इन गर्नुहोस्">Sign in to help with this group</h3>
+          <p data-ne="समूहमा जोडिन, सामग्री थप्न वा यो काम लिन साइन इन गर्नुहोस्।">Sign in to join the group, add an item, or claim this task.</p>
+          <div class="cluster">
+            <a class="btn" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <button class="btn btn-plain" type="button" data-ne="अहिले होइन">Not now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">After "I'll help with this": the private contact, then how to deliver</h2>
+        <div class="panel stack" style="--gap:1.25rem">
+          <div class="panel-head" style="margin-bottom:0">
+            <h3 class="row-title" data-ne="सामग्री · गोसाईकुण्ड, वडा ४">Goods · Gosaikunda, Ward 4</h3>
+            <span class="tag-example" data-ne="उदाहरण">Example</span>
+          </div>
+          <p class="need-state"><span class="badge is-info" data-ne="जिम्मा लिइयो">Taken</span><span data-ne="७ दिनमा खुला सूचीमा फर्कन्छ">Returns to the open pool in 7 days</span></p>
+          <div class="alert is-info">
+            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            <p><strong data-ne="लाभग्राहीको निजी सम्पर्क">Private beneficiary contact</strong></p>
+            <p class="contact"><span>Sita R.</span><span class="num">+977-98XXXXXXXX</span></p>
+          </div>
+          <fieldset>
+            <legend class="h3" style="margin-bottom:.75rem" data-ne="कसरी पुर्‍याउनुहुन्छ?">How will you deliver?</legend>
+            <div class="seg">
+              <label><input type="radio" name="how-a" checked><span data-ne="हामी आफैं पुर्‍याउँछौं">Deliver ourselves</span></label>
+              <label><input type="radio" name="how-a"><span data-ne="ड्रप सेन्टरमार्फत पठाउनुहोस्">Send via a drop center</span></label>
+            </div>
+          </fieldset>
+          <div class="cluster">
+            <button class="btn" type="button"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="पुर्‍याएको चिन्ह लगाउनुहोस्">Mark delivered</span></button>
+            <button class="btn btn-quiet" type="button" data-ne="फिर्ता गर्नुहोस्">Hand back</button>
+          </div>
+          <ol class="tl" aria-label="Need timeline">
+            <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong data-ne="लिइयो">Taken</strong><span class="when" data-ne="अहिले">just now</span></span></li>
+            <li><span class="dot"></span><span><strong data-ne="हस्तान्तरण भयो">Handed over</strong><span class="when" data-ne="अझै बाँकी">Not yet</span></span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">After choosing a drop centre: what to bring, the drop-off code, and all four steps</h2>
+        <div class="panel stack" style="--gap:1.25rem">
+          <fieldset>
+            <legend class="h3" style="margin-bottom:.75rem" data-ne="कसरी पुर्‍याउनुहुन्छ?">How will you deliver?</legend>
+            <div class="seg">
+              <label><input type="radio" name="how-b"><span data-ne="हामी आफैं पुर्‍याउँछौं">Deliver ourselves</span></label>
+              <label><input type="radio" name="how-b" checked><span data-ne="ड्रप सेन्टरमार्फत पठाउनुहोस्">Send via a drop center</span></label>
+            </div>
+          </fieldset>
+          <div class="field-row">
+            <div class="field">
+              <label for="d-goods" data-ne="ल्याउने सामान">What to bring</label>
+              <select class="input" id="d-goods"><option data-ne="कम्बल">Blanket</option><option data-ne="चामल">Rice</option><option data-ne="त्रिपाल">Tarpaulin</option><option data-ne="अन्य">Other</option></select>
+            </div>
+            <div class="field">
+              <label for="d-qty" data-ne="परिमाण">Quantity</label>
+              <input class="input" id="d-qty" type="number" inputmode="decimal" min="0.01" step="0.01" value="5">
+            </div>
+          </div>
+          <div class="field">
+            <label for="d-center" data-ne="ड्रप सेन्टर छान्नुहोस्">Choose a drop center</label>
+            <select class="input" id="d-center"><option data-ne="उदाहरण सङ्कलन केन्द्र · नुवाकोट">Example drop centre · Nuwakot</option></select>
+          </div>
+          <div><button class="btn" type="button" data-ne="यो ड्रप सेन्टर प्रयोग गर्नुहोस्">Use this drop center</button></div>
+
+          <div class="stack" style="--gap:.75rem">
+            <p class="need-state"><strong data-ne="ड्रप-अफ निर्देशन">Drop-off instructions</strong><span class="badge is-wait" data-ne="ड्रप-अफ योजना सेभ भयो।">Drop-off plan saved.</span></p>
+            <dl class="kv">
+              <div><dt data-ne="केन्द्र">Center</dt><dd><a href="drop-center.html" data-ne="उदाहरण सङ्कलन केन्द्र">Example drop centre</a></dd></div>
+              <div><dt data-ne="ठेगाना">Address</dt><dd data-ne="विदुर, वडा ४, नुवाकोट">Bidur, Ward 4, Nuwakot</dd></div>
+              <div><dt data-ne="समय">Hours</dt><dd data-ne="बिहान १०:०० – साँझ ५:००">10:00 to 17:00</dd></div>
+            </dl>
+            <p data-ne="छानिएको सामान र यो ड्रप-अफ कोड ल्याउनुहोस्।">Bring the selected goods and this drop-off code.</p>
+            <div class="codebox">
+              <div><span class="label" data-ne="ड्रप-अफ कोड">Drop-off code</span><span class="code">DK4-9T2H</span></div>
+              <button class="btn btn-quiet btn-sm" type="button" data-copy="DK4-9T2H"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कपी">Copy</span></button>
+            </div>
+          </div>
+          <ol class="tl" aria-label="Need timeline">
+            <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong data-ne="लिइयो">Taken</strong><span class="when" data-ne="हिजो">yesterday</span></span></li>
+            <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong data-ne="सामान घोषणा भयो">Goods declared</strong><span class="when" data-ne="३ घण्टा पहिले">3 hours ago</span></span></li>
+            <li><span class="dot"></span><span><strong data-ne="सामान प्राप्त भयो">Goods received</strong><span class="when" data-ne="अझै बाँकी">Not yet</span></span></li>
+            <li><span class="dot"></span><span><strong data-ne="हस्तान्तरण भयो">Handed over</strong><span class="when" data-ne="अझै बाँकी">Not yet</span></span></li>
+          </ol>
+          <div class="alert is-ok">
+            <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+            <p><span class="mock-note">Later</span> <span data-ne="उदाहरण सङ्कलन केन्द्र मा प्राप्त भयो — संस्थाले परिवारलाई हस्तान्तरण गर्छ।">Received at Example drop centre. The organization hands it over.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Signed in as a member of a verified organization: one more action on an open request</h2>
+        <div class="cluster">
+          <button class="btn" type="button" data-ne="उदाहरण संस्था ले यो सम्हाल्छ">Example organization will handle this</button>
+          <button class="btn btn-quiet" type="button" data-ne="समूहको रूपमा लिनुहोस्">Take as group</button>
+        </div>
+        <p class="muted small">"Take as group" appears for a member of the request's helper group.</p>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Report a problem (dialog)</h2>
+        <div class="dialog">
+          <h3 class="h2" data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</h3>
+          <form class="form" style="margin-top:1rem">
+            <fieldset>
+              <legend class="label" style="margin-bottom:.5rem;font-weight:600" data-ne="कारण">Reason</legend>
+              <div class="seg">
+                <label><input type="radio" name="flag" checked><span data-ne="पहिले नै सहयोग प्राप्त">Already received aid</span></label>
+                <label><input type="radio" name="flag"><span data-ne="वास्तविक आवश्यकता होइन">Not a real need</span></label>
+                <label><input type="radio" name="flag"><span data-ne="अन्य">Other</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="flag-details" data-ne="विवरण (वैकल्पिक)">Details (optional)</label>
+              <textarea class="input" id="flag-details" rows="4" maxlength="500" placeholder="Up to 500 characters" data-ne-placeholder="५०० अक्षरसम्म"></textarea>
+              <p class="hint num"><span lang="en">0/500</span><span lang="ne">०/५००</span></p>
+            </div>
+          </form>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+            <button class="btn" type="button" data-ne="रिपोर्ट बुझाउनुहोस्">Submit report</button>
+          </div>
+        </div>
+        <div class="dialog">
+          <h3 class="h2" data-ne="धन्यवाद">Thank you</h3>
+          <p style="margin-top:.5rem" data-ne="तपाईंको रिपोर्ट प्राप्त भयो। सम्पादकले समीक्षा गर्नेछ।">Your report has been received. A moderator will review it.</p>
+          <div class="dialog-actions"><button class="btn" type="button" data-ne="बन्द गर्नुहोस्">Close</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">After sending an offer</h2>
+        <div class="codebox">
+          <div><span class="label" data-ne="तपाईंको सन्दर्भ">Your reference</span><span class="code" style="font-size:1.125rem">0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d</span></div>
+          <button class="btn btn-quiet btn-sm" type="button" data-copy="0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+        </div>
+        <p><span lang="en">A moderator will call you on the number you gave. You'll get a reference to track your offer. You can withdraw at any time by emailing verifiednepal01@gmail.com.</span><span lang="ne">सम्पादकले तपाईंले दिएको नम्बरमा फोन गर्नेछ। तपाईंले आफ्नो प्रस्ताव ट्र्याक गर्न सन्दर्भ पाउनुहुनेछ। हटाउन चाहनुहुन्छ भने verifiednepal01@gmail.com मा इमेल गर्नुहोस्।</span></p>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Empty board, and no offers</h2>
+        <div class="empty">
+          <strong data-ne="यी फिल्टरमा कुनै प्रकाशित आवश्यकता छैन।">No published needs match these filters.</strong>
+          <span data-ne="अर्को जिल्ला वा श्रेणी प्रयास गर्नुहोस् — पहिले हेरेको बोर्ड क्यासबाट अफलाइन पनि देखिन सक्छ।">Try another district or category. The board also works offline from cache when you have visited before.</span>
+          <div><a class="btn btn-quiet" href="drop-centers.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="सङ्कलन केन्द्र खोज्नुहोस्">Find a drop centre</span></a></div>
+        </div>
+        <div class="empty"><strong data-ne="यी फिल्टरमा कुनै प्रस्ताव छैन।">No offers yet in these filters.</strong></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// The two organization fields appear only when the offer is made on behalf of one.
+document.getElementById("o-org").addEventListener("change", (event) => {
+  document.getElementById("o-org-fields").hidden = !event.target.checked;
+});
+</script>
+</body>
+</html>

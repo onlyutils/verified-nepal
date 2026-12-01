@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: sign in (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Two fields: the sign-in text on white, the satellite photo to the right edge. A phone gets the text only,
+   so the 217 KB photo is never downloaded on mobile data (it is a CSS background inside the desktop query). */
+.login-main { width: 100%; max-width: calc(40rem + 2 * var(--gutter)); margin-left: auto; margin-right: auto; padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) var(--section); }
+.login-main h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.04; letter-spacing: -.03em; font-weight: 700; }
+html[lang="ne"] .login-main h1 { font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.35; letter-spacing: 0; }
+.login-act { margin-top: 1.75rem; }
+.g-mark { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--r); background: #fff; }
+.g-mark svg { width: 1.125rem; height: 1.125rem; }
+.login-note { display: grid; grid-template-columns: auto 1fr; gap: .75rem; margin-top: 1rem; max-width: 34rem; color: var(--muted); }
+.login-note .i { margin-top: .2rem; color: var(--blue); }
+.login-note a { color: var(--blue); font-weight: 600; }
+.login-main h2 { margin-top: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+/* Reasons to sign in: an icon, the task, one line on why. */
+.why > li { grid-template-columns: 2.75rem minmax(0, 1fr); align-items: start; }
+.why .pic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--faint); border-radius: 50%; color: var(--blue); }
+.why .row-text { color: var(--muted); }
+.why-more { margin-top: 1rem; color: var(--muted); max-width: 60ch; }
+/* Things that need no account: whole row is the link. */
+.free a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; min-height: 3.5rem; padding-top: .875rem; padding-bottom: .875rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.free li:first-child a { border-top: 1px solid var(--faint); }
+.free strong { display: block; font-size: 1.125rem; line-height: 1.35; }
+.free small { display: block; font-size: .9375rem; color: var(--muted); }
+.free .i { color: var(--blue); transition: transform .35s var(--ease); }
+.free a:hover strong { text-decoration: underline; }
+.free a:hover .i { transform: translateX(.25rem); }
+.login-photo { display: none; }
+@media (max-width: 30rem) { .login-act .btn { width: 100%; } }
+.login .mock-states { margin-top: 0; }
+@media (min-width: 64rem) {
+  .login { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .login .mock-states { grid-column: 1 / -1; }
+  .login-main { max-width: none; margin: 0; padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); padding-right: clamp(2rem, 5vw, 5rem); }
+  .login-main > * { max-width: 40rem; }
+  /* The photo stays in view at its natural scale while the text scrolls; the credit stays on it. */
+  .login-photo { display: block; position: sticky; top: 0; height: 100vh; align-self: start; background: var(--ink) url("../../../public/images/desk-login.jpg") center / cover no-repeat; }
+  .login-photo figcaption { position: absolute; left: 1rem; bottom: 1rem; max-width: calc(100% - 2rem); padding: .5rem .75rem; border-radius: var(--r); background: rgb(28 27 26 / .82); color: #fff; font-size: .875rem; }
+  .login-photo a { color: #fff; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main" class="login">
+  <div class="login-main">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="मुख्य पृष्ठमा फर्कनुहोस्">Return to the front page</span></a>
+    <h1 data-ne="साइन इन">Sign in</h1>
+    <p class="lead" data-ne="सहयोग प्रस्ताव गर्न, अरूका लागि दर्ता गर्न वा संस्था चलाउन Google बाट साइन इन गर्नुहोस्। सहयोग माग्न खाता चाहिँदैन।">Sign in with Google to offer help, register for someone else or run an organization. Asking for help needs no account.</p>
+
+    <div class="login-act">
+      <button class="btn btn-lg" type="button"><span class="g-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.87c2.27-2.09 3.55-5.17 3.55-8.87z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.87-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg></span><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></button>
+      <p class="login-note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><span lang="en">You enter your password at Google, not here. verifiedNepal never sees it. The site stores only the session token and the profile returned (email, name, role).</span><span lang="ne">पासवर्ड तपाईंले Google मा हाल्नुहुन्छ, यहाँ होइन। verifiedNepal ले त्यो कहिल्यै देख्दैन। साइटले सत्र टोकन र प्राप्त प्रोफाइल (इमेल, नाम, भूमिका) मात्र राख्छ।</span> <a href="privacy.html"><span lang="en">Privacy and terms</span><span lang="ne">गोपनीयता र सर्त</span></a></span></p>
+    </div>
+
+    <h2 class="h2" id="free-title" data-ne="यी कामका लागि साइन इन चाहिँदैन">You do not need to sign in for these</h2>
+    <ul class="free" aria-labelledby="free-title">
+      <li><a href="get-help.html"><span><strong data-ne="सहयोग माग्नुहोस्">Ask for help</strong><small data-ne="खाता खोल्नु पर्दैन। सन्दर्भ कोडले खाताको काम गर्छ।">You do not need an account. A reference code does the job of one.</small></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="find-person.html"><span><strong data-ne="व्यक्ति खोज्नुहोस्">Find a person</strong><small data-ne="आधिकारिक सूचीमा नामबाट खोज्नुहोस्, नेपाली वा अंग्रेजी अक्षरमा।">Search the official lists by name, in Nepali or English letters.</small></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="ledger.html"><span><strong data-ne="पढ्नुहोस् र जाँच्नुहोस्">Read and check</strong><small data-ne="सार्वजनिक लेजर, अडिट लग, सङ्कलन केन्द्र र लेख सबैका लागि खुला छन्।">The public ledger, the audit log, drop centres and articles are open to everyone.</small></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+
+    <h2 class="h2" id="why-title" data-ne="साइन इन केका लागि हो">What signing in is for</h2>
+    <ul class="rows why" aria-labelledby="why-title">
+      <li><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></span><div><p class="row-title" data-ne="सहयोग प्रस्ताव गर्न">Offering help</p><p class="row-text" data-ne="जाँच गरिएको अनुरोधको जिम्मा लिनुहोस्, एक्लै वा सहयोगी समूहसँग।">Take on a checked request, alone or with a group of helpers.</p></div></li>
+      <li><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg></span><div><p class="row-title" data-ne="अरू कसैलाई दर्ता गर्न">Registering for someone else</p><p class="row-text" data-ne="तपाईंले दर्ता गरेको व्यक्तिसँग सम्पर्क गर्न र उहाँको अनुरोध पछ्याउन।">So the person you register for can be reached and you can follow their request.</p></div></li>
+      <li><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg></span><div><p class="row-title" data-ne="पोस्टर सेभ गर्न">Saving a poster</p><p class="row-text" data-ne="पछि यो पोस्टर फेरि भेट्न र व्यक्ति फेला परेको जनाउन।">To find the poster again later and mark the person found.</p></div></li>
+      <li><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></span><div><p class="row-title" data-ne="संस्था चलाउन">Running an organization</p><p class="row-text" data-ne="ड्रप सेन्टर चलाउन र सामानको आवतजावत ट्र्याक गर्न।">To run drop centers and track goods in and out.</p></div></li>
+      <li><span class="pic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></span><div><p class="row-title" data-ne="डेस्कमा मोडरेसन गर्न">Moderating at the Desk</p><p class="row-text" data-ne="अनुरोध फोनबाट जाँच्ने स्वयंसेवक मोडरेटरका लागि।">For the volunteer moderators who check requests by phone.</p></div></li>
+    </ul>
+    <p class="why-more" data-ne="लेख वा कथा लेख्न, परियोजना दर्ता गर्न र स्थानीय विपद् रिपोर्ट गर्न पनि साइन इन चाहिन्छ।">You also sign in to write an article or story, register a project, or report a local incident.</p>
+  </div>
+
+  <figure class="login-photo">
+    <figcaption><a href="https://source.coop/planet/disasterdata/nepal-flash-flood-2026-08-26"><span lang="en">Image: SkySat image of the Trishuli at Betrawati, 31 August 2026 · © Planet Labs PBC, CC BY-NC 4.0</span><span lang="ne">तस्बिर: SkySat image of the Trishuli at Betrawati, 31 August 2026 · © Planet Labs PBC, CC BY-NC 4.0</span></a></figcaption>
+  </figure>
+
+<section class="mock-states">
+  <div class="wrap wrap-narrow">
+    <p><span class="mock-note">Mock: other states of this page</span></p>
+    <div>
+      <h2 class="h3">Sign-in failed: shown under the button</h2>
+      <div class="alert is-bad" role="alert" style="margin-top:1rem">
+        <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+        <p data-ne="साइन-इन असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।">Sign-in failed. Please try again.</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="h3">Sign-in not set up on this server: shown instead of the button</h2>
+      <p class="muted" style="margin-top:.5rem" data-ne="साइन-इन अझै कन्फिगर गरिएको छैन">sign-in not configured yet</p>
+    </div>
+    <div>
+      <h2 class="h3">Already signed in</h2>
+      <p class="muted" style="margin-top:.5rem">No screen: the visitor is sent straight on to the Desk page.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

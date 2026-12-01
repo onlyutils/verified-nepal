@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: drones (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* The board: one ruled row per list; when a list is empty the row says so */
+.board { margin-top: 1.5rem; }
+.board h2 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+html[lang="ne"] .board h2 { line-height: 1.45; }
+.board p { color: var(--muted); }
+.fills { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.fills .rows { margin-top: 1rem; }
+
+/* A record with data: title and status on one line, then label and value pairs */
+.row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .375rem 1rem; }
+.spec { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1.25rem; max-width: 36rem; font-size: .9375rem; }
+.spec dt { color: var(--muted); }
+.spec dd { font-weight: 600; }
+.list-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .75rem; }
+.lists > * + * { margin-top: 2.5rem; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1 data-ne="ड्रोन कार्य बोर्ड">Drone tasking board</h1>
+    <p class="lead" data-ne="सक्रिय विपद्का लागि सामान अनुरोध, अवतरण स्थल र उडान योजना समन्वय गर्नुहोस्।">Coordinate payload requests, landing sites and flight plans for active incidents.</p>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <div class="alert is-info">
+      <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+      <p data-ne="यो बोर्डमा फोन नम्बर, अनुरोध गर्नेको नाम वा फोटो देखाइँदैन।">This board shows no phone numbers, no requester names and no photos.</p>
+    </div>
+
+    <div class="filters" style="margin-top:1.5rem; margin-bottom:0">
+      <div class="field">
+        <label for="drone-incident" data-ne="विपद्">Incident</label>
+        <select class="input" id="drone-incident">
+          <option data-ne="विपद् छान्नुहोस्">Select an incident</option>
+        </select>
+      </div>
+    </div>
+
+    <ul class="rows board">
+      <li>
+        <div><h2 data-ne="खुला सामान अनुरोध">Open payload requests</h2><p data-ne="कुनै खुला सामान अनुरोध छैन।">No open payload requests.</p></div>
+      </li>
+      <li>
+        <div><h2 data-ne="अवतरण स्थलहरू">Landing sites</h2><p data-ne="कुनै सक्रिय अवतरण स्थल छैन।">No active landing sites.</p></div>
+      </li>
+      <li>
+        <div><h2 data-ne="सञ्चालकहरू">Operators</h2><p data-ne="कुनै सक्रिय सञ्चालक छैन।">No active operators.</p></div>
+      </li>
+      <li>
+        <div><h2 data-ne="उडान समयरेखा">Flight timeline</h2><p data-ne="यस समयखण्डमा कुनै उडान योजना छैन।">No flights planned for this window.</p></div>
+      </li>
+    </ul>
+
+    <section class="fills" aria-labelledby="fills-title">
+      <h2 class="h2" id="fills-title" data-ne="यो बोर्ड कसले भर्छ">Who fills this board</h2>
+      <ul class="rows">
+        <li class="row-split">
+          <div>
+            <p class="row-title" data-ne="मोडरेटर">Moderators</p>
+            <p class="row-text" data-ne="वडाको तर्फबाट सामान अनुरोध राख्नुहोस् र पुर्‍याइएको पुष्टि गर्नुहोस्।">Post payload requests on behalf of a ward and confirm delivery.</p>
+          </div>
+          <div class="row-side"><a class="btn btn-quiet" href="sign-in.html" data-ne="साइन इन">Sign in</a></div>
+        </li>
+        <li class="row-split">
+          <div>
+            <p class="row-title" data-ne="संस्था">Organizations</p>
+            <p class="row-text" data-ne="विमान र अवतरण स्थल दर्ता गरी खुला अनुरोधलाई मिसनमा बदल्नुहोस्।">Register aircraft and landing sites, then turn open requests into missions.</p>
+          </div>
+          <div class="row-side"><a class="btn btn-quiet" href="register-organization.html"><span data-ne="संस्था दर्ता गर्नुहोस्">Register an organization</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-mid">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">When the board has records</h2>
+        <div class="lists" style="margin-top:1rem">
+
+          <div>
+            <div class="list-head"><h3 class="h2" data-ne="खुला सामान अनुरोध">Open payload requests</h3><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+            <ul class="rows">
+              <li>
+                <div class="row-head">
+                  <div><p class="row-title" data-ne="गोसाईकुण्ड · वडा ३">Gosaikunda · Ward 3</p><p class="row-meta" data-ne="रसुवा">Rasuwa</p></div>
+                  <span class="badge is-bad" data-ne="जरुरी">Urgent</span>
+                </div>
+                <dl class="spec">
+                  <dt data-ne="सामान">Items</dt><dd data-ne="औषधि २ किट, पिउने पानी १० लिटर">Medicine 2 kits, Drinking water 10 litres</dd>
+                  <dt data-ne="तौल">Weight</dt><dd data-ne="१२ केजी">12 kg</dd>
+                  <dt data-ne="चिस्यान शृङ्खला">Cold chain</dt><dd data-ne="आवश्यक">Required</dd>
+                  <dt data-ne="समयखण्ड">Window</dt><dd data-ne="१५ मंसिर २०८३, १०:०० देखि १४:०० NPT">1 Dec 2026, 10:00 to 14:00 NPT</dd>
+                </dl>
+              </li>
+              <li>
+                <div class="row-head">
+                  <div><p class="row-title" data-ne="कालिका · वडा २">Kalika · Ward 2</p><p class="row-meta" data-ne="रसुवा">Rasuwa</p></div>
+                  <span class="badge is-info" data-ne="सामान्य">Normal</span>
+                </div>
+                <dl class="spec">
+                  <dt data-ne="सामान">Items</dt><dd data-ne="त्रिपाल ६ थान, कम्बल १० थान">Tarpaulin 6 pieces, Blanket 10 pieces</dd>
+                  <dt data-ne="तौल">Weight</dt><dd data-ne="१८ केजी">18 kg</dd>
+                  <dt data-ne="चिस्यान शृङ्खला">Cold chain</dt><dd data-ne="आवश्यक छैन">Not required</dd>
+                  <dt data-ne="समयखण्ड">Window</dt><dd data-ne="१५ मंसिर २०८३, १२:०० देखि १६:०० NPT">1 Dec 2026, 12:00 to 16:00 NPT</dd>
+                </dl>
+                <p class="row-meta"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="उदाहरण संस्था क लाई तोकिएको">Assigned to Example organization A</span></p>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="list-head"><h3 class="h2" data-ne="अवतरण स्थलहरू">Landing sites</h3><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+            <ul class="rows">
+              <li class="row-split">
+                <div>
+                  <p class="row-title" data-ne="विद्यालयको चौर">School ground</p>
+                  <p class="row-meta" data-ne="गोसाईकुण्ड · वडा ३">Gosaikunda · Ward 3</p>
+                  <dl class="spec" style="margin-top:.5rem">
+                    <dt data-ne="सतह">Surface</dt><dd data-ne="मैदान">Field</dd>
+                    <dt data-ne="खाली उचाइ">Clearance</dt><dd data-ne="३० मि.">30 m</dd>
+                  </dl>
+                </div>
+                <div class="row-side"><a class="btn btn-quiet btn-sm" href="#"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-ne="नक्सा">Map</span></a></div>
+              </li>
+              <li class="row-split">
+                <div>
+                  <p class="row-title" data-ne="नदी किनारको खुला ठाउँ">Riverbank clearing</p>
+                  <p class="row-meta" data-ne="कालिका · वडा २">Kalika · Ward 2</p>
+                  <dl class="spec" style="margin-top:.5rem">
+                    <dt data-ne="सतह">Surface</dt><dd data-ne="नदी किनार">Riverbank</dd>
+                    <dt data-ne="खाली उचाइ">Clearance</dt><dd data-ne="२० मि.">20 m</dd>
+                  </dl>
+                </div>
+                <div class="row-side"><a class="btn btn-quiet btn-sm" href="#"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><span data-ne="नक्सा">Map</span></a></div>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="list-head"><h3 class="h2" data-ne="सञ्चालकहरू">Operators</h3><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+            <ul class="rows">
+              <li>
+                <div class="row-head">
+                  <div><p class="row-title" data-ne="उदाहरण संस्था क">Example organization A</p><p class="row-meta" data-ne="हेक्साकप्टर">Hexacopter</p></div>
+                  <span class="badge is-ok"><span lang="en">Permit: Granted</span><span lang="ne">अनुमति: प्राप्त</span></span>
+                </div>
+                <dl class="spec">
+                  <dt data-ne="सामान क्षमता">Payload</dt><dd data-ne="१० केजी">10 kg</dd>
+                  <dt data-ne="दायरा">Range</dt><dd data-ne="१५ किमी">15 km</dd>
+                  <dt data-ne="आधार">Base</dt><dd data-ne="रसुवा">Rasuwa</dd>
+                </dl>
+              </li>
+              <li>
+                <div class="row-head">
+                  <div><p class="row-title" data-ne="उदाहरण संस्था ख">Example organization B</p><p class="row-meta" data-ne="क्वाडकप्टर">Quadcopter</p></div>
+                  <span class="badge is-wait"><span lang="en">Permit: Applied</span><span lang="ne">अनुमति: आवेदन गरिएको</span></span>
+                </div>
+                <dl class="spec">
+                  <dt data-ne="सामान क्षमता">Payload</dt><dd data-ne="५ केजी">5 kg</dd>
+                  <dt data-ne="दायरा">Range</dt><dd data-ne="८ किमी">8 km</dd>
+                  <dt data-ne="आधार">Base</dt><dd data-ne="नुवाकोट">Nuwakot</dd>
+                </dl>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="list-head"><h3 class="h2" data-ne="उडान समयरेखा">Flight timeline</h3><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+            <div class="table-wrap">
+              <table class="table table-stack">
+                <thead><tr><th scope="col" data-ne="समय">Time</th><th scope="col" data-ne="जिल्ला">District</th><th scope="col" data-ne="संस्था">Organization</th><th scope="col" data-ne="विमान">Aircraft</th><th scope="col" data-ne="स्थिति">Status</th></tr></thead>
+                <tbody>
+                  <tr><td data-ne="१५ मंसिर २०८३, ०८:१५ NPT">1 Dec 2026, 08:15 NPT</td><td data-ne="रसुवा">Rasuwa</td><td data-ne="उदाहरण संस्था क">Example organization A</td><td data-ne="हेक्साकप्टर">Hexacopter</td><td><span class="badge is-ok" data-ne="उडेको">Flown</span></td></tr>
+                  <tr><td data-ne="१५ मंसिर २०८३, १०:३० NPT">1 Dec 2026, 10:30 NPT</td><td data-ne="रसुवा">Rasuwa</td><td data-ne="उदाहरण संस्था क">Example organization A</td><td data-ne="हेक्साकप्टर">Hexacopter</td><td><span class="badge is-info" data-ne="योजना गरिएको">Planned</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">While the board loads</h2>
+        <p class="empty" style="margin-top:.75rem" data-ne="ड्रोन बोर्ड लोड हुँदैछ...">Loading drone board...</p>
+      </div>
+      <div>
+        <h2 class="h3">The board could not be loaded</h2>
+        <div class="alert is-bad" style="margin-top:.75rem"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="ड्रोन बोर्ड लोड गर्न सकिएन।">Could not load the drone board.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: articles (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Article row: the headline carries the row; the cover sits beside it from tablet width up. */
+.arow { align-items: start; }
+.arow .row-title { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.25; letter-spacing: -.01em; }
+html[lang="ne"] .arow .row-title { letter-spacing: 0; line-height: 1.45; }
+.arow-body { display: grid; gap: .5rem; }
+.arow .ph { text-decoration: none; }
+/* The browser's default radio margin makes the hidden input shorter than its 44px chip. */
+.chips input { margin: 0; }
+@media (min-width: 48rem) {
+  .arow { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="index.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <div class="page-head-row">
+      <div>
+        <h1 data-ne="लेखहरू">Articles</h1>
+        <p class="lead" data-ne="हिमाल र जलवायुबारे सम्पादित सामुदायिक लेखन — फोरम होइन।">Moderated community writing on mountains and climate. Editorial, not a forum.</p>
+      </div>
+      <div class="page-actions">
+        <a class="btn" href="article-editor.html"><svg class="i"><use href="#i-edit"/></svg><span data-ne="लेख लेख्नुहोस्">Write an article</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <fieldset style="margin-bottom:1.5rem">
+      <legend class="small" style="font-weight:600;margin-bottom:.5rem" data-ne="ट्याग अनुसार फिल्टर">Filter by tag</legend>
+      <div class="chips">
+        <label><input type="radio" name="tag" checked><span data-ne="सबै">All</span></label>
+        <label><input type="radio" name="tag"><span data-ne="जलवायु">Climate</span></label>
+        <label><input type="radio" name="tag"><span data-ne="हिमाल">Mountains</span></label>
+        <label><input type="radio" name="tag"><span data-ne="बाढी">Floods</span></label>
+        <label><input type="radio" name="tag"><span data-ne="पहिरो">Landslides</span></label>
+        <label><input type="radio" name="tag"><span data-ne="हिमनदी">Glaciers</span></label>
+        <label><input type="radio" name="tag"><span data-ne="समुदाय">Community</span></label>
+        <label><input type="radio" name="tag"><span data-ne="कथा">Story</span></label>
+      </div>
+    </fieldset>
+
+    <div class="empty">
+      <strong data-ne="अहिलेसम्म कुनै लेख प्रकाशित भएको छैन।">No articles have been published yet.</strong>
+      <p data-ne="पहिलो लेख तपाईंको हुन सक्छ। प्रकाशनअघि तपाईंको लेख समीक्षा गरिनेछ।">The first one can be yours. Your article will be reviewed before publishing.</p>
+      <a class="btn" href="article-editor.html"><svg class="i"><use href="#i-edit"/></svg><span data-ne="लेख लेख्नुहोस्">Write an article</span></a>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div>
+        <h2 class="h3">With articles published</h2>
+        <p style="margin:.75rem 0"><span class="tag-example" data-ne="उदाहरण, वास्तविक लेख होइनन्">Examples, not real articles</span></p>
+        <ul class="rows">
+          <li class="arow">
+            <a href="article.html" class="ph" data-ne="लेखको कभर">Article cover</a>
+            <div class="arow-body">
+              <p class="row-meta"><span class="tag" data-ne="बाढी">Floods</span><span class="tag" data-ne="समुदाय">Community</span></p>
+              <h3 class="row-title"><a href="article.html" data-ne="बाढीपछि गोरेटो बाटोको मर्मत">Repairing the foot trail after the flood</a></h3>
+              <p class="row-text muted clamp-3" data-ne="बाढीले माथिल्लो गाउँ र विद्यालय बीचको गोरेटो बाटोको एक भाग बगायो। यस्तो बाटो हातैले कसरी बनाइन्छ।">The flood washed away a stretch of the foot trail between the upper village and the school. How a trail like this is rebuilt by hand.</p>
+              <p class="row-meta" data-ne="लेखक Sita R. · रसुवा · ८ मंसिर २०८३">By Sita R. · Rasuwa · 24 Nov 2026</p>
+              <p class="row-meta num" data-ne="१२४ हेराइ · १८ मन पराइ · ६ साझेदारी">124 views · 18 likes · 6 shares</p>
+              <p><a class="link" href="article.html"><span data-ne="लेख पढ्नुहोस्">Read article</span><svg class="i"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </li>
+          <li class="arow">
+            <a href="article.html" class="ph" data-ne="लेखको कभर">Article cover</a>
+            <div class="arow-body">
+              <p class="row-meta"><span class="tag" data-ne="हिमनदी">Glaciers</span><span class="tag" data-ne="जलवायु">Climate</span></p>
+              <h3 class="row-title"><a href="article.html" data-ne="हिमताल भनेको के हो, र किन निगरानी गरिन्छ">What a glacial lake is, and why it is watched</a></h3>
+              <p class="row-text muted clamp-3" data-ne="हिमनदी पग्लिँदा खुकुलो ढुङ्गा-माटोको बाँधपछाडि पानी जम्मा भएर हिमताल बन्छ। यी शब्दको अर्थ सरल भाषामा।">A glacial lake forms where a melting glacier leaves water behind a wall of loose rock. What the words mean, in plain terms.</p>
+              <p class="row-meta" data-ne="लेखक Bikram T. · ३० कात्तिक २०८३">By Bikram T. · 16 Nov 2026</p>
+              <p class="row-meta num" data-ne="८६ हेराइ · ९ मन पराइ · ३ साझेदारी">86 views · 9 likes · 3 shares</p>
+              <p><a class="link" href="article.html"><span data-ne="लेख पढ्नुहोस्">Read article</span><svg class="i"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </li>
+          <li class="arow">
+            <a href="article.html" class="ph" data-ne="लेखको कभर">Article cover</a>
+            <div class="arow-body">
+              <p class="row-meta"><span class="tag" data-ne="कथा">Story</span></p>
+              <h3 class="row-title"><a href="article.html" data-ne="विद्यालय फेरि खुलेको पहिलो दिन">The first day the school reopened</a></h3>
+              <p class="row-text muted clamp-3" data-ne="सापटी लिएको कोठामा कक्षा फेरि सुरु भयो। पहिलो बिहानको छोटो वर्णन।">Classes began again in a borrowed room. A short account of the first morning.</p>
+              <p class="row-meta" data-ne="लेखक Maya G. · नुवाकोट · २३ कात्तिक २०८३">By Maya G. · Nuwakot · 9 Nov 2026</p>
+              <p class="row-meta num" data-ne="५२ हेराइ · ७ मन पराइ · २ साझेदारी">52 views · 7 likes · 2 shares</p>
+              <p><a class="link" href="article.html"><span data-ne="लेख पढ्नुहोस्">Read article</span><svg class="i"><use href="#i-arrow"/></svg></a></p>
+            </div>
+          </li>
+        </ul>
+        <div class="more-row"><button class="btn btn-quiet" type="button" data-ne="थप लोड गर्नुहोस्">Load more</button></div>
+      </div>
+
+      <div>
+        <h2 class="h3">A tag with no articles</h2>
+        <div class="empty" style="margin-top:.75rem">
+          <strong data-ne="यो फिल्टरमा कुनै लेख छैन।">No articles match this filter.</strong>
+          <p data-ne="अर्को ट्याग प्रयास गर्नुहोस् वा पछि फेरि हेर्नुहोस्।">Try another tag or check back later.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="h3">Loading</h2>
+        <p class="muted" role="status" style="margin-top:.75rem" data-ne="लेख लोड हुँदैछ…">Loading articles…</p>
+      </div>
+
+      <div>
+        <h2 class="h3">Could not load (offline)</h2>
+        <div class="alert is-bad" style="margin-top:.75rem">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="लेख लोड हुन सकेन।">Could not load articles.</strong> <span data-ne="तपाईं अफलाइन देखिनुहुन्छ। इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।">You appear to be offline. Check your connection and try again.</span></p>
+          <p><button class="btn btn-quiet btn-sm" type="button" data-ne="पुनः प्रयास">Try again</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

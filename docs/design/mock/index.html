@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: home (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Hero: two doors */
+.hero-intro { display: grid; gap: .25rem; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.hero-intro h1 { font-size: clamp(1.25rem, 2vw, 1.625rem); line-height: 1.25; letter-spacing: -.015em; font-weight: 700; text-wrap: balance; }
+.hero-intro p { color: var(--muted); font-size: .9375rem; }
+.doors { display: grid; }
+.door { display: flex; flex-direction: column; padding: clamp(1.75rem, 3.6vw, 2.75rem) var(--gutter) 0; }
+.door-need { background: var(--blue); color: #fff; }
+.door-give { background: var(--paper); }
+.door h2 { font-size: clamp(2.75rem, 6.2vw, 5.75rem); line-height: 1; letter-spacing: -.035em; font-weight: 700; text-wrap: balance; }
+.door-give h2 { font-size: clamp(2.5rem, 5.2vw, 4.75rem); }
+html[lang="ne"] .door h2 { font-size: clamp(2.125rem, 4.6vw, 4.25rem); line-height: 1.3; letter-spacing: 0; }
+html[lang="ne"] .door-give h2 { font-size: clamp(2rem, 4vw, 3.625rem); }
+.door-who { margin-top: .875rem; max-width: 34ch; }
+.door-need .door-who, .door-need .task-d { color: var(--on-blue); }
+.door-give .door-who, .door-give .task-d { color: var(--muted); }
+.tasks { margin-top: clamp(1.25rem, 2.4vw, 1.875rem); }
+.tasks a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem; padding-top: 1rem; padding-bottom: 1rem; border-top: 1px solid rgb(255 255 255 / .26); text-decoration: none; }
+.door-give .tasks a { border-top-color: var(--line); }
+.tasks strong { display: block; font-size: clamp(1.25rem, 1.9vw, 1.625rem); line-height: 1.2; letter-spacing: -.01em; font-weight: 700; }
+html[lang="ne"] .tasks strong { letter-spacing: 0; line-height: 1.45; }
+.task-d { display: block; text-wrap: pretty; max-width: 36ch; margin-top: .25rem; font-size: .9375rem; }
+.pic { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / .45); border-radius: 50%; }
+.pic .i { width: 1.375rem; height: 1.375rem; }
+.door-give .pic { border-color: var(--faint); color: var(--blue); }
+.go { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--r); background: #fff; color: var(--blue); transition: transform .4s var(--ease); }
+.door-give .go { background: var(--blue); color: #fff; }
+.tasks a:hover .go, .tasks a:focus-visible .go { transform: translateX(.375rem); }
+.tasks a:hover strong { text-decoration: underline; text-decoration-thickness: .06em; }
+.door-foot { margin-top: auto; padding-top: 1rem; padding-bottom: 1.25rem; border-top: 1px solid rgb(255 255 255 / .26); font-size: .9375rem; }
+.door-give .door-foot { border-top-color: var(--line); }
+.code-check { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem 1rem; }
+.code-check label { color: var(--on-blue); }
+.code-check div { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 100%; }
+.code-check input { flex: 1 1 8rem; width: 10.5rem; max-width: 100%; min-width: 0; min-height: 2.75rem; padding-left: .75rem; padding-right: .75rem; border: 1px solid #fff; border-radius: var(--r); background: #fff; color: var(--ink); font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; caret-color: var(--blue); }
+.code-check input::placeholder { color: var(--muted); }
+.threshold { background: var(--ink); color: #fff; }
+.threshold-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding-top: .5rem; padding-bottom: .5rem; }
+.threshold p { padding-top: .375rem; padding-bottom: .375rem; }
+.threshold strong { font-weight: 600; }
+.threshold span.rest { color: var(--faint); }
+.threshold .link { color: #fff; }
+
+/* What happens after you ask */
+.proxy { display: flex; align-items: flex-start; gap: .75rem; max-width: 46rem; margin-bottom: 2rem; padding: .875rem 1rem; border-radius: var(--r-lg); background: var(--blue-soft); }
+.proxy .i { margin-top: .2rem; color: var(--blue); }
+.proxy a { color: var(--blue); font-weight: 600; }
+.follow-grid { display: grid; gap: 2.5rem; }
+.follow-grid > *, .flood-grid > *, .places-grid > * { min-width: 0; }
+.steps button { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); overflow-wrap: anywhere; gap: 1rem; width: 100%; padding: 1.125rem 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: start; cursor: pointer; }
+.steps li:last-child button { border-bottom: 1px solid var(--line); }
+.step-n { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--faint); border-radius: 50%; font-weight: 700; color: var(--muted); transition: background-color .3s, border-color .3s, color .3s; }
+.step-n .i { display: none; width: 1.125rem; height: 1.125rem; stroke-width: 2.5; }
+.steps strong { display: block; font-size: 1.25rem; line-height: 1.3; font-weight: 700; }
+.step-d { display: block; margin-top: .25rem; max-width: 46ch; color: var(--muted); }
+.steps .is-done .step-n { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+.steps .is-done .step-n .i { display: block; }
+.steps .is-done .step-n b { display: none; }
+.steps .is-current .step-n { background: var(--blue); border-color: var(--blue); color: #fff; }
+.steps button:hover strong { color: var(--blue); }
+.slip { align-self: start; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); box-shadow: 0 18px 40px -28px rgb(28 27 26 / .35); }
+.slip-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .875rem 1.25rem; border-bottom: 1px dashed var(--faint); font-size: .875rem; font-weight: 600; }
+.slip-code { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1rem; padding: 1.25rem; background: var(--blue-soft); border-bottom: 1px solid var(--blue-line); }
+.slip-label { display: block; font-size: .875rem; color: var(--muted); }
+.code-ref { display: block; margin-top: .125rem; font-size: clamp(1.75rem, 4.4vw, 2.5rem); line-height: 1.1; color: var(--blue); }
+.status { display: none; align-items: center; gap: .5rem; padding: .25rem .75rem; border-radius: 99rem; font-size: .875rem; font-weight: 600; }
+.status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.status-wait { background: var(--amber-soft); color: var(--amber); }
+.status-move { background: #fff; color: var(--blue); }
+.status-done { background: var(--green-soft); color: var(--green); }
+.slip[data-step="1"] .only-1, .slip[data-step="2"] .only-2, .slip[data-step="3"] .only-3, .slip[data-step="4"] .only-4, .slip[data-step="5"] .only-5 { display: inline-flex; }
+.slip-rows > div { display: grid; grid-template-columns: minmax(7rem, 34%) 1fr; gap: 1rem; padding: .75rem 1.25rem; border-bottom: 1px solid var(--line); font-size: .9375rem; background: linear-gradient(90deg, var(--blue-soft) 50%, transparent 50%) 100% 0 / 200% 100% no-repeat; }
+.slip-rows dt { color: var(--muted); }
+.slip-rows dd { font-weight: 600; }
+.slip-rows .pending { font-weight: 400; color: var(--muted); }
+.code-claim { color: var(--green); }
+.slip-rows small { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
+.slip:not(.s2) .from-2 .filled, .slip.s2 .from-2 .pending,
+.slip:not(.s3) .from-3 .filled, .slip.s3 .from-3 .pending,
+.slip:not(.s4) .from-4 .filled, .slip.s4 .from-4 .pending,
+.slip:not(.s5) .from-5 .filled, .slip.s5 .from-5 .pending { display: none; }
+.slip-rows .just { animation: fill 1.1s var(--ease); }
+@keyframes fill { from { background-position: 0 0; } }
+.slip-ctrl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem 1.25rem; }
+.slip-ctrl p { font-size: .875rem; color: var(--muted); }
+.slip-dots { display: flex; flex-wrap: wrap; gap: .25rem; }
+.slip-dots button { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); font-weight: 600; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.slip-dots button:hover { background: var(--paper); }
+.slip-dots button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* Do not take our word for it */
+.claims li { display: grid; gap: .25rem 2rem; align-items: baseline; padding-top: 1.375rem; padding-bottom: 1.375rem; border-top: 1px solid var(--faint); }
+.claims li:last-child { border-bottom: 1px solid var(--faint); }
+.claim { max-width: 38ch; font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.32; letter-spacing: -.015em; font-weight: 600; text-wrap: balance; }
+html[lang="ne"] .claim { letter-spacing: 0; line-height: 1.55; font-size: clamp(1.125rem, 1.8vw, 1.5rem); }
+.claims-note { margin-top: 1.5rem; max-width: 62ch; color: var(--muted); }
+
+/* If you want to help */
+.ways { width: 100%; border-collapse: collapse; }
+.ways thead th { padding: 0 1.5rem .75rem 0; text-align: start; font-size: .875rem; font-weight: 600; color: var(--muted); }
+.ways tbody tr { border-top: 1px solid var(--line); transition: background-color .25s; }
+.ways tbody tr:last-child { border-bottom: 1px solid var(--line); }
+.ways tbody th, .ways td { padding: 1.75rem 1.5rem 1.75rem 0; vertical-align: top; text-align: start; }
+.ways tbody th { width: 26%; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.12; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
+html[lang="ne"] .ways tbody th { letter-spacing: 0; line-height: 1.4; font-size: clamp(1.375rem, 2.2vw, 1.875rem); }
+.ways td { width: 37%; }
+.ways td p { max-width: 42ch; }
+.ways td .btn, .ways td .link { margin-top: 1rem; }
+.ways td:last-child { color: var(--muted); padding-right: 0; }
+.cell-label { display: none; font-size: .875rem; font-weight: 600; color: var(--muted); }
+.fund { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.fund .btn { margin-top: 0; }
+.fund img { width: 5rem; height: 5rem; border: 1px solid var(--line); border-radius: var(--r); padding: .25rem; background: #fff; }
+.fund small { display: block; font-size: .8125rem; color: var(--muted); font-family: var(--mono); }
+
+/* The flood record */
+.flood { background: var(--ink); color: #fff; }
+.flood-grid { display: grid; gap: 3rem; }
+.flood .lead, .flood .src { color: var(--faint); }
+.flood .src a, .flood figcaption a { color: #fff; }
+.toll { margin-top: 2rem; }
+.toll > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-top: .625rem; padding-bottom: .625rem; border-top: 1px solid rgb(255 255 255 / .2); }
+.toll > div:last-child { border-bottom: 1px solid rgb(255 255 255 / .2); }
+.toll dt { color: var(--faint); }
+.toll dd { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -.02em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.toll + .src { margin-top: 1rem; }
+.records { margin-top: 2.5rem; }
+.records p { max-width: 52ch; }
+.records strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.records blockquote { margin-top: .75rem; padding-left: 1rem; border-inline-start: 1px solid rgb(255 255 255 / .4); max-width: 52ch; color: var(--faint); }
+.records .btn { margin-top: 1.25rem; }
+.compare-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: #2a2927; --pos: 32%; }
+.compare-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.cmp-after { clip-path: inset(0 0 0 var(--pos)); }
+.cmp-line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.cmp-tag { position: absolute; top: .75rem; padding: .25rem .625rem; border-radius: var(--r); background: rgb(28 27 26 / .78); font-size: .8125rem; font-weight: 600; pointer-events: none; }
+.cmp-tag-b { left: .75rem; }
+.cmp-tag-a { right: .75rem; }
+.compare-frame input { position: absolute; top: 0; left: -1.375rem; width: calc(100% + 2.75rem); height: 100%; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: ew-resize; }
+.compare-frame input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.compare-frame input::-moz-range-track { height: 100%; background: transparent; }
+.compare-frame input::-webkit-slider-thumb { -webkit-appearance: none; width: 2.75rem; height: 2.75rem; margin-top: calc(50cqh - 1.375rem); border: 2px solid var(--ink); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.375rem no-repeat; box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+.compare-frame input::-moz-range-thumb { width: 2.5rem; height: 2.5rem; border: 2px solid var(--ink); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231C1B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 1.375rem no-repeat; box-shadow: 0 2px 8px rgb(0 0 0 / .4); }
+.compare-frame { container-type: size; }
+.cmp-load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: calc(100% - 2rem); z-index: 2; }
+.compare-frame:not(.is-loaded) img, .compare-frame:not(.is-loaded) .cmp-line, .compare-frame:not(.is-loaded) input, .compare-frame:not(.is-loaded) .cmp-tag { visibility: hidden; }
+.compare-frame.is-loaded .cmp-load { display: none; }
+.compare-frame input:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.compare figcaption { margin-top: .75rem; font-size: .875rem; color: var(--faint); max-width: 70ch; }
+.compare .link { color: #fff; margin-top: .5rem; }
+
+/* Relief places */
+.places-grid { display: grid; gap: 2.5rem; }
+.tabs { margin-top: 1.75rem; }
+.pl-list { margin-top: .75rem; border-top: 1px solid var(--faint); }
+.pl-list button { display: block; width: 100%; min-height: 2.75rem; padding: .625rem .5rem; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: start; cursor: default; transition: background-color .2s; }
+.pl-list button[data-dot] { cursor: pointer; }
+.pl-list button[data-dot]:hover, .pl-list button[data-dot]:focus-visible { background: var(--bg); }
+.pl-name { display: block; font-weight: 600; }
+.pl-meta { display: block; font-size: .875rem; color: var(--muted); }
+.places .btn { margin-top: 1.5rem; }
+.map-fig { align-self: start; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg); }
+.map { width: 100%; height: auto; }
+.map-corridor { fill: none; stroke: var(--blue-line); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; }
+.map-river { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.map-place { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.map-source, .map-rivername { font-size: 14px; font-weight: 500; fill: var(--blue); }
+.map-origin { fill: var(--bg); stroke: var(--blue); stroke-width: 2.5; }
+.dot { transition: r .3s var(--ease), stroke-width .3s var(--ease), opacity .3s; }
+.dot-camp { fill: var(--blue); stroke: #fff; stroke-width: 2; }
+.dot-center { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
+.map-fig[data-show="camps"] .dots-centers, .map-fig[data-show="centers"] .dots-camps { opacity: .28; }
+.dot.is-on { r: 11px; stroke-width: 4; }
+.map-scale path { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.map-scale text { font-size: 13px; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .75rem; font-size: .875rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: .5rem; }
+.legend i { width: .875rem; height: .875rem; border-radius: 50%; }
+.legend .l-camp { background: var(--blue); }
+.legend .l-center { border: 2.5px solid var(--ink); }
+
+/* Emergency numbers */
+.num-grid { display: grid; gap: 1.5rem; }
+.num-main { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .25rem 1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--r-lg); background: var(--red); color: #fff; text-decoration: none; transition: background-color .2s; }
+.num-main:hover { background: #A31B1B; }
+.num-main-n { grid-column: 1 / -1; font-size: clamp(4rem, 12vw, 6rem); line-height: 1; letter-spacing: -.03em; font-weight: 700; font-variant-numeric: tabular-nums; }
+.num-main strong { font-weight: 600; font-size: 1.125rem; }
+.num-main small { grid-column: 1; font-size: .9375rem; color: #F6D5D5; }
+.num-main .call { grid-row: 2 / span 2; grid-column: 2; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: #fff; color: var(--red); }
+.num-list { display: grid; align-content: start; }
+.num-list { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+.num-list a { display: block; height: 100%; padding-top: .75rem; padding-bottom: .75rem; border-top: 1px solid var(--line); text-decoration: none; }
+.num-list li { min-width: 0; }
+.num-list .wide { grid-column: 1 / -1; }
+.num-list .n { display: block; font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num-list a:hover .n { text-decoration: underline; }
+.num-list .l { display: block; font-size: .9375rem; color: var(--muted); }
+.num-list .l b { display: block; font-weight: 600; color: var(--ink); }
+
+/* Start here */
+.start { background: var(--blue); color: #fff; }
+.start-in { display: grid; gap: 2rem; }
+.start .lead { color: var(--on-blue); }
+.start-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.start-share { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .26); }
+.start-assist { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1.25rem; color: var(--on-blue); }
+
+@media (min-width: 48rem) {
+  .hero-intro { grid-template-columns: 1fr auto; align-items: baseline; gap: 2rem; padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .claims li { grid-template-columns: 1fr auto; }
+  .num-grid { grid-template-columns: minmax(18rem, 5fr) 7fr; gap: 3rem; }
+  .num-list { grid-template-columns: repeat(3, 1fr); column-gap: 2rem; }
+  .num-list .wide { grid-column: auto; }
+  .start-in { grid-template-columns: 1fr auto; align-items: end; }
+}
+@media (min-width: 64rem) {
+  .doors { grid-template-columns: 58fr 42fr; min-height: clamp(32rem, calc(100svh - 15.25rem), 42rem); transition: grid-template-columns .6s var(--ease); }
+  .door-need { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); padding-right: clamp(2rem, 4vw, 3.5rem); }
+  .door-give { padding-right: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))); padding-left: clamp(2rem, 4vw, 3.5rem); }
+  .follow-grid { grid-template-columns: 5fr 6fr; gap: clamp(2.5rem, 6vw, 6rem); }
+  .slip { position: sticky; top: 1.5rem; }
+  .flood-grid { grid-template-columns: 5fr 7fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+  .places-grid { grid-template-columns: 6fr 5fr; gap: clamp(2.5rem, 6vw, 5.5rem); }
+  .map-fig { position: sticky; top: 1.5rem; }
+}
+@media (min-width: 64rem) and (hover: hover) {
+  .doors:has(.door-give:hover), .doors:has(.door-give:focus-within) { grid-template-columns: 51fr 49fr; }
+  .doors:has(.door-need:hover), .doors:has(.door-need:focus-within) { grid-template-columns: 61fr 39fr; }
+}
+@media (max-width: 47.99rem) {
+  .ways thead { display: none; }
+  .ways, .ways tbody, .ways tr, .ways tbody th, .ways td { display: block; width: auto; }
+  .ways tbody th { padding: 1.5rem 0 .25rem; }
+  .ways td { padding: .75rem 0; }
+  .ways td:last-child { padding-bottom: 1.5rem; }
+  .cell-label { display: block; margin-bottom: .25rem; }
+  .tasks a { gap: .875rem; }
+  .go { width: 2.25rem; height: 2.25rem; }
+  .map-place { font-size: 21px; }
+  .map-rivername { font-size: 19px; }
+  .map-scale text { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-intro">
+      <h1 id="hero-title"><span lang="en">Disaster help in Nepal. Every request is checked by a person.</span><span lang="ne">नेपालमा विपद्मा सहयोग। हरेक अनुरोध मान्छेले नै जाँच्छ।</span></h1>
+      <p><span lang="en">Run by volunteers. This is not a government website.</span><span lang="ne">स्वयंसेवकले चलाएको। यो सरकारी वेबसाइट होइन।</span></p>
+    </div>
+    <div class="doors">
+      <div class="door door-need on-dark">
+        <h2><span lang="en">I need help</span><span lang="ne">मलाई सहयोग चाहियो</span></h2>
+        <p class="door-who"><span lang="en">For you, your family, or a neighbour you are registering.</span><span lang="ne">आफ्नो, परिवारको, वा तपाईंले दर्ता गरिदिने छिमेकीको लागि।</span></p>
+        <ul class="tasks">
+          <li><a href="get-help.html"><span class="pic"><svg class="i"><use href="#i-help"/></svg></span><span><strong><span lang="en">Ask for help</span><span lang="ne">सहयोग माग्नुहोस्</span></strong><span class="task-d"><span lang="en">Goods, shelter, transport or medical help. You do not need an account.</span><span lang="ne">सामान, आश्रय, यातायात वा स्वास्थ्य सहयोग। खाता खोल्नु पर्दैन।</span></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a href="find-person.html"><span class="pic"><svg class="i"><use href="#i-search"/></svg></span><span><strong><span lang="en">Find a person</span><span lang="ne">व्यक्ति खोज्नुहोस्</span></strong><span class="task-d"><span lang="en">Search the official lists by name, in Nepali or English letters.</span><span lang="ne">आधिकारिक सूचीमा नामबाट खोज्नुहोस्, नेपाली वा अंग्रेजी अक्षरमा।</span></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a href="missing.html"><span class="pic"><svg class="i"><use href="#i-missing"/></svg></span><span><strong><span lang="en">Someone is missing</span><span lang="ne">कोही हराउनुभयो?</span></strong><span class="task-d"><span lang="en">What to do first, and a poster you can share.</span><span lang="ne">पहिले के गर्ने, र सेयर गर्न मिल्ने पोस्टर।</span></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <form class="door-foot code-check" id="code-check">
+          <label for="ref-code"><span lang="en">Already have a reference code?</span><span lang="ne">सन्दर्भ कोड छ?</span></label>
+          <div><input id="ref-code" name="code" autocomplete="off" spellcheck="false" placeholder="RK7-4M2Q" maxlength="12"><button class="btn btn-ghost-light" type="submit"><span lang="en">Check</span><span lang="ne">हेर्नुहोस्</span></button></div>
+        </form>
+      </div>
+      <div class="door door-give">
+        <h2><span lang="en">I can help</span><span lang="ne">म सहयोग गर्छु</span></h2>
+        <p class="door-who"><span lang="en">For helpers, donors and organizations.</span><span lang="ne">सहयोगी, दाता र संस्थाका लागि।</span></p>
+        <ul class="tasks">
+          <li><a href="give-help.html"><span class="pic"><svg class="i"><use href="#i-list"/></svg></span><span><strong><span lang="en">See checked requests</span><span lang="ne">जाँच गरिएका अनुरोध हेर्नुहोस्</span></strong><span class="task-d"><span lang="en">Each one is confirmed by phone before it is listed.</span><span lang="ne">सूचीमा राख्नुअघि हरेक अनुरोध फोनबाट पुष्टि गरिन्छ।</span></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a href="drop-centers.html"><span class="pic"><svg class="i"><use href="#i-package"/></svg></span><span><strong><span lang="en">Take goods to a drop centre</span><span lang="ne">सङ्कलन केन्द्रमा सामान पुर्‍याउनुहोस्</span></strong><span class="task-d"><span lang="en">16 places are listed. Call before you travel.</span><span lang="ne">१६ ठाउँ सूचीमा छन्। जानुअघि फोन गर्नुहोस्।</span></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+          <li><a href="register-organization.html"><span class="pic"><svg class="i"><use href="#i-building"/></svg></span><span><strong><span lang="en">Register an organization</span><span lang="ne">संस्था दर्ता गर्नुहोस्</span></strong><span class="task-d"><span lang="en">Take requests and log what you deliver.</span><span lang="ne">अनुरोध लिनुहोस् र वितरणको अभिलेख राख्नुहोस्।</span></span></span><span class="go"><svg class="i"><use href="#i-arrow"/></svg></span></a></li>
+        </ul>
+        <p class="door-foot"><a class="link" href="ledger.html"><span lang="en">Gave something? Follow it on the public ledger</span><span lang="ne">केही दिनुभयो? सार्वजनिक लेजरमा हेर्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="threshold on-dark">
+    <div class="wrap threshold-in">
+      <p><strong><span lang="en">Between the two doors, a volunteer moderator phones the person who asked.</span><span lang="ne">दुई ढोकाको बीचमा, स्वयंसेवक मोडरेटरले सहयोग माग्ने व्यक्तिलाई फोन गर्छन्।</span></strong> <span class="rest"><span lang="en">Nothing is public before that call.</span><span lang="ne">त्यो फोनअघि केही पनि सार्वजनिक हुँदैन।</span></span></p>
+      <a class="link" href="#follow"><span lang="en">See how a request moves</span><span lang="ne">अनुरोध कसरी अघि बढ्छ</span><svg class="i"><use href="#i-down"/></svg></a>
+    </div>
+  </div>
+
+  <section class="sec" id="follow" aria-labelledby="follow-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="follow-title"><span lang="en">What happens after you ask</span><span lang="ne">सहयोग मागेपछि के हुन्छ</span></h2>
+        <p class="lead"><span lang="en">You get a code at once. It is your receipt: it shows where your request has reached, and only you have it.</span><span lang="ne">तपाईंले तुरुन्तै एउटा कोड पाउनुहुन्छ। त्यो तपाईंको रसिद हो: अनुरोध कहाँ पुग्यो भनेर देखाउँछ, र त्यो तपाईंसँग मात्र हुन्छ।</span></p>
+      </header>
+      <p class="proxy"><svg class="i"><use href="#i-users"/></svg><span><span lang="en">Is the form hard to fill in? A family member or a ward volunteer can register for you, with your consent.</span><span lang="ne">फारम भर्न गाह्रो छ? परिवारको सदस्य वा वडाका स्वयंसेवकले तपाईंको सहमतिमा तपाईंको तर्फबाट दर्ता गरिदिन सक्छन्।</span> <a href="get-help.html"><span lang="en">Register for someone else</span><span lang="ne">अरूको तर्फबाट दर्ता गर्नुहोस्</span></a></span></p>
+      <div class="follow-grid">
+        <ol class="steps">
+          <li><button type="button" data-step-to="1"><span class="step-n"><b><span lang="en">1</span><span lang="ne">१</span></b><svg class="i"><use href="#i-check"/></svg></span><span><strong><span lang="en">Received</span><span lang="ne">प्राप्त भयो</span></strong><span class="step-d"><span lang="en">You fill in a short form. Your reference code appears on the screen.</span><span lang="ne">तपाईं छोटो फारम भर्नुहुन्छ। सन्दर्भ कोड स्क्रिनमा देखिन्छ।</span></span></span></button></li>
+          <li><button type="button" data-step-to="2"><span class="step-n"><b><span lang="en">2</span><span lang="ne">२</span></b><svg class="i"><use href="#i-check"/></svg></span><span><strong><span lang="en">Checked by phone</span><span lang="ne">फोनबाट जाँच</span></strong><span class="step-d"><span lang="en">A volunteer moderator for your district calls to confirm what is needed.</span><span lang="ne">तपाईंको जिल्लाका स्वयंसेवक मोडरेटर (जाँच गर्ने व्यक्ति) ले फोन गरेर आवश्यकता पुष्टि गर्छन्।</span></span></span></button></li>
+          <li><button type="button" data-step-to="3"><span class="step-n"><b><span lang="en">3</span><span lang="ne">३</span></b><svg class="i"><use href="#i-check"/></svg></span><span><strong><span lang="en">Listed</span><span lang="ne">सूचीमा राखियो</span></strong><span class="step-d"><span lang="en">The request goes public with a shortened name and the ward only. A claim code is made for collecting the aid.</span><span lang="ne">अनुरोध छोटो नाम र वडा मात्र देखाएर सार्वजनिक हुन्छ। सहयोग बुझ्नका लागि दाबी कोड बन्छ।</span></span></span></button></li>
+          <li><button type="button" data-step-to="4"><span class="step-n"><b><span lang="en">4</span><span lang="ne">४</span></b><svg class="i"><use href="#i-check"/></svg></span><span><strong><span lang="en">Taken</span><span lang="ne">जिम्मा लिइयो</span></strong><span class="step-d"><span lang="en">A helper, a group of helpers or a verified organization takes it on. Only they see your phone number.</span><span lang="ne">एक सहयोगी, सहयोगी समूह वा प्रमाणित संस्थाले जिम्मा लिन्छ। तपाईंको फोन नम्बर उनीहरूले मात्र देख्छन्।</span></span></span></button></li>
+          <li><button type="button" data-step-to="5"><span class="step-n"><b><span lang="en">5</span><span lang="ne">५</span></b><svg class="i"><use href="#i-check"/></svg></span><span><strong><span lang="en">Handed over</span><span lang="ne">हस्तान्तरण भयो</span></strong><span class="step-d"><span lang="en">The aid reaches you. One line is written to the public ledger, where anyone can check it.</span><span lang="ne">सहयोग तपाईंसम्म पुग्छ। सार्वजनिक लेजर (सबैले हेर्न मिल्ने अभिलेख) मा एक लाइन लेखिन्छ, जहाँ जो कोहीले जाँच्न सक्छ।</span></span></span></button></li>
+        </ol>
+
+        <article class="slip s1 s2 s3 s4 s5" data-step="5" aria-label="Example request slip">
+          <header class="slip-top"><span><span lang="en">Request slip</span><span lang="ne">अनुरोध पर्ची</span></span><span class="tag-example"><span lang="en">Example, not a real request</span><span lang="ne">उदाहरण, वास्तविक अनुरोध होइन</span></span></header>
+          <div class="slip-code">
+            <p><span class="slip-label"><span lang="en">Reference code</span><span lang="ne">सन्दर्भ कोड</span></span><span class="code code-ref">RK7-4M2Q</span></p>
+            <p aria-live="polite">
+              <span class="status status-wait only-1"><span lang="en">Waiting for a call</span><span lang="ne">फोनको प्रतीक्षामा</span></span>
+              <span class="status status-move only-2"><span lang="en">Checked</span><span lang="ne">जाँच भयो</span></span>
+              <span class="status status-done only-3"><span lang="en">Listed</span><span lang="ne">सूचीमा छ</span></span>
+              <span class="status status-move only-4"><span lang="en">Taken</span><span lang="ne">जिम्मा लिइयो</span></span>
+              <span class="status status-done only-5"><span lang="en">Handed over</span><span lang="ne">हस्तान्तरण भयो</span></span>
+            </p>
+          </div>
+          <dl class="slip-rows">
+            <div><dt><span lang="en">Need</span><span lang="ne">आवश्यकता</span></dt><dd><span lang="en">Goods: blankets and rice for 5 people</span><span lang="ne">सामान: ५ जनाका लागि कम्बल र चामल</span></dd></div>
+            <div><dt><span lang="en">Where</span><span lang="ne">ठाउँ</span></dt><dd><span lang="en">Rasuwa, Ward 4</span><span lang="ne">रसुवा, वडा ४</span></dd></div>
+            <div class="from-2"><dt><span lang="en">Checked by</span><span lang="ne">जाँच गर्ने</span></dt><dd><span class="pending"><span lang="en">Waiting for the call</span><span lang="ne">फोन आउन बाँकी</span></span><span class="filled"><span lang="en">Moderator for Rasuwa, by phone</span><span lang="ne">रसुवाका मोडरेटर, फोनबाट</span></span></dd></div>
+            <div class="from-3"><dt><span lang="en">Shown publicly as</span><span lang="ne">सार्वजनिक रूपमा</span></dt><dd><span class="pending"><span lang="en">Nothing is public yet</span><span lang="ne">अझै केही सार्वजनिक छैन</span></span><span class="filled"><span lang="en">Sita R. · Ward 4</span><span lang="ne">Sita R. · वडा ४</span></span></dd></div>
+            <div class="from-3"><dt><span lang="en">Claim code</span><span lang="ne">दाबी कोड</span></dt><dd><span class="pending"><span lang="en">Made when the request is listed</span><span lang="ne">सूचीमा राखेपछि बन्छ</span></span><span class="filled"><span class="code code-claim">CL-58KD</span><small><span lang="en">Shown when the aid is collected</span><span lang="ne">सहयोग बुझ्दा देखाउने</span></small></span></dd></div>
+            <div class="from-4"><dt><span lang="en">Taken by</span><span lang="ne">जिम्मा लिने</span></dt><dd><span class="pending"><span lang="en">Open</span><span lang="ne">खुला</span></span><span class="filled"><span lang="en">Helper group (3)</span><span lang="ne">सहयोगी समूह (३)</span></span></dd></div>
+            <div class="from-5"><dt><span lang="en">Public ledger</span><span lang="ne">सार्वजनिक लेजर</span></dt><dd><span class="pending"><span lang="en">No entry yet</span><span lang="ne">अझै प्रविष्टि छैन</span></span><span class="filled"><span lang="en">Sita R. · Goods · Rasuwa, Ward 4</span><span lang="ne">Sita R. · सामान · रसुवा, वडा ४</span></span></dd></div>
+          </dl>
+          <div class="slip-ctrl">
+            <p><span lang="en">Step through the example</span><span lang="ne">उदाहरण चरण-चरण हेर्नुहोस्</span></p>
+            <div class="slip-dots" role="group" aria-label="Step">
+              <button type="button" data-step-to="1" aria-pressed="false"><span lang="en">1</span><span lang="ne">१</span></button>
+              <button type="button" data-step-to="2" aria-pressed="false"><span lang="en">2</span><span lang="ne">२</span></button>
+              <button type="button" data-step-to="3" aria-pressed="false"><span lang="en">3</span><span lang="ne">३</span></button>
+              <button type="button" data-step-to="4" aria-pressed="false"><span lang="en">4</span><span lang="ne">४</span></button>
+              <button type="button" data-step-to="5" aria-pressed="true"><span lang="en">5</span><span lang="ne">५</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-paper" id="check" aria-labelledby="check-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="check-title"><span lang="en">Do not take our word for it</span><span lang="ne">हाम्रो भनाइमा मात्र भर नपर्नुहोस्</span></h2>
+        <p class="lead"><span lang="en">Each of these can be checked by anyone, without signing in.</span><span lang="ne">यी हरेक कुरा जो कोहीले साइन इन नगरी जाँच्न सक्छ।</span></p>
+      </header>
+      <ul class="claims">
+        <li><p class="claim"><span lang="en">Nothing a person submits is public until a moderator approves it.</span><span lang="ne">कसैले पठाएको कुनै पनि कुरा मोडरेटरले स्वीकृत नगरेसम्म सार्वजनिक हुँदैन।</span></p><a class="link" href="https://github.com/onlyutils/verified-nepal/blob/main/docs/MODERATION-GUIDELINES.md"><span lang="en">Read the moderation rules</span><span lang="ne">मोडरेसन नियम पढ्नुहोस्</span><svg class="i"><use href="#i-out"/></svg></a></li>
+        <li><p class="claim"><span lang="en">Every moderator action is on a public log: who did it, when, and why.</span><span lang="ne">मोडरेटरको हरेक काम सार्वजनिक लगमा हुन्छ: कसले, कहिले, र किन।</span></p><a class="link" href="audit.html"><span lang="en">Open the audit log</span><span lang="ne">अडिट लग खोल्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><p class="claim"><span lang="en">Every delivery is one line on a public ledger that you can download.</span><span lang="ne">हरेक वितरण सार्वजनिक लेजरको एक लाइन हो, जुन डाउनलोड गर्न सकिन्छ।</span></p><a class="link" href="ledger.html"><span lang="en">Open the ledger</span><span lang="ne">लेजर खोल्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><p class="claim"><span lang="en">Money never passes through us. The only donation link is the government relief fund.</span><span lang="ne">पैसा हामीमार्फत कहिल्यै जाँदैन। चन्दाको एक मात्र लिङ्क सरकारको राहत कोष हो।</span></p><a class="link" href="https://pmdrf.nchl.com.np/"><span lang="en">PM Disaster Relief Fund</span><span lang="ne">प्रधानमन्त्री विपद् राहत कोष</span><svg class="i"><use href="#i-out"/></svg></a></li>
+        <li><p class="claim"><span lang="en">Public names are shortened, and a location stops at the ward.</span><span lang="ne">सार्वजनिक नाम छोटो पारिन्छ, र ठेगाना वडासम्म मात्र देखिन्छ।</span></p><a class="link" href="privacy.html"><span lang="en">Read the privacy terms</span><span lang="ne">गोपनीयता नीति पढ्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></li>
+        <li><p class="claim"><span lang="en">The site sets no cookies and runs no trackers, and its code is public.</span><span lang="ne">यो साइटले कुकी राख्दैन, ट्र्याकर चलाउँदैन, र यसको कोड सार्वजनिक छ।</span></p><a class="link" href="https://github.com/onlyutils/verified-nepal"><span lang="en">See the code on GitHub</span><span lang="ne">GitHub मा कोड हेर्नुहोस्</span><svg class="i"><use href="#i-out"/></svg></a></li>
+      </ul>
+      <p class="claims-note"><span lang="en">The ledger fills as deliveries are confirmed. If it is empty for your district, no delivery has been confirmed there yet.</span><span lang="ne">वितरण पुष्टि हुँदै जाँदा लेजर भरिन्छ। तपाईंको जिल्लामा खाली छ भने त्यहाँ अझै कुनै वितरण पुष्टि भएको छैन।</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="give" aria-labelledby="give-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="give-title"><span lang="en">If you want to help</span><span lang="ne">सहयोग गर्न चाहनुहुन्छ भने</span></h2>
+        <p class="lead"><span lang="en">Start from what you have. Each way ends on a record you can check.</span><span lang="ne">आफूसँग जे छ, त्यहीँबाट सुरु गर्नुहोस्। हरेक बाटो तपाईंले जाँच्न सक्ने अभिलेखमा पुग्छ।</span></p>
+      </header>
+      <table class="ways">
+        <thead><tr><th scope="col"><span lang="en">You have</span><span lang="ne">तपाईंसँग छ</span></th><th scope="col"><span lang="en">Do this</span><span lang="ne">यो गर्नुहोस्</span></th><th scope="col"><span lang="en">How you will know it arrived</span><span lang="ne">पुगेको कसरी थाहा हुन्छ</span></th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span lang="en">Goods</span><span lang="ne">सामान</span></th>
+            <td><span class="cell-label"><span lang="en">Do this</span><span lang="ne">यो गर्नुहोस्</span></span><p><span lang="en">Take them to a drop centre. 16 places are listed, and it is best to call first.</span><span lang="ne">सङ्कलन केन्द्रमा पुर्‍याउनुहोस्। १६ ठाउँ सूचीमा छन्; पहिले फोन गर्नु राम्रो हुन्छ।</span></p><a class="btn" href="drop-centers.html"><span lang="en">Find a drop centre</span><span lang="ne">सङ्कलन केन्द्र खोज्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></td>
+            <td><span class="cell-label"><span lang="en">How you will know it arrived</span><span lang="ne">पुगेको कसरी थाहा हुन्छ</span></span><p><span lang="en">You get a drop code. Staff confirm they received the goods, and the ledger shows them going out.</span><span lang="ne">तपाईंले ड्रप कोड पाउनुहुन्छ। कर्मचारीले सामान बुझेको पुष्टि गर्छन्, र सामान बाहिर गएको लेजरमा देखिन्छ।</span></p></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Time, a vehicle or a skill</span><span lang="ne">समय, सवारी वा सीप</span></th>
+            <td><span class="cell-label"><span lang="en">Do this</span><span lang="ne">यो गर्नुहोस्</span></span><p><span lang="en">Take on a checked request, alone or with a group of helpers.</span><span lang="ne">जाँच गरिएको अनुरोधको जिम्मा लिनुहोस्, एक्लै वा सहयोगी समूहसँग।</span></p><a class="btn" href="give-help.html"><span lang="en">See checked requests</span><span lang="ne">जाँच गरिएका अनुरोध हेर्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></td>
+            <td><span class="cell-label"><span lang="en">How you will know it arrived</span><span lang="ne">पुगेको कसरी थाहा हुन्छ</span></span><p><span lang="en">Your delivery is written to the ledger. The family can confirm it with their claim code.</span><span lang="ne">तपाईंको वितरण लेजरमा लेखिन्छ। परिवारले आफ्नो दाबी कोडबाट पुष्टि गर्न सक्छ।</span></p></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Money</span><span lang="ne">पैसा</span></th>
+            <td><span class="cell-label"><span lang="en">Do this</span><span lang="ne">यो गर्नुहोस्</span></span><p><span lang="en">Give only through the Prime Minister Disaster Relief Fund, and check that the account name reads exactly that.</span><span lang="ne">प्रधानमन्त्री विपद् राहत कोषमार्फत मात्र दिनुहोस्, र खाताको नाम ठ्याक्कै त्यही छ कि छैन जाँच्नुहोस्।</span></p>
+              <div class="fund"><img src="../../../public/brand/pmdrf-qr.svg" alt="QR code for pmdrf.nchl.com.np" width="80" height="80"><div><a class="btn btn-quiet" href="https://pmdrf.nchl.com.np/"><span lang="en">Go to the fund</span><span lang="ne">कोषमा जानुहोस्</span><svg class="i"><use href="#i-out"/></svg></a><small>pmdrf.nchl.com.np</small></div></div></td>
+            <td><span class="cell-label"><span lang="en">How you will know it arrived</span><span lang="ne">पुगेको कसरी थाहा हुन्छ</span></span><p><span lang="en">We cannot follow money, and we never handle it. Nepal Police have warned about fake QR codes shared on social media.</span><span lang="ne">हामी पैसा पछ्याउन सक्दैनौँ, र कहिल्यै सम्हाल्दैनौँ। सामाजिक सञ्जालमा फैलिएका नक्कली QR कोडबारे नेपाल प्रहरीले चेतावनी दिएको छ।</span></p></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">A team or a drop centre</span><span lang="ne">टोली वा सङ्कलन केन्द्र</span></th>
+            <td><span class="cell-label"><span lang="en">Do this</span><span lang="ne">यो गर्नुहोस्</span></span><p><span lang="en">Register your organization. Moderators verify it, and the public sees how it was verified.</span><span lang="ne">आफ्नो संस्था दर्ता गर्नुहोस्। मोडरेटरले प्रमाणित गर्छन्, र कसरी प्रमाणित भयो भन्ने सबैले देख्छन्।</span></p><a class="btn" href="register-organization.html"><span lang="en">Register an organization</span><span lang="ne">संस्था दर्ता गर्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></td>
+            <td><span class="cell-label"><span lang="en">How you will know it arrived</span><span lang="ne">पुगेको कसरी थाहा हुन्छ</span></span><p><span lang="en">Each delivery appears on the ledger under your organization's name.</span><span lang="ne">हरेक वितरण तपाईंको संस्थाको नाममा लेजरमा देखिन्छ।</span></p></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec flood on-dark" id="flood" aria-labelledby="flood-title">
+    <div class="wrap flood-grid">
+      <div>
+        <h2 id="flood-title"><span lang="en">Trishuli flash flood, 26 August 2026</span><span lang="ne">त्रिशूली आकस्मिक बाढी, १० भदौ २०८३</span></h2>
+        <p class="lead"><span lang="en">The disaster this site was built for, on 10 Bhadra 2083. The figures are the government's, shown with their date.</span><span lang="ne">यही विपद्का लागि यो साइट बनेको हो। तथ्याङ्क सरकारका हुन्, र मितिसहित देखाइएका छन्।</span></p>
+        <dl class="toll">
+          <div><dt><span lang="en">Deaths</span><span lang="ne">मृत्यु</span></dt><dd><span lang="en">1,457</span><span lang="ne">१,४५७</span></dd></div>
+          <div><dt><span lang="en">Missing (approximate)</span><span lang="ne">बेपत्ता (करिब)</span></dt><dd><span lang="en">5,285</span><span lang="ne">५,२८५</span></dd></div>
+          <div><dt><span lang="en">Rescued</span><span lang="ne">उद्धार</span></dt><dd><span lang="en">13,795</span><span lang="ne">१३,७९५</span></dd></div>
+        </dl>
+        <p class="src"><span lang="en">NDRRMA figures as of 12 October 2026 (26 Asoj 2083), published 3 November. This is a dated report, not a live count.</span><span lang="ne">२६ असोज २०८३ (१२ अक्टोबर २०२६) सम्मको राष्ट्रिय विपद् जोखिम न्यूनीकरण तथा व्यवस्थापन प्राधिकरण (NDRRMA) को तथ्याङ्क, ३ नोभेम्बरमा प्रकाशित। यो मिति तोकिएको प्रतिवेदन हो, प्रत्यक्ष गणना होइन।</span> <a href="https://ndrrma.gov.np/mediafiles/publications/Bhotekoshi-Trishuli_Flood_Latest_Update_2083.06.30.pdf"><span lang="en">Read the report (PDF, in Nepali)</span><span lang="ne">प्रतिवेदन पढ्नुहोस् (PDF)</span></a></p>
+        <div class="records">
+          <p><span lang="en"><strong>4,898</strong> rescued people are listed by name, live from NDRRMA. You can search the list.</span><span lang="ne">NDRRMA को प्रत्यक्ष सूचीमा उद्धार गरिएका <strong>४,८९८</strong> जनाको नाम छ। सूचीमा नामबाट खोज्न सकिन्छ।</span></p>
+          <blockquote><span lang="en">“This system contains only the verified names of rescued people.” NDRRMA</span><span lang="ne">“यस प्रणालीमा उद्धार गरिएका व्यक्तिहरूको प्रमाणित नामावली मात्र समावेश गरिएको छ।” NDRRMA</span></blockquote>
+          <a class="btn btn-light" href="find-person.html"><span lang="en">Find a person</span><span lang="ne">व्यक्ति खोज्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <figure class="compare">
+        <div class="compare-frame" id="compare">
+          <img data-src="../../../public/images/esa-trishuli-2026-08-12.jpg" alt="Satellite image of the Trishuli River north-west of Kathmandu on 12 August, before the flood">
+          <img class="cmp-after" data-src="../../../public/images/esa-trishuli-2026-08-27.jpg" alt="The same stretch of the river on 27 August, the day after the flood, wider and brown">
+          <span class="cmp-tag cmp-tag-b"><span lang="en">12 August, before</span><span lang="ne">१२ अगस्ट, बाढीअघि</span></span>
+          <span class="cmp-tag cmp-tag-a"><span lang="en">27 August, the day after</span><span lang="ne">२७ अगस्ट, बाढीको भोलिपल्ट</span></span>
+          <span class="cmp-line" aria-hidden="true"></span>
+          <button class="btn btn-light cmp-load" type="button"><span lang="en">Show the satellite images (about 1.4 MB)</span><span lang="ne">उपग्रह तस्बिर देखाउनुहोस् (करिब १.४ MB)</span></button>
+          <input type="range" min="0" max="100" value="32" aria-label="Drag to compare the river before and after the flood">
+        </div>
+        <figcaption><span lang="en">The Trishuli River north-west of Kathmandu. Drag the handle to compare. Contains modified Copernicus Sentinel data (2026), processed by ESA, CC BY-SA 3.0 IGO.</span><span lang="ne">काठमाडौँको उत्तर-पश्चिममा त्रिशूली नदी। तुलना गर्न ह्यान्डल तान्नुहोस्। Copernicus Sentinel को परिमार्जित डाटा (२०२६), ESA द्वारा प्रशोधित, CC BY-SA 3.0 IGO।</span>
+          <br><a class="link" href="flood-impact.html"><span lang="en">See the river corridor, before and after</span><span lang="ne">नदी किनारको बाढीअघि र पछिको अवस्था हेर्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec-paper places" id="places" aria-labelledby="places-title">
+    <div class="wrap places-grid">
+      <div>
+        <h2 id="places-title"><span lang="en">Relief places along the river</span><span lang="ne">नदी किनारका राहत स्थान</span></h2>
+        <div class="tabs" role="tablist" aria-label="Kind of place">
+          <button type="button" role="tab" id="tab-camps" aria-controls="panel-camps" aria-selected="true"><span lang="en">Relief camps and health posts</span><span lang="ne">राहत शिविर र स्वास्थ्य चौकी</span> <span class="num"><span lang="en">11</span><span lang="ne">११</span></span></button>
+          <button type="button" role="tab" id="tab-centers" aria-controls="panel-centers" aria-selected="false" tabindex="-1"><span lang="en">Places to take goods</span><span lang="ne">सामान बुझाउने ठाउँ</span> <span class="num"><span lang="en">16</span><span lang="ne">१६</span></span></button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-camps" aria-labelledby="tab-camps">
+          <p class="src"><span lang="en">Source: NDRRMA. Snapshot of 1 December 2026.</span><span lang="ne">स्रोत: NDRRMA। १५ मंसिर २०८३ को विवरण।</span></p>
+          <ul class="pl-list">
+<li><button type="button" data-dot="dot-camp-1"><span lang="en">Dhunche Nepali Army Relief Camp</span><span lang="ne">धुन्चे नेपाली सेना राहत शिविर</span></button></li>
+<li><button type="button" data-dot="dot-camp-2"><span lang="en">Rasuwa District Hospital</span><span lang="ne">जिल्ला अस्पताल रसुवा</span></button></li>
+<li><button type="button" data-dot="dot-camp-3"><span lang="en">Syabrubesi Temporary Shelter</span><span lang="ne">स्याफ्रुबेँसी अस्थायी आश्रयस्थल</span></button></li>
+<li><button type="button" data-dot="dot-camp-4"><span lang="en">Timure Health Post</span><span lang="ne">टिमुरे स्वास्थ्य चौकी</span></button></li>
+<li><button type="button" data-dot="dot-camp-5"><span lang="en">Bidur Nepali Army Relief Camp</span><span lang="ne">विदुर नेपाली सेना राहत शिविर</span></button></li>
+<li><button type="button" data-dot="dot-camp-6"><span lang="en">Trishuli District Hospital</span><span lang="ne">त्रिशूली जिल्ला अस्पताल</span></button></li>
+<li><button type="button" data-dot="dot-camp-7"><span lang="en">Battar Community Shelter</span><span lang="ne">बट्टार सामुदायिक आश्रयस्थल</span></button></li>
+<li><button type="button" data-dot="dot-camp-8"><span lang="en">Kalikasthan Primary Health Centre</span><span lang="ne">कालिकास्थान प्राथमिक स्वास्थ्य केन्द्र</span></button></li>
+<li><button type="button" data-dot="dot-camp-9"><span lang="en">Dhaibung Relief Collection Centre</span><span lang="ne">धैबुङ राहत सङ्कलन केन्द्र</span></button></li>
+<li><button type="button" data-dot="dot-camp-10"><span lang="en">Galchhi Transit Relief Camp</span><span lang="ne">गल्छी ट्रान्जिट राहत शिविर</span></button></li>
+<li><button type="button" data-dot="dot-camp-13"><span lang="en">Tribhuvan University Teaching Hospital</span><span lang="ne">Tribhuvan University Teaching Hospital</span></button></li>
+          </ul>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-centers" aria-labelledby="tab-centers" hidden>
+          <p class="src"><span lang="en">Compiled by volunteers and last checked on 8 September 2026. Call before you travel.</span><span lang="ne">स्वयंसेवकले तयार पारेको, पछिल्लो पटक २३ भदौ २०८३ मा जाँच गरिएको। जानुअघि फोन गर्नुहोस्।</span></p>
+          <ul class="pl-list">
+<li><button type="button" data-dot="dot-ktm-samakhusi-police"><span class="pl-name"><span lang="en">Nepal Police Disaster Response & Training Center, Samakhusi</span><span lang="ne">नेपाल प्रहरी विपद् प्रतिकार्य तथा तालिम केन्द्र, सामाखुसी</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Public drop-off</span><span lang="ne">सार्वजनिक सङ्कलन केन्द्र</span> · <span lang="en">24 hours</span><span lang="ne">२४ घण्टा</span></span></button></li>
+<li><button type="button" data-dot="dot-ktm-radhaswami-basundhara"><span class="pl-name"><span lang="en">Radha Swami Satsang Beas Nepal, Basundhara/Gongabu</span><span lang="ne">राधास्वामी सत्सङ्ग व्यास नेपाल, वसुन्धरा</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Public drop-off</span><span lang="ne">सार्वजनिक सङ्कलन केन्द्र</span> · <span lang="en">24 hours</span><span lang="ne">२४ घण्टा</span></span></button></li>
+<li><button type="button" data-dot="dot-chitwan-bharatpur-room"><span class="pl-name"><span lang="en">Bharatpur Metropolitan City Relief Collection Room</span><span lang="ne">भरतपुर महानगरपालिका राहत सङ्कलन कक्ष</span></span><span class="pl-meta"><span lang="en">Chitwan</span><span lang="ne">चितवन</span> · <span lang="en">Public drop-off</span><span lang="ne">सार्वजनिक सङ्कलन केन्द्र</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button"><span class="pl-name"><span lang="en">Nepali Army Maithili Barracks, Battar</span><span lang="ne">नेपाली सेनाको मैथिली ब्यारेक, बट्टार</span></span><span class="pl-meta"><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span> · <span lang="en">Public drop-off</span><span lang="ne">सार्वजनिक सङ्कलन केन्द्र</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button"><span class="pl-name"><span lang="en">Nepali Army Barracks, Baireni</span><span lang="ne">नेपाली सेनाको ब्यारेक, बैरेनी</span></span><span class="pl-meta"><span lang="en">Dhading</span><span lang="ne">धादिङ</span> · <span lang="en">Public drop-off</span><span lang="ne">सार्वजनिक सङ्कलन केन्द्र</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-ktm-dao-babarmahal"><span class="pl-name"><span lang="en">Kathmandu District Administration Office (CDO), Babarmahal</span><span lang="ne">जिल्ला प्रशासन कार्यालय, काठमाडौं (बबरमहल)</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Coordinating office</span><span lang="ne">समन्वय कार्यालय</span> · <span lang="en">Sun–Fri 9:00–17:00</span><span lang="ne">आइत–शुक्र ९:००–१७:००</span></span></button></li>
+<li><button type="button"><span class="pl-name"><span lang="en">District Coordination Committee Hall, Bidur</span><span lang="ne">जिल्ला समन्वय समिति हल, विदुर</span></span><span class="pl-meta"><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span> · <span lang="en">Coordinating office</span><span lang="ne">समन्वय कार्यालय</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button"><span class="pl-name"><span lang="en">Bidur Municipality Office</span><span lang="ne">विदुर नगरपालिका कार्यालय</span></span><span class="pl-meta"><span lang="en">Nuwakot</span><span lang="ne">नुवाकोट</span> · <span lang="en">Coordinating office</span><span lang="ne">समन्वय कार्यालय</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button"><span class="pl-name"><span lang="en">District Administration Office, Dhunche</span><span lang="ne">जिल्ला प्रशासन कार्यालय, धुन्चे, रसुवा</span></span><span class="pl-meta"><span lang="en">Rasuwa</span><span lang="ne">रसुवा</span> · <span lang="en">Coordinating office</span><span lang="ne">समन्वय कार्यालय</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-ktm-tia-warehouse"><span class="pl-name"><span lang="en">Tribhuvan International Airport – National Emergency Warehouse</span><span lang="ne">त्रिभुवन अन्तर्राष्ट्रिय विमानस्थल, राष्ट्रिय आपत्कालीन गोदामघर</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Not a public walk-in</span><span lang="ne">सार्वजनिक रूपमा हिँडेर बुझाउने स्थान होइन</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-vol-techspire-college"><span class="pl-name"><span lang="en">Techspire College</span><span lang="ne">टेक्स्पायर कलेज</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-vol-mirai-global"><span class="pl-name"><span lang="en">Mirai Global Education and Visa Services</span><span lang="ne">मिराई ग्लोबल एजुकेसन एण्ड भिजा सर्भिसेज</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-vol-cafe-de-mandala"><span class="pl-name"><span lang="en">Cafe De Mandala, Boudha</span><span lang="ne">कफे डे मण्डला, बौद्ध</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-vol-eco-sathi"><span class="pl-name"><span lang="en">Eco Sathi Nepal</span><span lang="ne">इको साथी नेपाल</span></span><span class="pl-meta"><span lang="en">Kathmandu</span><span lang="ne">काठमाडौँ</span> · <span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-vol-yellow-house"><span class="pl-name"><span lang="en">The Yellow House</span><span lang="ne">द येलो हाउस</span></span><span class="pl-meta"><span lang="en">Lalitpur</span><span lang="ne">ललितपुर</span> · <span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+<li><button type="button" data-dot="dot-vol-mandap-moments"><span class="pl-name"><span lang="en">Mandap and Moments</span><span lang="ne">मण्डप एण्ड मोमेन्ट्स</span></span><span class="pl-meta"><span lang="en">Bhaktapur</span><span lang="ne">भक्तपुर</span> · <span lang="en">Citizen volunteer point (unofficial)</span><span lang="ne">नागरिक स्वयंसेवक स्थान (अनौपचारिक)</span> · <span lang="en">Call ahead</span><span lang="ne">पहिले फोन गर्नुहोस्</span></span></button></li>
+          </ul>
+        </div>
+        <a class="btn" href="drop-centers.html"><span lang="en">Open the full map, with phone numbers</span><span lang="ne">फोन नम्बरसहितको पूरा नक्सा खोल्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <figure class="map-fig" id="map-fig" data-show="camps">
+<svg class="map" viewBox="0 0 679 572" role="img" aria-labelledby="map-title">
+<title id="map-title">Trishuli river from the Tibet border to Chitwan, with relief camps and drop centres</title>
+<path class="map-corridor" d="M501.8 25.2 L524.1 127.7 L524.3 131.2 L526.1 133.5 L526.2 135.5 L526.5 139.6 L526.9 142.1 L527.7 147.6 L526.9 150.1 L527.4 158.7 L528.1 164.4 L525.8 171.8 L525.4 176.6 L523.2 178.9 L518.7 181.8 L512.9 183.4 L510.6 185.7 L510.1 193.3 L507.7 195.2 L504.9 197.8 L501.4 203.1 L496.0 207.1 L494.4 211.4 L493.4 215.0 L490.2 218.9 L488.5 223.8 L485.4 227.6 L486.7 234.6 L483.9 242.7 L483.2 247.7 L481.1 253.9 L478.4 259.1 L477.0 268.3 L474.2 271.1 L466.3 277.6 L463.2 279.7 L458.9 286.2 L453.2 291.9 L448.4 296.0 L445.3 299.5 L443.6 300.4 L438.3 304.2 L427.5 307.1 L423.0 310.7 L417.0 315.1 L415.2 318.3 L416.8 324.8 L413.2 330.1 L409.9 334.0 L408.3 340.1 L406.5 342.7 L407.0 345.2 L405.3 349.3 L406.5 355.2 L403.9 359.5 L405.7 368.5 L401.9 371.8 L395.4 377.1 L395.0 382.0 L392.3 388.7 L389.9 388.7 L390.3 394.0 L385.5 396.6 L384.4 400.1 L385.5 404.5 L383.3 408.1 L378.8 416.3 L373.6 421.4 L370.0 427.1 L364.4 426.3 L360.7 428.3 L355.4 429.8 L350.3 427.7 L347.5 427.5 L344.4 430.1 L340.9 428.2 L337.0 429.7 L334.5 431.5 L330.8 434.9 L331.2 438.2 L330.1 442.4 L329.0 446.3 L327.6 449.8 L327.6 453.0 L324.5 455.1 L319.9 455.9 L316.1 454.8 L312.0 456.4 L308.3 455.1 L306.7 451.5 L304.3 449.5 L300.9 448.5 L297.1 449.2 L295.0 452.8 L292.1 455.0 L288.5 457.5 L284.4 458.2 L281.6 455.2 L278.6 454.4 L275.3 454.5 L271.6 453.3 L267.5 453.2 L263.1 453.5 L261.6 456.4 L257.8 454.8 L253.0 453.1 L250.3 456.0 L246.8 455.6 L245.6 451.9 L243.7 448.3 L240.1 448.5 L239.6 451.9 L237.1 452.4 L234.1 449.5 L230.9 449.0 L227.5 450.3 L224.3 450.0 L218.9 452.0 L215.2 451.8 L213.8 448.3 L210.4 449.5 L209.1 453.2 L205.4 454.6 L201.6 455.3 L200.0 458.4 L196.9 459.4 L194.2 457.0 L190.9 456.6 L187.3 456.6 L185.2 453.8 L181.4 452.9 L177.6 452.2 L174.0 450.3 L170.7 448.8 L168.7 446.4 L166.5 443.3 L166.2 440.0 L166.2 434.7 L164.5 431.1 L160.2 430.1 L160.5 427.1 L157.0 426.2 L153.5 425.9 L151.1 421.0 L150.2 417.2 L146.2 415.7 L144.0 419.3 L139.4 419.0 L136.1 418.0 L133.0 416.0 L129.2 418.6 L126.9 421.9 L126.1 425.0 L122.2 427.1 L118.4 427.7 L118.2 431.8 L118.0 436.0 L115.9 439.6 L112.0 440.9 L108.4 440.3 L104.2 440.1 L101.0 442.1 L101.1 446.2 L98.8 449.3 L95.2 448.7 L91.9 447.2 L87.8 447.3 L84.1 446.5 L80.2 445.4 L76.2 444.9 L74.9 447.5 L70.4 446.8 L65.9 446.2 L63.9 449.3 L60.7 451.5 L60.0 456.8 L59.7 460.5 L60.5 464.6 L64.6 468.9 L69.2 469.0 L74.2 471.7 L76.7 474.7 L78.5 478.8 L77.8 482.7 L74.4 481.2 L71.5 478.6 L67.9 479.6 L65.7 483.1 L63.6 486.8 L59.6 487.9 L56.0 488.1 L57.5 492.3 L59.5 500.9 L60.1 506.3 L55.4 509.4 L51.7 510.4"/>
+<path class="map-river" d="M501.8 25.2 L524.1 127.7 L524.3 131.2 L526.1 133.5 L526.2 135.5 L526.5 139.6 L526.9 142.1 L527.7 147.6 L526.9 150.1 L527.4 158.7 L528.1 164.4 L525.8 171.8 L525.4 176.6 L523.2 178.9 L518.7 181.8 L512.9 183.4 L510.6 185.7 L510.1 193.3 L507.7 195.2 L504.9 197.8 L501.4 203.1 L496.0 207.1 L494.4 211.4 L493.4 215.0 L490.2 218.9 L488.5 223.8 L485.4 227.6 L486.7 234.6 L483.9 242.7 L483.2 247.7 L481.1 253.9 L478.4 259.1 L477.0 268.3 L474.2 271.1 L466.3 277.6 L463.2 279.7 L458.9 286.2 L453.2 291.9 L448.4 296.0 L445.3 299.5 L443.6 300.4 L438.3 304.2 L427.5 307.1 L423.0 310.7 L417.0 315.1 L415.2 318.3 L416.8 324.8 L413.2 330.1 L409.9 334.0 L408.3 340.1 L406.5 342.7 L407.0 345.2 L405.3 349.3 L406.5 355.2 L403.9 359.5 L405.7 368.5 L401.9 371.8 L395.4 377.1 L395.0 382.0 L392.3 388.7 L389.9 388.7 L390.3 394.0 L385.5 396.6 L384.4 400.1 L385.5 404.5 L383.3 408.1 L378.8 416.3 L373.6 421.4 L370.0 427.1 L364.4 426.3 L360.7 428.3 L355.4 429.8 L350.3 427.7 L347.5 427.5 L344.4 430.1 L340.9 428.2 L337.0 429.7 L334.5 431.5 L330.8 434.9 L331.2 438.2 L330.1 442.4 L329.0 446.3 L327.6 449.8 L327.6 453.0 L324.5 455.1 L319.9 455.9 L316.1 454.8 L312.0 456.4 L308.3 455.1 L306.7 451.5 L304.3 449.5 L300.9 448.5 L297.1 449.2 L295.0 452.8 L292.1 455.0 L288.5 457.5 L284.4 458.2 L281.6 455.2 L278.6 454.4 L275.3 454.5 L271.6 453.3 L267.5 453.2 L263.1 453.5 L261.6 456.4 L257.8 454.8 L253.0 453.1 L250.3 456.0 L246.8 455.6 L245.6 451.9 L243.7 448.3 L240.1 448.5 L239.6 451.9 L237.1 452.4 L234.1 449.5 L230.9 449.0 L227.5 450.3 L224.3 450.0 L218.9 452.0 L215.2 451.8 L213.8 448.3 L210.4 449.5 L209.1 453.2 L205.4 454.6 L201.6 455.3 L200.0 458.4 L196.9 459.4 L194.2 457.0 L190.9 456.6 L187.3 456.6 L185.2 453.8 L181.4 452.9 L177.6 452.2 L174.0 450.3 L170.7 448.8 L168.7 446.4 L166.5 443.3 L166.2 440.0 L166.2 434.7 L164.5 431.1 L160.2 430.1 L160.5 427.1 L157.0 426.2 L153.5 425.9 L151.1 421.0 L150.2 417.2 L146.2 415.7 L144.0 419.3 L139.4 419.0 L136.1 418.0 L133.0 416.0 L129.2 418.6 L126.9 421.9 L126.1 425.0 L122.2 427.1 L118.4 427.7 L118.2 431.8 L118.0 436.0 L115.9 439.6 L112.0 440.9 L108.4 440.3 L104.2 440.1 L101.0 442.1 L101.1 446.2 L98.8 449.3 L95.2 448.7 L91.9 447.2 L87.8 447.3 L84.1 446.5 L80.2 445.4 L76.2 444.9 L74.9 447.5 L70.4 446.8 L65.9 446.2 L63.9 449.3 L60.7 451.5 L60.0 456.8 L59.7 460.5 L60.5 464.6 L64.6 468.9 L69.2 469.0 L74.2 471.7 L76.7 474.7 L78.5 478.8 L77.8 482.7 L74.4 481.2 L71.5 478.6 L67.9 479.6 L65.7 483.1 L63.6 486.8 L59.6 487.9 L56.0 488.1 L57.5 492.3 L59.5 500.9 L60.1 506.3 L55.4 509.4 L51.7 510.4"/>
+<text class="map-place" x="506.5" y="203.6" text-anchor="start"><tspan lang="en">Rasuwagadhi</tspan><tspan lang="ne">रसुवागढी</tspan></text>
+<text class="map-place" x="490.7" y="272.2" text-anchor="start"><tspan lang="en">Syabrubesi</tspan><tspan lang="ne">स्याफ्रुबेँसी</tspan></text>
+<text class="map-place" x="473.7" y="317.5" text-anchor="start"><tspan lang="en">Dhunche</tspan><tspan lang="ne">धुन्चे</tspan></text>
+<text class="map-place" x="376.1" y="388.4" text-anchor="end"><tspan lang="en">Bidur</tspan><tspan lang="ne">विदुर</tspan></text>
+<text class="map-place" x="314.2" y="420.8" text-anchor="middle"><tspan lang="en">Galchhi</tspan><tspan lang="ne">गल्छी</tspan></text>
+<text class="map-place" x="505.7" y="506.8" text-anchor="start"><tspan lang="en">Kathmandu</tspan><tspan lang="ne">काठमाडौँ</tspan></text>
+<text class="map-place" x="77.5" y="509.6" text-anchor="start"><tspan lang="en">Bharatpur</tspan><tspan lang="ne">भरतपुर</tspan></text>
+<text class="map-rivername" x="403.7" y="339.2" text-anchor="end"><tspan lang="en">Trishuli River</tspan><tspan lang="ne">त्रिशूली नदी</tspan></text>
+<g class="dots-centers">
+<circle class="dot dot-center" id="dot-ktm-samakhusi-police" cx="469.6" cy="491.2" r="5.5"><title>Nepal Police Disaster Response & Training Center, Samakhusi</title></circle>
+<circle class="dot dot-center" id="dot-ktm-radhaswami-basundhara" cx="468.5" cy="490.7" r="5.5"><title>Radha Swami Satsang Beas Nepal, Basundhara/Gongabu</title></circle>
+<circle class="dot dot-center" id="dot-chitwan-bharatpur-room" cx="61.5" cy="521.6" r="5.5"><title>Bharatpur Metropolitan City Relief Collection Room</title></circle>
+<circle class="dot dot-center" id="dot-ktm-dao-babarmahal" cx="470.4" cy="512.9" r="5.5"><title>Kathmandu District Administration Office (CDO), Babarmahal</title></circle>
+<circle class="dot dot-center" id="dot-ktm-tia-warehouse" cx="484.7" cy="510.0" r="5.5"><title>Tribhuvan International Airport – National Emergency Warehouse</title></circle>
+<circle class="dot dot-center" id="dot-vol-techspire-college" cx="474.8" cy="516.1" r="5.5"><title>Techspire College</title></circle>
+<circle class="dot dot-center" id="dot-vol-mirai-global" cx="475.5" cy="513.5" r="5.5"><title>Mirai Global Education and Visa Services</title></circle>
+<circle class="dot dot-center" id="dot-vol-cafe-de-mandala" cx="487.6" cy="498.5" r="5.5"><title>Cafe De Mandala, Boudha</title></circle>
+<circle class="dot dot-center" id="dot-vol-eco-sathi" cx="469.1" cy="512.5" r="5.5"><title>Eco Sathi Nepal</title></circle>
+<circle class="dot dot-center" id="dot-vol-yellow-house" cx="461.4" cy="518.8" r="5.5"><title>The Yellow House</title></circle>
+<circle class="dot dot-center" id="dot-vol-mandap-moments" cx="493.3" cy="528.7" r="5.5"><title>Mandap and Moments</title></circle>
+</g>
+<g class="dots-camps">
+<circle class="dot dot-camp" id="dot-camp-1" cx="457.7" cy="295.5" r="6.5"><title>Dhunche Nepali Army Relief Camp</title></circle>
+<circle class="dot dot-camp" id="dot-camp-2" cx="458.2" cy="295.0" r="6.5"><title>Rasuwa District Hospital</title></circle>
+<circle class="dot dot-camp" id="dot-camp-3" cx="476.7" cy="268.2" r="6.5"><title>Syabrubesi Temporary Shelter</title></circle>
+<circle class="dot dot-camp" id="dot-camp-4" cx="493.7" cy="216.4" r="6.5"><title>Timure Health Post</title></circle>
+<circle class="dot dot-camp" id="dot-camp-5" cx="390.1" cy="398.4" r="6.5"><title>Bidur Nepali Army Relief Camp</title></circle>
+<circle class="dot dot-camp" id="dot-camp-6" cx="396.8" cy="390.5" r="6.5"><title>Trishuli District Hospital</title></circle>
+<circle class="dot dot-camp" id="dot-camp-7" cx="389.3" cy="392.9" r="6.5"><title>Battar Community Shelter</title></circle>
+<circle class="dot dot-camp" id="dot-camp-8" cx="444.0" cy="324.5" r="6.5"><title>Kalikasthan Primary Health Centre</title></circle>
+<circle class="dot dot-camp" id="dot-camp-9" cx="433.5" cy="341.1" r="6.5"><title>Dhaibung Relief Collection Centre</title></circle>
+<circle class="dot dot-camp" id="dot-camp-10" cx="314.2" cy="436.8" r="6.5"><title>Galchhi Transit Relief Camp</title></circle>
+<circle class="dot dot-camp" id="dot-camp-13" cx="472.9" cy="491.3" r="6.5"><title>Tribhuvan University Teaching Hospital</title></circle>
+</g>
+<g class="map-scale" transform="translate(24 544)"><path d="M0 0v6h93.5v-6"/><text x="46.75" y="-4" text-anchor="middle"><tspan lang="en">20 km</tspan><tspan lang="ne">२० कि.मि.</tspan></text></g>
+</svg>
+        <figcaption class="legend">
+          <span><i class="l-camp"></i><span lang="en">Relief camp or health post</span><span lang="ne">राहत शिविर वा स्वास्थ्य चौकी</span></span>
+          <span><i class="l-center"></i><span lang="en">Place to take goods</span><span lang="ne">सामान बुझाउने ठाउँ</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="numbers" aria-labelledby="numbers-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <h2 id="numbers-title"><span lang="en">Emergency numbers</span><span lang="ne">आपतकालीन नम्बरहरू</span></h2>
+        <p class="lead"><span lang="en">Each number was checked against an official source. Tap one to call.</span><span lang="ne">हरेक नम्बर आधिकारिक स्रोतसँग जाँच गरिएको हो। फोन गर्न नम्बरमा थिच्नुहोस्।</span></p>
+      </header>
+      <div class="num-grid">
+        <a class="num-main on-dark" href="tel:1234">
+          <span class="num-main-n">1234</span>
+          <strong><span lang="en">Disaster hotline, NEOC / DEOC</span><span lang="ne">विपद् हटलाइन, NEOC / DEOC</span></strong>
+          <small><span lang="en">24 hours, nationwide</span><span lang="ne">२४ घण्टा, देशभर</span></small>
+          <span class="call"><svg class="i"><use href="#i-phone"/></svg></span>
+        </a>
+        <ul class="num-list">
+          <li><a href="tel:100"><span class="n">100</span><span class="l"><b><span lang="en">Nepal Police</span><span lang="ne">नेपाल प्रहरी</span></b></span></a></li>
+          <li><a href="tel:102"><span class="n">102</span><span class="l"><b><span lang="en">Ambulance</span><span lang="ne">एम्बुलेन्स</span></b></span></a></li>
+          <li><a href="tel:101"><span class="n">101</span><span class="l"><b><span lang="en">Fire brigade</span><span lang="ne">दमकल</span></b></span></a></li>
+          <li><a href="tel:1112"><span class="n">1112</span><span class="l"><b><span lang="en">Flood control room</span><span lang="ne">बाढी नियन्त्रण कक्ष</span></b><span lang="en">Home Ministry, toll-free</span><span lang="ne">गृह मन्त्रालय, नि:शुल्क</span></span></a></li>
+          <li class="wide"><a href="tel:+97714211208"><span class="n">+977 1 4211208</span><span class="l"><b><span lang="en">Flood control room</span><span lang="ne">बाढी नियन्त्रण कक्ष</span></b><span lang="en">Home Ministry, landline</span><span lang="ne">गृह मन्त्रालय, ल्यान्डलाइन</span></span></a></li>
+          <li class="wide"><a href="tel:+9779744441227"><span class="n">+977 974 444 1227</span><span class="l"><b><span lang="en">Foreign nationals</span><span lang="ne">विदेशी नागरिकका लागि</span></b><span lang="en">Foreign Ministry, 7am to 10pm, WhatsApp</span><span lang="ne">परराष्ट्र मन्त्रालय, बिहान ७ – राति १०, WhatsApp</span></span></a></li>
+          <li><a href="tel:1130"><span class="n">1130</span><span class="l"><b><span lang="en">Nepal Red Cross</span><span lang="ne">नेपाल रेडक्रस</span></b></span></a></li>
+          <li><a href="tel:1098"><span class="n">1098</span><span class="l"><b><span lang="en">Child Helpline</span><span lang="ne">बाल हेल्पलाइन</span></b><span lang="en">CWIN Nepal</span><span lang="ne">CWIN नेपाल</span></span></a></li>
+          <li><a href="tel:1144"><span class="n">1144</span><span class="l"><b><span lang="en">Tourist Police</span><span lang="ne">पर्यटक प्रहरी</span></b></span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec start on-dark" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="start-in">
+        <div>
+          <h2 id="start-title"><span lang="en">Need help, or bringing it?</span><span lang="ne">सहयोग चाहियो, कि सहयोग लिएर आउनुभयो?</span></h2>
+          <p class="lead"><span lang="en">Asking takes a few minutes and no account. Every request you see has been checked by phone.</span><span lang="ne">सहयोग माग्न केही मिनेट लाग्छ, खाता चाहिँदैन। तपाईंले देख्ने हरेक अनुरोध फोनबाट जाँच गरिएको हो।</span></p>
+        </div>
+        <div class="start-actions">
+          <a class="btn btn-light btn-lg" href="get-help.html"><span lang="en">Ask for help</span><span lang="ne">सहयोग माग्नुहोस्</span><svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-light btn-lg" href="give-help.html"><span lang="en">See checked requests</span><span lang="ne">जाँच गरिएका अनुरोध हेर्नुहोस्</span></a>
+        </div>
+      </div>
+      <div class="start-share"><p><span lang="en">Know someone who needs this? Send them the page.</span><span lang="ne">यो कसैलाई काम लाग्छ? उहाँलाई यो पाना पठाउनुहोस्।</span></p><div class="share on-light" data-share="https://verifiednepal.com/" data-share-text="verifiedNepal"></div></div>
+      <p class="start-assist"><span lang="en">Not sure where to look? Ask the assistant about rescue status, relief places or donations, in English or Nepali.</span><span lang="ne">कहाँ हेर्ने थाहा भएन? उद्धार स्थिति, राहत स्थान वा सहयोगबारे नेपाली वा अंग्रेजीमा सहायकलाई सोध्नुहोस्।</span> <button class="btn btn-ghost-light" type="button"><span lang="en">Open the assistant</span><span lang="ne">सहायक खोल्नुहोस्</span></button></p>
+    </div>
+  </section>
+</main>
+
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  // Request slip: every earlier step stays filled in after the next one happens.
+  const slip = document.querySelector(".slip");
+  const stepItems = [...document.querySelectorAll(".steps li")];
+  const stepButtons = [...document.querySelectorAll("[data-step-to]")];
+  let timer = 0;
+  function setStep(n, flash) {
+    for (let i = 1; i <= 5; i++) slip.classList.toggle("s" + i, i <= n);
+    slip.dataset.step = n;
+    stepItems.forEach((li, i) => { li.classList.toggle("is-done", i + 1 < n); li.classList.toggle("is-current", i + 1 === n); });
+    slip.querySelectorAll(".slip-dots button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.stepTo) === n)));
+    if (flash) slip.querySelectorAll(".from-" + n).forEach((row) => { row.classList.remove("just"); void row.offsetWidth; row.classList.add("just"); });
+  }
+  stepButtons.forEach((b) => b.addEventListener("click", () => { clearInterval(timer); setStep(Number(b.dataset.stepTo), true); }));
+  setStep(5, false);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && params.get("still") === null) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      observer.disconnect();
+      let n = 1;
+      setStep(1, false);
+      timer = setInterval(() => { n += 1; setStep(n, true); if (n === 5) clearInterval(timer); }, 1300);
+    }, { threshold: 0.6 }).observe(slip);
+  }
+
+  document.getElementById("code-check").addEventListener("submit", (event) => {
+    event.preventDefault();
+    document.getElementById("follow").scrollIntoView();
+  });
+
+  // On a phone the two satellite images (about 1.4 MB) wait for a tap; mobile data is the common connection.
+  const frame = document.getElementById("compare");
+  const loadImages = () => { frame.querySelectorAll("img[data-src]").forEach((img) => { img.src = img.dataset.src; }); frame.classList.add("is-loaded"); };
+  frame.querySelector(".cmp-load").addEventListener("click", loadImages);
+  if (matchMedia("(min-width: 64rem)").matches || params.get("images") !== null) loadImages();
+  frame.querySelector("input").addEventListener("input", (event) => frame.style.setProperty("--pos", event.target.value + "%"));
+
+  // A list row lights its dot; the selected tab decides which dots are strong.
+  const mapFig = document.getElementById("map-fig");
+  document.addEventListener("vn:tab", (event) => { mapFig.dataset.show = event.detail === "tab-camps" ? "camps" : "centers"; });
+  document.querySelectorAll(".pl-list button[data-dot]").forEach((button) => {
+    const dot = document.getElementById(button.dataset.dot);
+    const on = () => dot.classList.add("is-on");
+    const off = () => dot.classList.remove("is-on");
+    button.addEventListener("mouseenter", on);
+    button.addEventListener("focus", on);
+    button.addEventListener("mouseleave", off);
+    button.addEventListener("blur", off);
+  });
+})();
+</script>
+</body>
+</html>

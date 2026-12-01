@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: drop centre (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+.head-state { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: 1rem; }
+/* The one thing to do here: say what you left. The phone number sits beside it. */
+.drop-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.drop-cta > div { flex: 1 1 18rem; }
+.drop-cta p { margin-top: .625rem; max-width: 46ch; }
+.drop-call { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
+.tel-example { font-family: var(--mono); letter-spacing: .04em; }
+.block + .block { margin-top: clamp(2rem, 4vw, 3rem); }
+.block > .h2 { margin-bottom: 1rem; }
+.table .num { white-space: nowrap; font-weight: 600; }
+.table-note { margin-top: .75rem; }
+/* Activity: what happened on the left, how much on the right. A corrected entry stays visible, struck through. */
+.act > li { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.act .row-meta { margin-top: .125rem; }
+.act .what { color: var(--ink); font-weight: 600; }
+.act .qty { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.act .note { grid-column: 1 / -1; color: var(--muted); max-width: 60ch; }
+.act .is-corrected .row-title span, .act .is-corrected .qty, .act .is-corrected .what { text-decoration: line-through; color: var(--muted); }
+.discrepancy { color: var(--red); font-weight: 600; }
+.kv .tag { color: var(--ink); font-weight: 400; margin: 0 .25rem .25rem 0; }
+.side-report { margin-top: 1.5rem; }
+.code-link { overflow-wrap: anywhere; }
+.chips input, .seg input { margin: 0; }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-mid page-head">
+    <a class="back" href="drop-centers.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="सबै केन्द्रहरूमा फर्कनुहोस्">Back to all centers</span></a>
+    <h1 data-ne="उदाहरण सङ्कलन केन्द्र">Example drop centre</h1>
+    <p class="lead"><span lang="en">Bidur, Ward 4 · Nuwakot · Hours: 10:00 to 17:00</span><span lang="ne">विदुर, वडा ४ · नुवाकोट · समय: बिहान १०:०० – साँझ ५:००</span></p>
+    <p class="head-state">
+      <span class="badge is-ok" data-ne="खुला">Open</span>
+      <span data-ne="उदाहरण संस्था">Example organization</span>
+      <span class="badge is-info" data-ne="प्रमाणित">Verified</span>
+      <span class="tag-example" data-ne="उदाहरण">Example</span>
+    </p>
+  </div>
+
+  <div class="wrap wrap-mid page-body">
+    <div class="panel panel-blue drop-cta">
+      <div>
+        <a class="btn btn-lg" href="#declare"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="मैले यहाँ सामान छोडेँ">I dropped something here</span></a>
+        <p data-ne="तपाईंले के छोड्नुभयो बताउनुहोस् ताकि कर्मचारीले पछि पुष्टि गर्न सकून्। तपाईंले स्थिति जाँच्ने कोड पाउनुहुनेछ।">Tell us what you left so staff can confirm it later. You will get a code to check the status.</p>
+      </div>
+      <p class="drop-call"><span class="muted" data-ne="फोन">Phone</span><span class="tel tel-example"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-98XXXXXXXX</span></p>
+    </div>
+
+    <div class="split">
+      <div>
+        <section class="block" aria-labelledby="stock-title">
+          <h2 class="h2" id="stock-title" data-ne="मौज्दात">Stock on hand</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col" data-ne="श्रेणी">Category</th><th scope="col" class="num" data-ne="परिमाण">Quantity</th></tr></thead>
+              <tbody>
+                <tr><td data-ne="चामल">Rice</td><td class="num" data-ne="२४० केजी">240 kg</td></tr>
+                <tr><td data-ne="दाल">Lentils</td><td class="num" data-ne="६० केजी">60 kg</td></tr>
+                <tr><td data-ne="पिउने पानी">Drinking water</td><td class="num" data-ne="४०० लिटर">400 litres</td></tr>
+                <tr><td data-ne="कम्बल">Blanket</td><td class="num" data-ne="८५ थान">85 pieces</td></tr>
+                <tr><td data-ne="त्रिपाल">Tarpaulin</td><td class="num" data-ne="३० थान">30 pieces</td></tr>
+                <tr><td data-ne="सरसफाइ किट">Hygiene kit</td><td class="num" data-ne="१२ किट">12 kits</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="src table-note" data-ne="तथ्याङ्क संस्थाकै कर्मचारीले प्रविष्ट गरेका हुन्। मौज्दात = प्राप्त − वितरण − पठाइएको।">Figures are logged by the organization's staff. Stock on hand = received − distributed − sent out.</p>
+        </section>
+
+        <section class="block" aria-labelledby="act-title">
+          <h2 class="h2" id="act-title" data-ne="हालको गतिविधि">Recent activity</h2>
+          <ul class="rows act">
+            <li>
+              <div>
+                <h3 class="row-title" data-ne="प्राप्त">Received</h3>
+                <p class="row-meta"><span class="what" data-ne="चामल">Rice</span><span data-ne="२ घण्टा पहिले">2 hours ago</span></p>
+              </div>
+              <span class="qty" data-ne="५० केजी">50 kg</span>
+            </li>
+            <li>
+              <div>
+                <h3 class="row-title" data-ne="वितरण">Distributed</h3>
+                <p class="row-meta"><span class="what" data-ne="कम्बल">Blanket</span><span data-ne="५ घण्टा पहिले">5 hours ago</span></p>
+              </div>
+              <span class="qty" data-ne="२० थान">20 pieces</span>
+              <p class="note" data-ne="गोसाईकुण्ड वडा ४ का परिवारलाई।">To families in Gosaikunda, Ward 4.</p>
+            </li>
+            <li>
+              <div>
+                <h3 class="row-title" data-ne="अर्को केन्द्र मा पठाइयो">Sent to another center</h3>
+                <p class="row-meta"><span class="what" data-ne="त्रिपाल">Tarpaulin</span><span data-ne="हिजो">yesterday</span><span class="badge is-info" data-ne="बाटोमा">In transit</span></p>
+              </div>
+              <span class="qty" data-ne="१० थान">10 pieces</span>
+            </li>
+            <li>
+              <div>
+                <h3 class="row-title" data-ne="अर्को केन्द्र बाट प्राप्त">Received from another center</h3>
+                <p class="row-meta"><span class="what" data-ne="पिउने पानी">Drinking water</span><span data-ne="हिजो">yesterday</span><span class="badge is-ok" data-ne="प्राप्त">Received</span><span class="discrepancy" data-ne="फरक: १० लिटर">Discrepancy: 10 litres</span></p>
+              </div>
+              <span class="qty" data-ne="२०० लिटर">200 litres</span>
+            </li>
+            <li>
+              <div>
+                <h3 class="row-title" data-ne="पहिलेको प्रविष्टिको सच्याइ">Correction of an earlier entry</h3>
+                <p class="row-meta"><span class="what" data-ne="दाल">Lentils</span><span data-ne="२ दिन पहिले">2 days ago</span></p>
+              </div>
+              <span class="qty" data-ne="६० केजी">60 kg</span>
+              <p class="note" data-ne="सच्याइ: ६०० लेखिएको थियो, ६० हुनुपर्ने।">Correction: 600 was typed, it should be 60.</p>
+            </li>
+            <li class="is-corrected">
+              <div>
+                <h3 class="row-title"><span data-ne="प्राप्त">Received</span></h3>
+                <p class="row-meta"><span class="what" data-ne="दाल">Lentils</span><span data-ne="२ दिन पहिले">2 days ago</span><span class="badge is-off" data-ne="सच्याइएको">Corrected</span></p>
+              </div>
+              <span class="qty" data-ne="६०० केजी">600 kg</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="sticky">
+        <dl class="kv">
+          <div><dt data-ne="ठेगाना">Address</dt><dd data-ne="विदुर, वडा ४">Bidur, Ward 4</dd></div>
+          <div><dt data-ne="जिल्ला">District</dt><dd data-ne="नुवाकोट · वडा ४">Nuwakot · Ward 4</dd></div>
+          <div><dt data-ne="समय">Hours</dt><dd data-ne="बिहान १०:०० – साँझ ५:००">10:00 to 17:00</dd></div>
+          <div><dt data-ne="फोन">Phone</dt><dd class="tel-example">+977-98XXXXXXXX</dd></div>
+          <div><dt data-ne="स्वीकार गरिने">Accepts</dt><dd><span class="tag" data-ne="चामल">Rice</span><span class="tag" data-ne="दाल">Lentils</span><span class="tag" data-ne="पिउने पानी">Drinking water</span><span class="tag" data-ne="कम्बल">Blanket</span><span class="tag" data-ne="त्रिपाल">Tarpaulin</span><span class="tag" data-ne="सरसफाइ किट">Hygiene kit</span></dd></div>
+          <div><dt data-ne="संस्था">Organization</dt><dd><span data-ne="उदाहरण संस्था">Example organization</span> <span class="badge is-info" data-ne="प्रमाणित">Verified</span></dd></div>
+        </dl>
+        <p class="side-report"><a class="btn btn-quiet" href="#report"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="समस्या रिपोर्ट गर्नुहोस्">Report a problem</span></a></p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack" id="declare">
+        <h2 class="h3">"I dropped something here" (dialog). A QR code at the centre opens it directly.</h2>
+        <div class="dialog">
+          <h3 class="h2" data-ne="आफ्नो ड्रप घोषणा गर्नुहोस्">Declare your drop</h3>
+          <p style="margin-top:.5rem" class="muted" data-ne="तपाईंले के छोड्नुभयो बताउनुहोस् ताकि कर्मचारीले पछि पुष्टि गर्न सकून्। तपाईंले स्थिति जाँच्ने कोड पाउनुहुनेछ।">Tell us what you left so staff can confirm it later. You will get a code to check the status.</p>
+          <form class="form" style="margin-top:1.25rem">
+            <div class="field">
+              <label for="drop-category" data-ne="श्रेणी *">Category *</label>
+              <select class="input" id="drop-category" required>
+                <option data-ne="श्रेणी छान्नुहोस्">Select category</option>
+                <option selected data-ne="चामल">Rice</option>
+                <option data-ne="दाल">Lentils</option>
+                <option data-ne="पिउने पानी">Drinking water</option>
+                <option data-ne="कम्बल">Blanket</option>
+                <option data-ne="त्रिपाल">Tarpaulin</option>
+                <option data-ne="सरसफाइ किट">Hygiene kit</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="drop-qty" data-ne="परिमाण (केजी) *">Quantity (kg) *</label>
+              <input class="input" id="drop-qty" type="number" inputmode="decimal" min="0.01" step="0.01" value="50" required>
+              <p class="hint" data-ne="संख्या > ०, १० लाखसम्म, बढीमा २ दशमलव">More than 0, up to 1,000,000, with at most 2 decimals</p>
+            </div>
+            <div class="field">
+              <label for="drop-note" data-ne="नोट (वैकल्पिक)">Note (optional)</label>
+              <textarea class="input" id="drop-note" rows="3" maxlength="500" placeholder="Anything to help staff identify the drop (up to 500 characters)" data-ne-placeholder="कर्मचारीलाई ड्रप पहिचान गर्न मद्दत गर्ने कुरा (५०० अक्षरसम्म)"></textarea>
+            </div>
+          </form>
+          <div class="dialog-actions">
+            <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+            <button class="btn" type="button"><span data-ne="ड्रप कोड लिनुहोस्">Get drop code</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+        <p class="err"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="परिमाण ० भन्दा ठूलो र १० लाखसम्म, बढीमा २ दशमलव हुनुपर्छ।">Quantity must be more than 0, at most 1,000,000, with at most 2 decimals.</span></p>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Drop code shown</h2>
+        <div class="dialog stack">
+          <h3 class="h2" data-ne="तपाईंको ड्रप कोड">Your drop code</h3>
+          <div class="codebox">
+            <div><span class="label" data-ne="तपाईंको ड्रप कोड">Your drop code</span><span class="code">DK4-9T2H</span></div>
+            <button class="btn btn-quiet btn-sm" type="button" data-copy="DK4-9T2H"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+          </div>
+          <p data-ne="यो कोड सुरक्षित राख्नुहोस्। कर्मचारीले तपाईंको ड्रप लग गरेपछि पुष्टि गर्नेछन्; कोडले कसले सामान प्राप्त गर्यो भन्ने कहिल्यै देखाउँदैन।">Keep this code. Staff will confirm when they log your drop. The code never shows who received the goods.</p>
+          <p><span data-ne="जुनसुकै बेला स्थिति जाँच्नुहोस्:">Check status anytime:</span> <a class="code-link" href="donation.html">verifiednepal.com/donation/DK4-9T2H</a></p>
+          <div class="dialog-actions"><button class="btn" type="button" data-ne="भयो">Done</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Receiving paused: no drop button</h2>
+        <div class="panel stack">
+          <p class="head-state" style="margin-top:0">
+            <span class="badge is-wait" data-ne="सङ्कलन रोकिएको">Receiving paused</span>
+            <span data-ne="उदाहरण संस्था">Example organization</span>
+            <span class="badge is-info" data-ne="प्रमाणित">Verified</span>
+          </p>
+          <div class="alert is-wait">
+            <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+            <p data-ne="यो केन्द्रले अहिले सामान लिइरहेको छैन। जानुअघि फोन गर्नुहोस्, वा अर्को केन्द्र खोज्नुहोस्।">This centre is not taking goods right now. Call before you travel, or find another centre.</p>
+          </div>
+          <div class="cluster">
+            <span class="tel tel-example"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>+977-98XXXXXXXX</span>
+            <a class="btn btn-quiet" href="drop-centers.html"><span data-ne="सङ्कलन केन्द्र खोज्नुहोस्">Find a drop centre</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <p class="head-state"><span class="badge is-off" data-ne="बन्द">Closed</span><span class="badge is-plain" data-ne="प्रमाणित नभएको संस्था">Unverified organization</span><span class="muted small">The other two labels a centre can carry.</span></p>
+      </div>
+
+      <div class="stack" id="report">
+        <h2 class="h3">Report a problem (form opens in place), then the thanks</h2>
+        <div class="panel">
+          <h3 class="h2" data-ne="यो केन्द्रको समस्या रिपोर्ट गर्नुहोस्">Report a problem with this center</h3>
+          <form class="form" style="margin-top:1.25rem">
+            <div class="field">
+              <label for="flag-reason" data-ne="कारण *">Reason *</label>
+              <select class="input" id="flag-reason" required>
+                <option data-ne="कारण छान्नुहोस्">Select a reason</option>
+                <option data-ne="यो केन्द्र अस्तित्वमा छैन">This center does not exist</option>
+                <option data-ne="केन्द्र बन्द छ र लुकाइनुपर्छ">Center is closed and should be hidden</option>
+                <option data-ne="सामान वा रकमको दुरुपयोग">Misuse of goods or funds</option>
+                <option data-ne="अन्य">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="flag-details" data-ne="विवरण (वैकल्पिक)">Details (optional)</label>
+              <textarea class="input" id="flag-details" rows="4" maxlength="500" placeholder="Add details (up to 500 characters)" data-ne-placeholder="विवरण थप्नुहोस् (५०० अक्षरसम्म)"></textarea>
+            </div>
+            <div class="form-actions">
+              <button class="btn" type="button" data-ne="रिपोर्ट पठाउनुहोस्">Submit report</button>
+              <button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="alert is-ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><p data-ne="धन्यवाद — तपाईंको रिपोर्ट प्राप्त भयो।">Thank you. Your report has been received.</p></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Nothing logged yet</h2>
+        <div class="empty"><strong data-ne="अहिलेसम्म कुनै मौज्दात विवरण छैन।">No stock recorded yet.</strong></div>
+        <div class="empty"><strong data-ne="हाल कुनै गतिविधि छैन।">No recent activity.</strong></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3">Centre not found</h2>
+        <div class="empty">
+          <strong data-ne="केन्द्र भेटिएन">Center not found</strong>
+          <span data-ne="यो सङ्कलन केन्द्र अस्तित्वमा छैन वा हटाइएको छ।">This drop center does not exist or has been removed.</span>
+          <div><a class="btn" href="drop-centers.html" data-ne="सबै केन्द्रहरूमा फर्कनुहोस्">Back to all centers</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+</body>
+</html>

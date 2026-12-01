@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: missing person poster (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* The poster picture, drawn in HTML. It is a square image in the product (1080 x 1080), so every size is in cqw
+   and the whole thing scales as one picture. The same block is in poster-view.html. */
+.poster-frame { container-type: inline-size; max-width: 34rem; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; }
+.poster { --accent: var(--red); display: flex; flex-direction: column; aspect-ratio: 1 / 1; overflow: hidden; background: var(--paper); color: var(--ink); line-height: 1.4; text-align: center; }
+.poster.is-found { --accent: var(--green); }
+.poster-banner { flex: none; display: grid; place-items: center; height: 13.5cqw; background: var(--accent); color: #fff; font-size: 6.8cqw; font-weight: 700; line-height: 1; }
+.poster-name { margin-top: 2.4cqw; padding: 0 6.6cqw; color: var(--accent); font-size: 4.6cqw; font-weight: 700; line-height: 1.25; }
+.poster-since { margin-top: .6cqw; padding: 0 6.6cqw; color: var(--muted); font-size: 2.3cqw; font-weight: 600; }
+.poster-body { display: grid; grid-template-columns: 42fr 58fr; gap: 3.6cqw; margin: 2cqw 6.6cqw 0; padding-top: 2.6cqw; border-top: .4cqw solid var(--accent); text-align: start; }
+.poster-photo.ph { aspect-ratio: auto; min-height: 40cqw; padding: 1cqw; border: .5cqw solid var(--line); border-radius: 2.2cqw; font-size: 2.4cqw; }
+.poster-facts > div { padding-bottom: 1.3cqw; margin-bottom: 1.5cqw; border-bottom: .2cqw solid var(--accent); }
+.poster-facts > div:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.poster-facts .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; }
+.poster-facts .k { display: block; color: var(--muted); font-size: 2.5cqw; font-weight: 600; }
+.poster-facts .v { display: block; font-size: 3.6cqw; font-weight: 700; line-height: 1.3; }
+.poster-story { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 1.8cqw 6.6cqw 0; font-size: 3cqw; text-align: start; }
+.poster-foot { margin-top: auto; }
+.poster-contact { display: grid; place-items: center; min-height: 9cqw; padding: 0 4cqw; background: var(--accent); color: #fff; font-size: 4.2cqw; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.poster-contact.is-url { font-size: 2.5cqw; font-weight: 600; }
+.poster-lines { padding: 1.2cqw 6.6cqw 1.6cqw; color: var(--muted); font-size: 2.3cqw; font-weight: 600; }
+
+/* Builder */
+.preview-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; max-width: 34rem; margin-bottom: .75rem; }
+.preview .actions { display: grid; gap: .625rem; max-width: 34rem; margin-top: 1rem; }
+.preview .panel { max-width: 34rem; margin-top: 1.25rem; }
+.preview .panel p { margin-top: .25rem; }
+.preview .panel .cluster { margin-top: .875rem; }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.pick .btn { position: relative; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.seg small { margin-inline-start: .375rem; font-size: .875rem; font-weight: 400; opacity: .85; }
+.count { float: inline-end; font-size: .875rem; font-weight: 400; color: var(--muted); }
+.chips input { margin: 0; } /* the browser margin on a checkbox shrinks the tap area */
+.jump { margin-bottom: 1.25rem; }
+@media (min-width: 64rem) { .jump { display: none; } }
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap page-head">
+    <a class="back" href="missing.html"><svg class="i"><use href="#i-arrow"/></svg><span data-ne="कोही हराउनुभयो?">Someone is missing</span></a>
+    <h1 data-ne="हराएको व्यक्तिको पोस्टर">Missing person poster</h1>
+    <p class="lead" data-ne="विवरण भर्नुहोस्, टेम्प्लेट छान्नुहोस् र फेसबुक, टिकटक वा ह्वाट्सएपमा सेयर गर्न मिल्ने तस्बिर डाउनलोड गर्नुहोस्। केही पनि अपलोड हुँदैन; तस्बिर तपाईंकै फोनमा बन्छ।">Fill in the details, pick a template and download a picture ready for Facebook, TikTok or WhatsApp. Nothing is uploaded; the picture is made on your phone.</p>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="split">
+      <div>
+        <div class="alert is-info" style="margin-bottom:1.25rem">
+          <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
+          <p><strong data-ne="यो आधिकारिक सरकारी अभिलेख होइन।">This is not an official government record.</strong></p>
+          <p><span lang="en">These posters are made and shared by volunteers and families, and are not verified by any government office.</span><span lang="ne">यी पोस्टरहरू स्वयंसेवक र परिवारले बनाएका र सेयर गरेका हुन्, र कुनै सरकारी कार्यालयले प्रमाणित गरेको होइन।</span> <a href="https://rescue.opmcm.gov.np/person-lost-found?type=lost"><span lang="en">Visit the official OPMCM registration portal</span><span lang="ne">आधिकारिक OPMCM दर्ता पोर्टलमा जानुहोस्</span></a></p>
+        </div>
+        <p class="jump"><a class="btn btn-quiet btn-block" href="#preview"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg><span data-ne="पोस्टर हेर्नुहोस्">See the poster</span></a></p>
+        <p style="margin-bottom:1rem"><span class="tag-example" data-ne="उदाहरण: फारममा भरिएको व्यक्ति वास्तविक होइन">Example: the person filled in below is not real</span></p>
+
+        <form class="form" id="poster-form">
+          <fieldset class="fieldset">
+            <legend data-ne="व्यक्तिको विवरण">Person details</legend>
+
+            <div class="field">
+              <span class="label" id="status-label" data-ne="स्थिति">Status</span>
+              <div class="seg" role="radiogroup" aria-labelledby="status-label">
+                <label><input type="radio" name="status" value="missing" checked><span data-ne="हराइरहेका">Missing</span></label>
+                <label><input type="radio" name="status" value="found"><span data-ne="फेला परे">Found</span></label>
+                <label><input type="radio" name="status" value="safe"><span data-ne="सुरक्षित">Safe</span></label>
+              </div>
+              <p class="hint" data-ne="यसले पोस्टरको हेडलाइन र रङ तय गर्छ।">This sets the headline and colour of the poster.</p>
+            </div>
+
+            <div class="field">
+              <span class="label" data-ne="तस्बिर">Photo</span>
+              <div class="pick">
+                <span class="btn btn-quiet"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span id="photo-pick" data-ne="तस्बिर बदल्नुहोस्">Change photo</span><input id="poster-photo" type="file" accept="image/jpeg,image/png,image/webp" aria-labelledby="photo-pick"></span>
+                <span class="muted small">sita-example.jpg</span>
+              </div>
+              <p class="hint" data-ne="स्पष्ट, हालसालैको अनुहारको तस्बिर। JPEG, PNG वा WebP, ८ MB सम्म।">A clear, recent face photo. JPEG, PNG or WebP up to 8 MB.</p>
+            </div>
+
+            <div class="field">
+              <label for="poster-name" data-ne="पूरा नाम">Full name</label>
+              <input class="input" id="poster-name" value="Sita R." maxlength="60" autocomplete="off">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="poster-nickname"><span lang="en">Nickname</span><span lang="ne">बोलाउने नाम</span> <span class="opt"><span lang="en">(optional)</span><span lang="ne">(ऐच्छिक)</span></span></label>
+                <input class="input" id="poster-nickname" value="Sanu" maxlength="30" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="poster-age"><span lang="en">Age</span><span lang="ne">उमेर</span> <span class="opt"><span lang="en">(optional)</span><span lang="ne">(ऐच्छिक)</span></span></label>
+                <input class="input" id="poster-age" type="number" min="0" max="120" inputmode="numeric" value="34">
+              </div>
+            </div>
+            <div class="field">
+              <label for="poster-gender"><span lang="en">Gender</span><span lang="ne">लिङ्ग</span> <span class="opt"><span lang="en">(optional)</span><span lang="ne">(ऐच्छिक)</span></span></label>
+              <select class="input" id="poster-gender">
+                <option value="" data-ne="भन्न चाहन्न">Prefer not to say</option>
+                <option value="woman" selected data-ne="महिला">Woman</option>
+                <option value="man" data-ne="पुरुष">Man</option>
+                <option value="girl" data-ne="बालिका">Girl</option>
+                <option value="boy" data-ne="बालक">Boy</option>
+                <option value="other" data-ne="अन्य">Other</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="poster-district" data-ne="अन्तिम पटक देखिएको जिल्ला">District last seen</label>
+                <!-- Mock: the product lists all 77 districts. -->
+                <select class="input" id="poster-district">
+                  <option value="" data-ne="जिल्ला छान्नुहोस्">Select a district</option>
+                  <option value="Rasuwa" selected data-ne="रसुवा">Rasuwa</option>
+                  <option value="Nuwakot" data-ne="नुवाकोट">Nuwakot</option>
+                  <option value="Sindhupalchok" data-ne="सिन्धुपाल्चोक">Sindhupalchok</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="poster-place" data-ne="अन्तिम पटक देखिएको ठाउँ">Place last seen</label>
+                <input class="input" id="poster-place" value="Syabrubesi bazaar" data-ne-value="स्याफ्रुबेँसी बजार" maxlength="60">
+                <p class="hint" data-ne="गाउँ, वडा, चिनारी वा सडक।">Village, ward, landmark or road.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="poster-lastSeenAt"><span lang="en">Date and time last seen</span><span lang="ne">अन्तिम पटक देखिएको मिति र समय</span> <span class="opt"><span lang="en">(optional)</span><span lang="ne">(ऐच्छिक)</span></span></label>
+              <input class="input" id="poster-lastSeenAt" type="datetime-local" value="2026-08-26T14:30">
+            </div>
+            <div class="field">
+              <label for="poster-clothing"><span lang="en">Clothing or marks</span><span lang="ne">लुगा वा चिन्ह</span> <span class="opt"><span lang="en">(optional)</span><span lang="ne">(ऐच्छिक)</span></span></label>
+              <input class="input" id="poster-clothing" value="Red jacket, black trousers" data-ne-value="रातो ज्याकेट, कालो पाइन्ट" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="poster-story"><span lang="en">Short message</span><span lang="ne">छोटो सन्देश</span> <span class="opt"><span lang="en">(optional)</span><span lang="ne">(ऐच्छिक)</span></span> <span class="count num"><span lang="en">80/280</span><span lang="ne">६८/२८०</span></span></label>
+              <textarea class="input" id="poster-story" rows="3" maxlength="280" data-ne-value="उहाँ स्याफ्रुबेँसीबाट धुन्चे जाँदै हुनुहुन्थ्यो। बाढीपछि फोन बन्द छ।">She was travelling from Syabrubesi to Dhunche. Her phone is off since the flood.</textarea>
+              <p class="hint" data-ne="२८० अक्षरसम्म। के भयो, वा मानिसहरूलाई के थाहा दिन चाहनुहुन्छ।">Up to 280 characters. What happened, or what you want people to know.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-ne="सम्पर्क">Contact</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="poster-phones" data-ne="सम्पर्क फोन">Contact phone</label>
+                <input class="input num" id="poster-phones" type="tel" inputmode="tel" value="98XXXXXXXX" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="poster-phone2" data-ne="दोस्रो फोन (ऐच्छिक)">Second phone (optional)</label>
+                <input class="input num" id="poster-phone2" type="tel" inputmode="tel">
+              </div>
+            </div>
+            <p class="hint" data-ne="सेभ गरिएको पोस्टरमा तपाईंको फोन पूर्वनिर्धारित रूपमा निजी हुन्छ। मालिकको डाउनलोडमा राख्ने विकल्प छ।">Your phone is private by default on saved posters. You can choose to include it in your owner download.</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-ne="पोस्टर">Poster</legend>
+            <div class="field">
+              <span class="label" id="lang-label" data-ne="पोस्टरको भाषा">Poster language</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lang-label">
+                <label><input type="radio" name="poster-language" value="ne" checked><span>नेपाली</span></label>
+                <label><input type="radio" name="poster-language" value="en"><span>English</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" id="template-label" data-ne="टेम्प्लेट">Template</span>
+              <div class="seg" role="radiogroup" aria-labelledby="template-label">
+                <label><input type="radio" name="template" value="paper" checked><span data-ne="कागज">Paper</span><small data-ne="हल्का रङ">Light tint</small></label>
+                <label><input type="radio" name="template" value="blue"><span data-ne="नीलो">Blue</span><small data-ne="सेतो अक्षर">White type</small></label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" id="size-label" data-ne="आकार">Size</span>
+              <div class="seg" role="radiogroup" aria-labelledby="size-label">
+                <label><input type="radio" name="size" value="feed" checked><span data-ne="वर्ग पोस्ट">Square post</span><small data-ne="फेसबुक · इन्स्टाग्राम">Facebook · Instagram</small></label>
+                <label><input type="radio" name="size" value="story"><span data-ne="स्टोरी">Story</span><small data-ne="टिकटक · ह्वाट्सएप स्टाटस">TikTok · WhatsApp status</small></label>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <section class="preview sticky" id="preview" aria-labelledby="preview-title">
+        <div class="preview-head">
+          <h2 class="h2" id="preview-title" data-ne="पूर्वावलोकन">Preview</h2>
+          <span class="muted small num"><span lang="en">1080 × 1080</span><span lang="ne">१०८० × १०८०</span></span>
+        </div>
+        <div class="poster-frame">
+          <div class="poster" role="img" aria-label="Poster preview">
+            <p class="poster-banner"><span lang="en">MISSING</span><span lang="ne">हराइरहेका</span></p>
+            <p class="poster-name">Sita R. (Sanu)</p>
+            <p class="poster-since"><span lang="en">Missing since the Bhote Koshi flash flood · 26 August 2026 · Rasuwa</span><span lang="ne">भोटेकोशी बाढीदेखि हराइरहेका · १० भदौ २०८३ · रसुवा</span></p>
+            <div class="poster-body">
+              <div class="ph poster-photo"><span lang="en">Photo of the person</span><span lang="ne">व्यक्तिको तस्बिर</span></div>
+              <div class="poster-facts">
+                <div class="two">
+                  <p><span class="k"><span lang="en">Age</span><span lang="ne">उमेर</span></span><span class="v"><span lang="en">34</span><span lang="ne">३४</span></span></p>
+                  <p><span class="k"><span lang="en">Gender</span><span lang="ne">लिङ्ग</span></span><span class="v"><span lang="en">Woman</span><span lang="ne">महिला</span></span></p>
+                </div>
+                <div><span class="k"><span lang="en">Last seen</span><span lang="ne">अन्तिम पटक देखिएको</span></span><span class="v"><span lang="en">Syabrubesi bazaar, Rasuwa · 26 Aug 2026, 14:30</span><span lang="ne">स्याफ्रुबेँसी बजार, रसुवा · १० भदौ २०८३, १४:३०</span></span></div>
+                <div><span class="k"><span lang="en">Marks</span><span lang="ne">चिन्ह</span></span><span class="v"><span lang="en">Red jacket, black trousers</span><span lang="ne">रातो ज्याकेट, कालो पाइन्ट</span></span></div>
+              </div>
+            </div>
+            <p class="poster-story"><span lang="en">She was travelling from Syabrubesi to Dhunche. Her phone is off since the flood.</span><span lang="ne">उहाँ स्याफ्रुबेँसीबाट धुन्चे जाँदै हुनुहुन्थ्यो। बाढीपछि फोन बन्द छ।</span></p>
+            <div class="poster-foot">
+              <p class="poster-contact">98XXXXXXXX</p>
+              <p class="poster-lines"><span lang="en">Police 100 · Disaster hotline 1234</span><span lang="ne">प्रहरी 100 · विपद् हटलाइन 1234</span> · verifiednepal.com</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <label class="sr-only" for="poster-format">Download size</label>
+          <select class="input" id="poster-format">
+            <option data-ne="इन्स्टाग्राम पोस्ट (१०८० × १०८०)">Instagram post (1080×1080)</option>
+            <option data-ne="इन्स्टाग्राम / ह्वाट्सएप स्टोरी (१०८० × १९२०)">Instagram / WhatsApp story (1080×1920)</option>
+            <option data-ne="फेसबुक पोस्ट (१२०० × ६३०)">Facebook post (1200×630)</option>
+            <option data-ne="ट्विटर / X पोस्ट (१२०० × ६७५)">Twitter / X post (1200×675)</option>
+            <option data-ne="प्रिन्टका लागि A4 (२४८० × ३५०८)">A4 for print (2480×3508)</option>
+          </select>
+          <button class="btn btn-lg btn-block" type="button"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-ne="तस्बिर डाउनलोड गर्नुहोस्">Download picture</span></button>
+          <button class="btn btn-quiet btn-lg btn-block" type="button"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-ne="सेयर गर्नुहोस्…">Share…</span></button>
+        </div>
+
+        <div class="panel panel-blue">
+          <h3 class="h3" data-ne="यो पोस्टर सुरक्षित राख्नुहोस्">Keep this poster</h3>
+          <p data-ne="पछि यो पोस्टर फेरि भेट्न र व्यक्ति फेला परेको जनाउन Google बाट साइन इन गर्नुहोस्।">Sign in with Google to find this poster again later and mark the person found.</p>
+          <div class="cluster">
+            <a class="btn" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <button class="btn btn-quiet" type="button" data-ne="अहिले होइन">Not now</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+      <div style="max-width:46rem">
+        <h2 class="h3">Signed in: saved, pending review</h2>
+        <div class="stack" style="margin-top:1rem">
+          <div class="alert is-ok" role="status">
+            <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+            <p><strong data-ne="तपाईंको खातामा सेभ भयो।">Saved to your account.</strong></p>
+            <p data-ne="कसैले पठाएको कुनै पनि कुरा मोडरेटरले स्वीकृत नगरेसम्म सार्वजनिक हुँदैन।">Nothing a person submits is public until a moderator approves it.</p>
+          </div>
+          <ul class="rows">
+            <li class="row-split">
+              <div>
+                <p class="row-title">Sita R.</p>
+                <p class="row-meta" style="margin-top:.375rem"><span data-ne="रसुवा">Rasuwa</span><span class="badge is-bad" data-ne="हराइरहेका">Missing</span><span class="badge is-wait" data-ne="समीक्षा पर्खँदै">Pending review</span><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+              </div>
+              <div class="row-side">
+                <a class="btn btn-quiet btn-sm" href="poster-view.html" data-ne="खोल्नुहोस्">Open</a>
+                <button class="btn btn-quiet btn-sm" type="button" data-ne="फेला परेको जनाउनुहोस्">Mark found</button>
+                <button class="btn btn-quiet btn-sm" type="button" data-ne="मेटाउनुहोस्">Delete</button>
+              </div>
+            </li>
+          </ul>
+          <div class="chips"><label><input type="checkbox" checked><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-ne="तस्बिरमा मेरो फोन राख्नुहोस्">Include my phone on the picture</span></label></div>
+          <p><a class="link" href="me.html"><span data-ne="मेरो पृष्ठ">My page</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
+      </div>
+      <div style="max-width:46rem">
+        <h2 class="h3">After download</h2>
+        <div class="stack" style="margin-top:1rem">
+          <div class="alert is-ok" role="status">
+            <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+            <p data-ne="सेभ भयो। मानिसहरूले खोजिरहेका ठाउँमा सेयर गर्नुहोस्।">Saved. Share it wherever people are looking.</p>
+          </div>
+          <p><button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="नयाँ पोस्टर बनाउनुहोस्">Start a new poster</span></button></p>
+        </div>
+      </div>
+      <div style="max-width:46rem">
+        <h2 class="h3">Fields missing, and the picture cannot be saved</h2>
+        <div class="stack" style="margin-top:1rem">
+          <div class="alert is-bad" role="alert">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p><span lang="en">2 fields need attention</span><span lang="ne">२ फिल्डमा ध्यान दिनुपर्छ</span></p>
+          </div>
+          <div class="field">
+            <label for="err-name" data-ne="पूरा नाम">Full name</label>
+            <input class="input" id="err-name" aria-invalid="true" aria-describedby="err-name-msg">
+            <p class="err" id="err-name-msg"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="व्यक्तिको पूरा नाम लेख्नुहोस्।">Enter the person's full name.</span></p>
+          </div>
+          <div class="field">
+            <label for="err-phone" data-ne="सम्पर्क फोन">Contact phone</label>
+            <input class="input" id="err-phone" type="tel" aria-invalid="true" aria-describedby="err-phone-msg">
+            <p class="err" id="err-phone-msg"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="७–१५ अंकको कम्तीमा एउटा फोन नम्बर लेख्नुहोस्।">Enter at least one phone number with 7–15 digits.</span></p>
+          </div>
+          <div class="alert is-bad" role="alert">
+            <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+            <p data-ne="तपाईंको ब्राउजरले तस्बिर सेभ गर्न सकेन। पूर्वावलोकनको स्क्रिनसट लिनुहोस्।">Your browser cannot save the picture. Take a screenshot of the preview instead.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+// Mock: example values typed into inputs follow the page language, like the rest of the text.
+(() => {
+  const sync = () => document.querySelectorAll("[data-ne-value]").forEach((el) => {
+    if (el.dataset.enValue === undefined) el.dataset.enValue = el.value;
+    el.value = document.documentElement.lang === "ne" ? el.dataset.neValue : el.dataset.enValue;
+  });
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
+</body>
+</html>

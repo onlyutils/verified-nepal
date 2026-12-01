@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: Desk, flags (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Desk: the work surface is paper-coloured, so tables need a white ground. */
+.app-main .table-wrap { background: var(--bg); }
+</style>
+</head>
+<body>
+<div class="app">
+  <a class="skip" href="#main"><span lang="en">Skip to main content</span><span lang="ne">मुख्य सामग्रीमा जानुहोस्</span></a>
+  <header class="app-top">
+    <a class="brand" href="index.html"><img src="../../../public/brand/logo-mark.svg" alt="verifiedNepal" width="32" height="32"><span data-ne="डेस्क">Desk</span></a>
+    <span class="badge is-info" data-ne="क्षेत्र: रसुवा, नुवाकोट">Scope: Rasuwa, Nuwakot</span>
+    <a class="tel" href="tel:1234"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>1234</a>
+    <div class="tools">
+      <button class="tool" type="button" data-lang-toggle aria-label="Switch language"><span lang="en">नेपाली</span><span lang="ne">English</span></button>
+      <button class="tool tool-plain" type="button" data-text-size aria-label="Change text size">Aa</button>
+      <span class="cluster small" style="--gap:.375rem"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Maya T.</span>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav class="app-nav" aria-label="Desk">
+      <span class="group" data-ne="केसहरू">Cases</span>
+      <a href="desk.html"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-ne="क्यु">Queue</span><span class="num small muted" data-ne="४">4</span></a>
+      <a href="desk-flags.html" aria-current="page"><svg class="i" aria-hidden="true"><use href="#i-flag"/></svg><span data-ne="फ्ल्याग">Flags</span><span class="num small muted" data-ne="३">3</span></a>
+      <span class="group" data-ne="कागज र बोर्ड">Paper & boards</span>
+      <a href="desk-boards.html"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-ne="प्रकाशित बोर्ड">Published boards</span></a>
+      <a href="desk-print.html"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg><span data-ne="प्रिन्ट र कागज सिंक">Print and paper sync</span></a>
+      <span class="group" data-ne="प्रकाशन">Publish</span>
+      <a href="desk-review.html"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><span data-ne="समीक्षा">Review</span><span class="num small muted" data-ne="६">6</span></a>
+      <span class="group" data-ne="राहत कार्य">Relief work</span>
+      <a href="desk-orgs.html"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg><span data-ne="संस्थाहरू">Organizations</span><span class="num small muted" data-ne="२">2</span></a>
+      <span class="group" data-ne="प्रशासन">Admin</span>
+      <a href="desk-admin.html"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रशासक">Admin</span></a>
+    </nav>
+    <main class="app-main" id="main">
+      <div class="page-head-row">
+        <div>
+          <h1 data-ne="फ्ल्याग">Flags</h1>
+          <p class="muted" data-ne="ध्यान दिनुपर्ने रिपोर्टहरू जाँच्नुहोस्। कारबाही क्यु वा प्रकाशित बोर्डबाट गर्नुहोस्।">Review reports that need attention. Take action from Queue or Published boards.</p>
+        </div>
+        <div class="page-actions"><button class="btn btn-quiet btn-sm" type="button" data-ne="ताजा गर्नुहोस्">Refresh</button></div>
+      </div>
+
+      <section class="stack" aria-labelledby="flagged-needs">
+        <div class="cluster"><h2 class="h3" id="flagged-needs" data-ne="फ्ल्याग गरिएका आवश्यकताहरू">Flagged needs</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+        <div class="table-wrap">
+          <table class="table table-stack">
+            <thead><tr><th data-ne="कारण">Reason</th><th data-ne="विवरण">Item</th><th data-ne="जिल्ला / वडा">District / ward</th><th data-ne="सिर्जना मिति">Created</th><th data-ne="कारबाही">Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong data-ne="पहिले नै सहयोग प्राप्त">Already received aid</strong><br><span data-ne="शनिबार राहतको गाडीले यो परिवारलाई कम्बल र चामल दिइसकेको छ।">A relief truck gave this household blankets and rice on Saturday.</span></td>
+                <td style="white-space:nowrap"><strong>Sita R.</strong> <span class="badge is-bad" data-ne="२ फ्ल्याग">2 flags</span><br><span class="code small muted">a3f81c2e</span></td>
+                <td style="white-space:nowrap" data-ne="रसुवा · वडा ४">Rasuwa · Ward 4</td>
+                <td style="white-space:nowrap" data-ne="२ घण्टा पहिले">2 hours ago</td>
+                <td><div class="cluster" style="--gap:.5rem"><button class="btn btn-quiet btn-sm" type="button" data-ne="समाधान गर्नुहोस्">Resolve</button><a class="btn btn-quiet btn-sm" href="desk-boards.html" data-ne="बोर्डमा खोल्नुहोस्">Open in Boards</a><button class="btn btn-quiet btn-sm" type="button" data-ne="अभिलेख गर्नुहोस्">Archive</button></div></td>
+              </tr>
+              <tr>
+                <td><strong data-ne="वास्तविक आवश्यकता होइन">Not a real need</strong><br><span data-ne="यो नामको परिवार यस वडामा बस्दैन।">No family with this name lives in this ward.</span></td>
+                <td style="white-space:nowrap"><strong>Sita R.</strong> <span class="badge is-bad" data-ne="२ फ्ल्याग">2 flags</span><br><span class="code small muted">a3f81c2e</span></td>
+                <td style="white-space:nowrap" data-ne="रसुवा · वडा ४">Rasuwa · Ward 4</td>
+                <td style="white-space:nowrap" data-ne="५ घण्टा पहिले">5 hours ago</td>
+                <td><div class="cluster" style="--gap:.5rem"><button class="btn btn-quiet btn-sm" type="button" data-ne="समाधान गर्नुहोस्">Resolve</button><a class="btn btn-quiet btn-sm" href="desk-boards.html" data-ne="बोर्डमा खोल्नुहोस्">Open in Boards</a><button class="btn btn-quiet btn-sm" type="button" data-ne="अभिलेख गर्नुहोस्">Archive</button></div></td>
+              </tr>
+              <tr>
+                <td><strong data-ne="अन्य">Other</strong><br><span data-ne="विवरणमा छिमेकीको पसलको नाम लेखिएको छ।">The description names a neighbour's shop.</span></td>
+                <td style="white-space:nowrap"><strong>Dawa L.</strong> <span class="badge is-bad" data-ne="१ फ्ल्याग">1 flag</span><br><span class="code small muted">5d20b7e9</span></td>
+                <td style="white-space:nowrap" data-ne="रसुवा · वडा २">Rasuwa · Ward 2</td>
+                <td style="white-space:nowrap" data-ne="हिजो">yesterday</td>
+                <td><div class="cluster" style="--gap:.5rem"><button class="btn btn-quiet btn-sm" type="button" data-ne="समाधान गर्नुहोस्">Resolve</button><a class="btn btn-quiet btn-sm" href="desk-boards.html" data-ne="बोर्डमा खोल्नुहोस्">Open in Boards</a><button class="btn btn-quiet btn-sm" type="button" data-ne="अभिलेख गर्नुहोस्">Archive</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="stack" aria-labelledby="flagged-centers">
+        <div class="cluster"><h2 class="h3" id="flagged-centers" data-ne="फ्ल्याग गरिएका केन्द्रहरू">Flagged centers</h2><span class="tag-example" data-ne="उदाहरण">Example</span></div>
+        <div class="table-wrap">
+          <table class="table table-stack">
+            <thead><tr><th data-ne="कारण">Reason</th><th data-ne="विवरण">Item</th><th data-ne="जिल्ला">District</th><th data-ne="सिर्जना मिति">Created</th><th data-ne="कारबाही">Actions</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong data-ne="केन्द्र बन्द छ र लुकाइनुपर्छ">Center is closed and should be hidden</strong><br><span data-ne="एक हप्तादेखि ढोकामा ताला लागेको छ।">The gate has been locked for a week.</span></td>
+                <td><strong data-ne="उदाहरण सङ्कलन केन्द्र">Example collection centre</strong> <span class="badge is-bad" data-ne="१ फ्ल्याग">1 flag</span><br><span class="muted" data-ne="उदाहरण युवा क्लब">Example youth club</span></td>
+                <td style="white-space:nowrap" data-ne="नुवाकोट">Nuwakot</td>
+                <td style="white-space:nowrap" data-ne="३ दिन पहिले">3 days ago</td>
+                <td><div class="cluster" style="--gap:.5rem"><button class="btn btn-quiet btn-sm" type="button" data-ne="समाधान गर्नुहोस्">Resolve</button><a class="btn btn-quiet btn-sm" href="drop-center.html"><svg class="i" aria-hidden="true"><use href="#i-out"/></svg><span data-ne="सार्वजनिक पृष्ठ हेर्नुहोस्">View public page</span></a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note" data-ne="नमुना: यस पृष्ठका अन्य अवस्था">Mock: other states of this page</span></p>
+      <div class="stack">
+        <h2 class="h3" data-ne="कारणसहित रिपोर्ट समाधान">Resolve a report, with the reason</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="कारबाही पुष्टि गर्नुहोस्">Confirm action</h3>
+          <p class="muted"><span lang="en">Resolve this flag? It will be removed from the active flags list.</span><span lang="ne">यो फ्ल्याग समाधान गर्ने? यो सक्रिय फ्ल्याग सूचीबाट हट्नेछ।</span></p>
+          <div class="stack">
+            <div class="field"><label for="resolve-reason" data-ne="कारण *">Reason *</label><textarea class="input" id="resolve-reason" rows="3" required></textarea></div>
+            <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          </div>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn" type="button" data-ne="समाधान गर्नुहोस्">Resolve</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="फ्ल्याग गरिएको आवश्यकता बोर्डबाट हटाउने">Take a flagged need off the boards</h2>
+        <div class="dialog stack" style="--gap:.75rem">
+          <h3 class="h3" data-ne="यो आवश्यकता अभिलेख गर्ने?">Archive this need?</h3>
+          <p class="muted"><span lang="en">Archive Sita R. — this hides it from the boards.</span><span lang="ne">Sita R. लाई अभिलेख गर्नुहोस् — यो बोर्डबाट हट्नेछ।</span></p>
+          <p class="hint" data-ne="यो कारबाही अभिलेख गरिनेछ।">This will be audited.</p>
+          <div class="dialog-actions"><button class="btn btn-quiet" type="button" data-ne="रद्द गर्नुहोस्">Cancel</button><button class="btn btn-danger" type="button" data-ne="अभिलेख गर्नुहोस्">Archive</button></div>
+        </div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="फ्ल्याग गरिएको आवश्यकता छैन">No flagged needs</h2>
+        <div class="empty"><strong data-ne="कुनै फ्ल्याग गरिएको आवश्यकता छैन।">No flagged needs.</strong></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="फ्ल्याग गरिएको केन्द्र छैन">No flagged centres</h2>
+        <div class="empty"><strong data-ne="कुनै झण्डा लगाइएका केन्द्र छैनन्।">No flagged centers.</strong></div>
+      </div>
+
+      <div class="stack">
+        <h2 class="h3" data-ne="सूची लोड भएन">The list did not load</h2>
+        <div class="alert is-bad"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><p data-ne="फ्ल्याग लोड हुन सकेन।">Could not load flags.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="vn.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>verifiedNepal: get help (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vn.css">
+<style>
+/* Page-level styles: not in vn.css. Listed in the hand-off report. */
+/* Space between the main blocks of the page. Not .stack: a nested .stack that names its own --gap would use it for its own top margin. */
+.blocks > * + * { margin-top: 3.5rem; }
+.seg label { gap: .5rem; }
+/* Radio and checkbox inputs carry a default margin that shrinks the hit area inside a chip. */
+.chips input { margin: 0; }
+.alert .btn { grid-column: 2; justify-self: start; margin-top: .375rem; }
+/* A block that opens inside a fieldset (new incident, kit households): a rule, not a second box. */
+.sub { padding-top: 1.125rem; border-top: 1px solid var(--line); }
+.file-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin-top: .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.verify { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .375rem .875rem; border: 1px dashed var(--faint); border-radius: var(--r); color: var(--muted); font-size: .9375rem; }
+.code-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.code-row .input { flex: 1 1 11rem; width: auto; }
+/* Delivery timeline: Taken, Declared, Received, Handed over. A tick and a time when done, a hollow dot and a word when not. */
+.track { display: grid; gap: .625rem; }
+.track li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem; }
+.track .dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--faint); border-radius: 50%; background: var(--bg); }
+.track .dot .i { width: 1rem; height: 1rem; stroke-width: 2.5; }
+.track .is-done .dot { background: var(--green-soft); border-color: var(--green-soft); color: var(--green); }
+.track b { display: block; font-weight: 600; }
+.track time, .track small { display: block; font-size: .875rem; color: var(--muted); }
+.track li:not(.is-done) b { font-weight: 400; color: var(--muted); }
+@media (min-width: 40rem) {
+  .track { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+  .track li { grid-template-columns: 1fr; align-content: start; gap: .375rem; padding-top: .75rem; padding-right: .75rem; border-top: 2px solid var(--line); }
+  .track .is-done { border-top-color: var(--green); }
+}
+</style>
+</head>
+<body>
+<div data-vn="top"></div>
+<main id="main">
+  <div class="wrap wrap-narrow page-head">
+    <a class="back" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span data-ne="गृहपृष्ठ">Home</span></a>
+    <h1 data-ne="सहयोग माग्नुहोस्">Get help</h1>
+    <p class="lead" data-ne="तपाईं वा तपाईंले चिनेको कसैलाई बाढीपछिको सहयोग चाहिएमा यो फारम भर्नुहोस्। खाता चाहिँदैन। प्रकाशन अघि सम्पादकले जाँच गर्नेछ।">If you or someone you know needs help after the flood, fill this form. No account needed. A moderator will review before anything appears publicly.</p>
+    <a class="link" href="#status"><span lang="en">Have a code? Check status</span><span lang="ne">सन्दर्भ कोड छ? स्थिति हेर्नुहोस्</span><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </div>
+
+  <div class="wrap wrap-narrow page-body">
+    <div class="blocks">
+      <div class="stack" style="--gap:1.5rem">
+        <div class="alert is-info" role="status">
+          <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+          <p><span lang="en">Draft restored from 1 December 2026, 19:05</span><span lang="ne">१५ मंसिर २०८३, १९:०५ बाट मस्यौदा फिर्ता ल्याइयो</span> <span class="tag-example" data-ne="उदाहरण">Example</span></p>
+          <button class="btn btn-quiet btn-sm" type="button" data-ne="मस्यौदा हटाउनुहोस्">Discard draft</button>
+        </div>
+
+        <form class="form" id="need-form" novalidate>
+          <fieldset class="fieldset">
+            <legend data-ne="सहयोग चाहिने व्यक्तिबारे">About the person who needs help</legend>
+            <div class="field">
+              <span class="label" id="whom-label" data-ne="यो कसका लागि हो?">Who is this for?</span>
+              <div class="seg" role="radiogroup" aria-labelledby="whom-label">
+                <label><input type="radio" name="whom" value="self" checked><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="मेरो लागि">Myself</span></label>
+                <label><input type="radio" name="whom" value="other"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span data-ne="अरू कसैका लागि">Someone else</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="beneficiaryName" data-ne="सहयोग चाहिएको व्यक्तिको पूरा नाम *">Full name of person needing help *</label>
+              <input class="input" id="beneficiaryName" name="beneficiaryName" autocomplete="name" value="Sita R.">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="beneficiaryPhone" data-whom="self" data-ne="फोन *">Phone *</label>
+                <label for="beneficiaryPhone" data-whom="other" data-ne="फोन (वैकल्पिक, सम्पादक सम्पर्कका लागि)" hidden>Phone (optional, for moderator contact)</label>
+                <input class="input" id="beneficiaryPhone" name="beneficiaryPhone" type="tel" inputmode="tel" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="beneficiaryEmail" data-ne="इमेल (वैकल्पिक, सम्पादक सम्पर्कका लागि)">Email (optional, for moderator contact)</label>
+                <input class="input" id="beneficiaryEmail" name="beneficiaryEmail" type="email" autocomplete="email">
+              </div>
+            </div>
+            <p class="hint" data-ne="* चिन्ह भएका फिल्ड आवश्यक छन्।">Fields marked * are required.</p>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-ne="कहाँ">Where</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="district" data-ne="जिल्ला *">District *</label>
+                <select class="input" id="district" name="district">
+                  <option value="" data-ne="जिल्ला छान्नुहोस्">Select district</option>
+                  <option data-ne="काठमाडौँ">Kathmandu</option>
+                  <option data-ne="चितवन">Chitwan</option>
+                  <option data-ne="धादिङ">Dhading</option>
+                  <option data-ne="नुवाकोट">Nuwakot</option>
+                  <option selected data-ne="रसुवा">Rasuwa</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="municipality" data-ne="नगरपालिका / गाउँपालिका *">Municipality / Palika *</label>
+                <select class="input" id="municipality" name="municipality">
+                  <option value="" data-ne="आफ्नो पालिका छान्नुहोस्">Select your palika</option>
+                  <option data-ne="आमाछोदिङमो (गाउँपालिका)">Aamachhodingmo (Rural Municipality)</option>
+                  <option selected data-ne="गोसाईकुण्ड (गाउँपालिका)">Gosaikunda (Rural Municipality)</option>
+                  <option data-ne="कालिका (गाउँपालिका)">Kalika (Rural Municipality)</option>
+                  <option data-ne="नौकुण्ड (गाउँपालिका)">Naukunda (Rural Municipality)</option>
+                  <option data-ne="उत्तरगया (गाउँपालिका)">Uttargaya (Rural Municipality)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ward" data-ne="वडा नम्बर *">Ward number *</label>
+                <input class="input" id="ward" name="ward" type="number" inputmode="numeric" min="1" max="6" value="4">
+              </div>
+              <div class="field">
+                <label for="incident" data-ne="आपतकाल वा विपद्">Emergency or incident</label>
+                <select class="input" id="incident" name="incident">
+                  <option value="" data-ne="कुनै विशेष घटनासँग सम्बन्धित छैन">Not tied to a specific event</option>
+                  <option value="trishuli" selected data-ne="त्रिशूली आकस्मिक बाढी">Trishuli flash flood</option>
+                  <option value="new" data-ne="मेरो आपतकाल सूचीमा छैन">My emergency isn't listed</option>
+                </select>
+              </div>
+            </div>
+            <div class="sub stack" style="--gap:1rem" id="new-incident" hidden>
+              <h2 class="h3" data-ne="स्थानीय विपद् रिपोर्ट गर्नुहोस्">Report a local incident</h2>
+              <p class="hint"><span lang="en">Sign in to report a local incident. Add at least one photo when reporting a new incident.</span><span lang="ne">स्थानीय विपद् रिपोर्ट गर्न साइन इन गर्नुहोस्। नयाँ विपद् रिपोर्ट गर्दा कम्तीमा एउटा तस्बिर थप्नुहोस्।</span></p>
+              <div class="field-row">
+                <div class="field">
+                  <label for="new-incident-name" data-ne="विपद्को नाम *">Incident name *</label>
+                  <input class="input" id="new-incident-name" maxlength="150">
+                </div>
+                <div class="field">
+                  <label for="new-incident-kind" data-ne="आपतकालको प्रकार *">Type of emergency *</label>
+                  <input class="input" id="new-incident-kind" maxlength="50">
+                </div>
+              </div>
+              <div class="field">
+                <label for="new-incident-district" data-ne="विपद् भएको जिल्ला *">Incident district *</label>
+                <select class="input" id="new-incident-district">
+                  <option value="" data-ne="जिल्ला छान्नुहोस्">Select district</option>
+                  <option data-ne="काठमाडौँ">Kathmandu</option>
+                  <option data-ne="चितवन">Chitwan</option>
+                  <option data-ne="धादिङ">Dhading</option>
+                  <option data-ne="नुवाकोट">Nuwakot</option>
+                  <option selected data-ne="रसुवा">Rasuwa</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="new-incident-description" data-ne="विपद्को विवरण *">Describe the incident *</label>
+                <textarea class="input" id="new-incident-description" rows="4"></textarea>
+                <p class="hint" data-ne="के भयो र कहाँ सहयोग चाहिन्छ बताउनुहोस्।">Tell us what happened and where help is needed.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend data-ne="के चाहिन्छ">What is needed</legend>
+            <div class="field">
+              <span class="label" id="category-label" data-ne="के चाहिएको हो *">What is needed *</span>
+              <div class="chips" role="radiogroup" aria-labelledby="category-label">
+                <label><input type="radio" name="category" value="goods" checked><span data-ne="सामग्री">Goods</span></label>
+                <label><input type="radio" name="category" value="shelter"><span data-ne="आवास">Shelter</span></label>
+                <label><input type="radio" name="category" value="transport"><span data-ne="यातायात">Transport</span></label>
+                <label><input type="radio" name="category" value="medical"><span data-ne="स्वास्थ्य">Medical</span></label>
+                <label><input type="radio" name="category" value="skilled-labor"><span data-ne="दक्ष श्रम">Skilled labor</span></label>
+                <label><input type="radio" name="category" value="funds-guidance"><span data-ne="रकम / मार्गदर्शन">Funds guidance</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="description" data-ne="के चाहिएको हो — विवरण *">Describe what is needed *</label>
+              <textarea class="input" id="description" name="description" rows="5" data-ne="५ जनाका लागि कम्बल र चामल।">Blankets and rice for 5 people.</textarea>
+              <p class="hint" data-ne="प्रष्ट लेख्नुहोस् — के, कति, कहाँ पुर्‍याउने। नागरिकता नम्बर नराख्नुहोस्।">Be specific — what, how much, where to deliver. No need to share citizenship numbers.</p>
+            </div>
+            <div class="sub stack" style="--gap:1rem" data-whom="other" hidden>
+              <div class="field-row">
+                <div class="field">
+                  <label for="kit" data-ne="मानक किट (वैकल्पिक)">Standard kit (optional)</label>
+                  <select class="input" id="kit" name="kit">
+                    <option value="" data-ne="मानक किट छान्नुहोस्">Select a standard kit</option>
+                    <option value="family-kit" selected data-ne="पारिवारिक किट">Family kit</option>
+                    <option value="hygiene-parcel" data-ne="सरसफाइ पार्सल">Hygiene parcel</option>
+                    <option value="kitchen-set" data-ne="भान्साको सेट">Kitchen set</option>
+                    <option value="tarpaulin-4x6" data-ne="त्रिपाल ४x६ मिटर">Tarpaulin 4x6 m</option>
+                    <option value="water-day" data-ne="एक दिनको पानी">Water for one day</option>
+                    <option value="shelter-toolkit" data-ne="आश्रय औजार किट">Shelter toolkit</option>
+                  </select>
+                </div>
+                <div class="field" id="kit-households-field">
+                  <label for="kit-households" data-ne="घरधुरी">Households</label>
+                  <input class="input" id="kit-households" name="kitHouseholds" type="number" inputmode="numeric" min="1" max="100000" value="5">
+                </div>
+              </div>
+              <p class="hint" data-ne="मानक राहत प्याकेज र यसले समेट्ने घरधुरीको संख्या छान्नुहोस्।">Choose a standard relief package and how many households it should cover.</p>
+            </div>
+            <div class="field">
+              <span class="label" data-ne="सहायक फोटो वा भिडियो (वैकल्पिक)">Supporting photos or videos (optional)</span>
+              <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-image"/></svg><span data-ne="फोटो वा भिडियो थप्नुहोस्">Add a photo or video</span></button>
+              <p class="file-row"><span>IMG_2041.jpg</span><button class="btn btn-quiet btn-sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg><span data-ne="हटाउनुहोस्">Remove</span></button></p>
+              <p class="hint" data-ne="वैकल्पिक — फोन नगरी तपाईंको अनुरोध जाँच्न मोडरेटरलाई यसले धेरै सजिलो बनाउँछ। बढीमा ४ वटा फाइल राख्न सक्नुहुन्छ।">Optional — makes it much easier for moderators to verify your request without a phone call. Attach up to 4 files.</p>
+            </div>
+            <p><label class="check"><input type="checkbox" name="assignOnly"><span data-ne="मलाई कसले सहयोग गर्ने भनेर मोडरेटरले मात्र छानून्">Only a moderator should choose who helps me</span></label></p>
+          </fieldset>
+
+          <fieldset class="fieldset" data-whom="other" hidden>
+            <legend data-ne="सम्पर्क र सहमति">Contact &amp; consent</legend>
+            <p data-ne="तपाईंको विवरण (दर्ता गर्ने व्यक्ति)">Your details (the person registering)</p>
+            <div class="field-row">
+              <div class="field">
+                <label for="registrantName" data-ne="तपाईंको नाम *">Your name *</label>
+                <input class="input" id="registrantName" name="registrantName" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="registrantPhone" data-ne="तपाईंको फोन *">Your phone *</label>
+                <input class="input" id="registrantPhone" name="registrantPhone" type="tel" inputmode="tel" autocomplete="tel">
+              </div>
+            </div>
+            <div class="field">
+              <label for="registrantEmail" data-ne="तपाईंको इमेल (वैकल्पिक)">Your email (optional)</label>
+              <input class="input" id="registrantEmail" name="registrantEmail" type="email" autocomplete="email">
+            </div>
+            <div>
+              <p><label class="check"><input type="checkbox" name="consent"><span data-ne="उनीहरूको विवरण सहयोगका लागि साझा गर्न मेरो सहमति छ *">I have their consent to share these details for help *</span></label></p>
+              <p class="hint" data-ne="सहमति भएमा मात्र अरूका लागि दर्ता गर्नुहोस्। विवरण सम्पादकले सङ्क्षिप्त नाममा प्रकाशित नगरेसम्म गोप्य रहन्छ।">Only register someone else if they have agreed. Their details stay private until a moderator publishes a masked listing.</p>
+            </div>
+          </fieldset>
+
+          <div class="stack" style="--gap:1rem">
+            <p data-whom="self"><span class="verify"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-ne="प्रमाणीकरण आवश्यक छ">Verification required</span></span></p>
+            <button class="btn btn-lg btn-block" type="submit"><span data-ne="बुझाउनुहोस्">Submit need</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="hint"><span lang="en">You get a code at once. If approved, only a masked name, district, ward and need appear publicly.</span><span lang="ne">तपाईंले तुरुन्तै एउटा कोड पाउनुहुन्छ। स्वीकृत भएपछि मास्क गरिएको नाम, जिल्ला, वडा र आवश्यकता मात्र सार्वजनिक हुन्छ।</span></p>
+          </div>
+        </form>
+      </div>
+
+      <section class="panel panel-blue stack" style="--gap:1rem" id="status" aria-labelledby="status-title">
+        <h2 class="h2" id="status-title" data-ne="स्थिति हेर्नुहोस्">Check status</h2>
+        <p data-ne="स्थिति र म्याद हेर्न सन्दर्भ कोड राख्नुहोस्।">Enter your reference code to see status and expiry.</p>
+        <form class="code-row">
+          <label class="sr-only" for="status-code" data-ne="सन्दर्भ कोड">Reference code</label>
+          <input class="input input-code" id="status-code" name="code" autocomplete="off" spellcheck="false" placeholder="RK7-4M2Q" maxlength="14">
+          <button class="btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="हेर्नुहोस्">Check</span></button>
+        </form>
+      </section>
+
+      <section class="stack" style="--gap:1rem" aria-labelledby="prio-title">
+        <h2 class="h2" id="prio-title" data-ne="सहयोग कसरी प्राथमिकीकरण गरिन्छ">How aid is prioritised</h2>
+        <p data-ne="सम्पादकहरूले सबै वडामा उही मापदण्डमा प्रकाशित आवश्यकतालाई प्राथमिकता दिन्छन्:">Moderators prioritise published needs using the same criteria across all wards:</p>
+        <ul class="rows">
+          <li><p class="row-title" data-ne="क्षतिको गम्भीरता">Damage severity</p><p class="row-text" data-ne="सबैभन्दा प्रभावित घर र पहुँच पहिले">Homes and access most affected first</p></li>
+          <li><p class="row-title" data-ne="जोखिमयुक्त सदस्य">Vulnerable members</p><p class="row-text" data-ne="जेष्ठ, बालबालिका, गर्भवती, अपाङ्गता, वा महिला नेतृत्वको घरपरिवार">Elderly, children, pregnant, disabled, or woman-headed households</p></li>
+          <li><p class="row-title" data-ne="पहिल्यै सहयोग नपाएको">No prior aid received</p><p class="row-text" data-ne="यस आवश्यकताका लागि अझै सहयोग नपाएका घरपरिवारलाई पहिले सेवा">Households that have not yet received aid for this need are served first</p></li>
+        </ul>
+        <p class="src" data-ne="यी मापदण्ड प्रकाशित छन् ताकि हरेक बाँडफाँडको कारण बताउन सकियोस्। सम्पादकले प्रत्येक आवश्यकता व्यक्तिगत रूपमा प्रमाणित गर्छन्।">These criteria are published so every allocation can be explained. Moderators still verify each need in person.</p>
+      </section>
+    </div>
+  </div>
+
+  <section class="mock-states">
+    <div class="wrap wrap-narrow">
+      <p><span class="mock-note">Mock: other states of this page</span></p>
+
+      <div class="stack" style="--gap:1rem">
+        <h2 class="h3">Validation: errors on two fields</h2>
+        <fieldset class="fieldset">
+          <legend data-ne="सहयोग चाहिने व्यक्तिबारे">About the person who needs help</legend>
+          <div class="field">
+            <label for="v-name" data-ne="सहयोग चाहिएको व्यक्तिको पूरा नाम *">Full name of person needing help *</label>
+            <input class="input" id="v-name" aria-invalid="true" aria-describedby="v-name-error">
+            <p class="err" id="v-name-error"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="सहयोग चाहिएको व्यक्तिको पूरा नाम लेख्नुहोस्।">Enter the full name of the person needing help.</span></p>
+          </div>
+          <div class="field">
+            <label for="v-phone" data-ne="फोन *">Phone *</label>
+            <input class="input" id="v-phone" type="tel" inputmode="tel" value="98412" aria-invalid="true" aria-describedby="v-phone-error">
+            <p class="err" id="v-phone-error"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="फोन ७–१५ अङ्कको हुनुपर्छ (सुरुमा +, खाली ठाउँ र ड्यास राख्न मिल्छ)।">Phone must be 7–15 digits (a leading +, spaces and dashes are allowed).</span></p>
+          </div>
+        </fieldset>
+        <div class="alert is-bad" role="alert">
+          <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+          <p><strong data-ne="२ वटा फिल्ड सच्याउनुपर्छ">2 fields need attention</strong></p>
+        </div>
+        <button class="btn btn-lg btn-block" type="button"><span data-ne="बुझाउनुहोस्">Submit need</span><svg class="i i-go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+
+      <div class="stack" style="--gap:1.5rem">
+        <h2 class="h3">After sending: the reference code</h2>
+        <div class="alert is-ok" role="status">
+          <svg class="i" aria-hidden="true"><use href="#i-check"/></svg>
+          <p><strong data-ne="अनुरोध प्राप्त भयो">Request received</strong></p>
+        </div>
+        <div>
+          <div class="codebox">
+            <p><span class="label" data-ne="तपाईंको सन्दर्भ कोड — सुरक्षित राख्नुहोस्">Your reference code — keep it safe</span><span class="code">RK7-4M2Q</span></p>
+            <button class="btn" type="button" data-copy="RK7-4M2Q"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+          </div>
+          <p class="hint" data-ne="यो कोड नै तपाईंको एक मात्र प्रमाण हो। बचत गर्नुहोस्, स्क्रिनसट लिनुहोस् वा लेख्नुहोस्। ठूलो अक्षरमा पढ्न सजिलो छ।">This code is your only credential. Save it, screenshot it, or write it down. Read it aloud to check your request.</p>
+        </div>
+        <div>
+          <h3 class="h2" data-ne="अब के हुन्छ">What happens next</h3>
+          <ol class="guide" style="margin-top:1rem">
+            <li><div data-ne="सम्पादकले सामान्यतया एक दिनभित्र अनुरोध जाँच गर्छन्।">A moderator reviews the request, usually within a day.</div></li>
+            <li><div data-ne="स्वीकृत भएपछि मास्क गरिएको नाम, जिल्ला, वडा र आवश्यकता मात्र सार्वजनिक हुन्छ।">If approved, only a masked name, district, ward and need appear publicly.</div></li>
+            <li><div data-ne="सहयोगीको सम्पर्क सम्पादकमार्फत मिलान भएपछि मात्र साझा हुन्छ।">A helper’s contact is shared only through a moderator match.</div></li>
+          </ol>
+        </div>
+        <div class="form-actions">
+          <a class="btn" href="#status"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="स्थिति हेर्नुहोस्">Check status</span></a>
+          <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="अर्को व्यक्ति दर्ता गर्नुहोस्">Register another person</span></button>
+          <a class="btn btn-quiet" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span data-ne="गृहपृष्ठमा फर्कनुहोस्">Back to home</span></a>
+        </div>
+        <div class="panel panel-blue stack" style="--gap:1rem">
+          <p><strong data-ne="यो अनुरोध ट्र्याक गर्नुहोस्">Keep track of this request</strong></p>
+          <p data-ne="कोड बिना नै पछि यो अनुरोधको स्थिति हेर्न Google बाट साइन इन गर्नुहोस्।">Sign in with Google to see this request's status later without the code.</p>
+          <p class="small muted" data-ne="तपाईंको अनुरोध गुमनाम नै रहन्छ। साइन इनले तपाईंलाई यो फेरि भेट्न मात्र मद्दत गर्छ।">Your request stays anonymous. Sign-in only lets you find it again.</p>
+          <div class="form-actions">
+            <a class="btn" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <button class="btn btn-quiet" type="button" data-ne="अहिले होइन">Not now</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">After sending while offline (signed in): saved to the outbox</h2>
+        <div class="alert is-wait" role="status">
+          <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+          <p><strong data-ne="आउटबक्समा सुरक्षित भयो">Saved to outbox</strong></p>
+          <p data-ne="तपाईंको साइन इन गरिएको अनुरोध यस उपकरणमा सुरक्षित भयो र इन्टरनेट फर्किएपछि सिङ्क हुनेछ।">Your signed-in request is saved on this device and will sync when the connection returns.</p>
+        </div>
+        <div class="codebox">
+          <p><span class="label" data-ne="स्थानीय पेश ID">Local submission ID</span><span class="code">7C2E-41AB</span></p>
+          <button class="btn btn-quiet btn-sm" type="button" data-copy="7C2E-41AB"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg><span data-ne="अर्को व्यक्ति दर्ता गर्नुहोस्">Register another person</span></button>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Status result: taken, with the claim code and the delivery timeline</h2>
+        <div class="panel panel-blue stack" style="--gap:1rem">
+          <h3 class="h2" data-ne="स्थिति हेर्नुहोस्">Check status</h3>
+          <form class="code-row">
+            <label class="sr-only" for="status-code-2" data-ne="सन्दर्भ कोड">Reference code</label>
+            <input class="input input-code" id="status-code-2" autocomplete="off" spellcheck="false" value="RK7-4M2Q" maxlength="14">
+            <button class="btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="हेर्नुहोस्">Check</span></button>
+          </form>
+        </div>
+        <div class="stack" style="--gap:1.25rem" role="status">
+          <p class="row-meta"><span class="badge is-info" data-ne="मिलान भयो">Matched</span><span class="tag" data-ne="सामग्री">Goods</span><span data-ne="रसुवा">Rasuwa</span><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+          <p class="row-title" data-ne="एक सहयोगीले यो लिनुभएको छ — Bikash T.">A helper has taken this — Bikash T.</p>
+          <div>
+            <div class="codebox claim">
+              <p><span class="label" data-ne="तपाईंको दाबी कोड">Your claim code</span><span class="code">CL-58KD</span></p>
+              <button class="btn btn-quiet btn-sm" type="button" data-copy="CL-58KD"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+            </div>
+            <p class="hint" data-ne="सहयोग लिन आउँदा यो कोड देखाउनुहोस्">Show this code when you collect aid</p>
+          </div>
+          <ol class="track" aria-label="Need timeline">
+            <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="लिइयो">Taken</b><time datetime="2026-11-29T09:12"><span lang="en">29 November 2026, 09:12</span><span lang="ne">१३ मंसिर २०८३, ०९:१२</span></time></span></li>
+            <li class="is-done"><span class="dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span><b data-ne="सामान घोषणा भयो">Goods declared</b><time datetime="2026-11-30T16:40"><span lang="en">30 November 2026, 16:40</span><span lang="ne">१४ मंसिर २०८३, १६:४०</span></time></span></li>
+            <li><span class="dot"></span><span><b data-ne="सामान प्राप्त भयो">Goods received</b><small data-ne="बाँकी">Not yet</small></span></li>
+            <li><span class="dot"></span><span><b data-ne="हस्तान्तरण भयो">Handed over</b><small data-ne="बाँकी">Not yet</small></span></li>
+          </ol>
+          <div>
+            <h3 class="h3" data-ne="अद्यावधिक">Updates</h3>
+            <ul class="small muted stack" style="--gap:.25rem; margin-top:.375rem">
+              <li><span lang="en">Taken by Kiran S. · 27 November 2026, 14:20</span><span lang="ne">Kiran S. ले लिनुभयो · ११ मंसिर २०८३, १४:२०</span></li>
+              <li><span lang="en">Handed back to the open list · 28 November 2026, 10:05</span><span lang="ne">खुला सूचीमा फिर्ता · १२ मंसिर २०८३, १०:०५</span></li>
+              <li><span lang="en">Taken by Bikash T. · 29 November 2026, 09:12</span><span lang="ne">Bikash T. ले लिनुभयो · १३ मंसिर २०८३, ०९:१२</span></li>
+            </ul>
+          </div>
+          <p class="small muted"><span lang="en">Registered 26 November 2026 · Expires 26 December 2026</span><span lang="ne">दर्ता: १० मंसिर २०८३ · ११ पुष २०८३ मा समाप्त हुन्छ</span></p>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Status result: listed and still open, can be renewed</h2>
+        <div class="stack" style="--gap:1.25rem" role="status">
+          <p class="row-meta"><span class="badge is-ok" data-ne="प्रकाशित">Published</span><span class="tag" data-ne="आवास">Shelter</span><span data-ne="रसुवा">Rasuwa</span><span class="tag-example" data-ne="उदाहरण">Example</span></p>
+          <div>
+            <div class="codebox claim">
+              <p><span class="label" data-ne="तपाईंको दाबी कोड">Your claim code</span><span class="code">CL-27XP</span></p>
+              <button class="btn btn-quiet btn-sm" type="button" data-copy="CL-27XP"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span data-ne="कोड कपी गर्नुहोस्">Copy code</span></button>
+            </div>
+            <p class="hint" data-ne="सहयोग लिन आउँदा यो कोड देखाउनुहोस्">Show this code when you collect aid</p>
+          </div>
+          <p class="small muted"><span lang="en">Registered 8 November 2026 · Expires 7 December 2026</span><span lang="ne">दर्ता: २२ कात्तिक २०८३ · २१ मंसिर २०८३ मा समाप्त हुन्छ</span></p>
+          <div class="form-actions">
+            <button class="btn btn-quiet" type="button"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg><span data-ne="३० दिन थप गर्नुहोस्">Renew for 30 days</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">Status check: unknown code</h2>
+        <div class="panel panel-blue stack" style="--gap:1rem">
+          <form class="code-row">
+            <label class="sr-only" for="status-code-3" data-ne="सन्दर्भ कोड">Reference code</label>
+            <input class="input input-code" id="status-code-3" autocomplete="off" spellcheck="false" value="RK7-4M2X" maxlength="14" aria-invalid="true" aria-describedby="status-code-3-error">
+            <button class="btn" type="submit"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span data-ne="हेर्नुहोस्">Check</span></button>
+          </form>
+          <p class="err" id="status-code-3-error" role="alert"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg><span data-ne="अज्ञात कोड — कोड जाँचेर फेरि प्रयास गर्नुहोस्।">Unknown code — check the code and try again.</span></p>
+        </div>
+      </div>
+
+      <div class="stack" style="--gap:1.25rem">
+        <h2 class="h3">"Someone else" chosen while signed out: the contact block is replaced by this</h2>
+        <div class="panel panel-blue stack" style="--gap:1rem">
+          <p><strong data-ne="अरू कसैलाई दर्ता गर्न साइन इन गर्नुहोस्">Sign in to register someone else</strong></p>
+          <p data-ne="तपाईंले दर्ता गरेको व्यक्तिसँग सम्पर्क गर्न र उहाँको अनुरोध पछ्याउन साइन इन गर्नुहोस्।">Sign in so the person you register for can be reached and you can follow their request.</p>
+          <div class="form-actions">
+            <a class="btn" href="sign-in.html"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-ne="Google बाट जारी राख्नुहोस्">Continue with Google</span></a>
+            <button class="btn btn-quiet" type="button" data-ne="अहिले होइन">Not now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div data-vn="foot"></div>
+<script src="vn.js"></script>
+<script>
+(() => {
+  // Mock only: "Someone else" opens the registrant, consent and kit fields; "My emergency isn't listed" opens the incident fields.
+  const form = document.getElementById("need-form");
+  const params = new URLSearchParams(location.search);
+  if (params.get("whom") === "other") form.elements.whom.value = "other";
+  if (params.get("incident") === "new") form.elements.incident.value = "new";
+  const sync = () => {
+    const other = form.elements.whom.value === "other";
+    form.querySelectorAll("[data-whom]").forEach((el) => { el.hidden = (el.dataset.whom === "other") !== other; });
+    document.getElementById("new-incident").hidden = form.elements.incident.value !== "new";
+    document.getElementById("kit-households-field").hidden = !form.elements.kit.value;
+  };
+  form.addEventListener("change", sync);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  document.querySelectorAll(".code-row").forEach((el) => el.addEventListener("submit", (event) => event.preventDefault()));
+  sync();
+})();
+</script>
+</body>
+</html>
