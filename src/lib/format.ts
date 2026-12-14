@@ -11,37 +11,6 @@ export function localizedText(value: string | { en: string; ne?: string }, langu
   return language === "ne" ? value.ne || value.en : value.en;
 }
 
-export function normalizeSearch(value: string) {
-  return value.normalize("NFC").toLocaleLowerCase().replace(/\s+/g, " ").trim();
-}
-
-interface SearchablePerson {
-  name?: string | null;
-  name_ne?: string | null;
-  display_name?: string | null;
-}
-
-const devanagariPattern = /\p{Script=Devanagari}/u;
-const markPattern = /\p{M}/gu;
-
-function normalizeLatinSearch(value: string) {
-  return normalizeSearch(value.normalize("NFD").replace(markPattern, ""));
-}
-
-export function matchesPerson(person: SearchablePerson, query: string) {
-  const normalizedQuery = normalizeSearch(query);
-  if (normalizedQuery.length < 2) return false;
-
-  const tokens = normalizedQuery.split(" ").filter(Boolean);
-  const directHaystack = normalizeSearch([person.name, person.name_ne, person.display_name].filter(Boolean).join(" "));
-  const latinHaystack = normalizeLatinSearch(directHaystack);
-
-  return tokens.every((token) => {
-    if (devanagariPattern.test(token)) return directHaystack.includes(token);
-    return latinHaystack.includes(normalizeLatinSearch(token));
-  });
-}
-
 export function countryKey(person: PersonRecord) {
   return person.country || person.nationality || "Unknown";
 }
