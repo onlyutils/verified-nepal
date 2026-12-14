@@ -1,5 +1,6 @@
 import { GetCommand, PutCommand, DeleteCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { err } from "../lib/http.js";
+import { nameKey, normalizeName } from "../../shared/nepali-name.js";
 import { validateString, validatePhone } from "../lib/validate.js";
 import { generateClaimCode, maskName } from "../lib/format.js";
 import { CATEGORIES, LANGUAGES } from "../constants.js";
@@ -40,17 +41,40 @@ export async function listAllNeedsAllStatuses(ddb, tableName) {
   return needsAll;
 }
 
+// Ward numbers repeat across municipalities. A spelling match alone is never an identity.
+function duplicateKey({ beneficiary, incidentId }) {
+  if (!incidentId || !beneficiary?.name) return null;
+  const { name, district, municipalityId, ward } = beneficiary;
+  if (!district || !Number.isInteger(municipalityId) || municipalityId < 1) return null;
+  if (!Number.isInteger(ward) || ward < 1) return null;
+
+  const key = nameKey(name);
+  if (!/\p{L}/u.test(key)) return null;
+  return JSON.stringify([incidentId, district, municipalityId, ward, key]);
+}
+
+// Only use the lossy key to bridge scripts. Within one script we can compare the actual spelling.
+function compatibleSpellings(first, second) {
+  const devanagari = /\p{Script=Devanagari}/u;
+  return devanagari.test(first) !== devanagari.test(second) || normalizeName(first) === normalizeName(second);
+}
+
 export function enrichWithDupCandidates(pending, needsAll) {
-  return pending.map((it) => {
-    let dupCandidates = [];
-    if (it.type === "NEED" || it.PK.startsWith("NEED#")) {
-      const name = (it.beneficiary?.name || "").trim().toLowerCase();
-      const ward = it.beneficiary?.ward;
-      dupCandidates = needsAll
-        .filter((other) => other.id !== it.id && (other.beneficiary?.name || "").trim().toLowerCase() === name && other.beneficiary?.ward === ward)
-        .map((other) => ({ id: other.id, maskedName: maskName(other.beneficiary?.name || ""), ward: other.beneficiary?.ward }));
-    }
-    return { ...it, dupCandidates };
+  const groups = new Map();
+  for (const need of needsAll) {
+    const key = duplicateKey(need);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(need);
+  }
+
+  return pending.map((item) => {
+    const isNeed = item.type === "NEED" || item.PK?.startsWith("NEED#");
+    const group = isNeed ? groups.get(duplicateKey(item)) : null;
+    const dupCandidates = (group ?? [])
+      .filter((other) => other.id !== item.id && compatibleSpellings(item.beneficiary.name, other.beneficiary.name))
+      .map(({ id, beneficiary }) => ({ id, maskedName: maskName(beneficiary.name), ward: beneficiary.ward }));
+    return { ...item, dupCandidates };
   });
 }
 

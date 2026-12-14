@@ -5,7 +5,8 @@ import { shellStrings } from "@/i18n/shell";
 import { opmcmMissingPersonUrl } from "@/lib/urls";
 import { formStrings } from "@/i18n/forms";
 import { rescueApiBase, useLiveData } from "@/lib/live";
-import { formatDateTime, formatNumber, matchesPerson, messageText, officialRescueUrl } from "@/lib/format";
+import { formatDateTime, formatNumber, messageText, officialRescueUrl } from "@/lib/format";
+import { createPersonSearch } from "@/lib/person-search";
 import type { Language, MissingPersonRecord, PersonRecord, Page } from "@/lib/types";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -87,13 +88,15 @@ export function FindPerson({ language, navigate }: { language: Language; navigat
     };
   }, [searchQuery, searched]);
 
-  const results = useMemo<Result[]>(() => {
-    if (!searched) return [];
-    const found: Result[] = [];
-    for (const person of missing ?? []) if (matchesPerson(person, searchQuery)) found.push({ kind: "missing", person });
-    for (const person of rescued ?? []) if (matchesPerson(person, searchQuery)) found.push({ kind: "rescued", person });
-    return found.slice(0, 50);
-  }, [missing, searchQuery, rescued, searched]);
+  const search = useMemo(
+    () =>
+      createPersonSearch([
+        ...(missing ?? []).map<Result>((person) => ({ kind: "missing", person })),
+        ...(rescued ?? []).map<Result>((person) => ({ kind: "rescued", person })),
+      ]),
+    [missing, rescued],
+  );
+  const results = useMemo(() => search(searchQuery), [search, searchQuery]);
   const disclaimers = liveData.messages.map((message) => messageText(message, language)).filter(Boolean);
 
   return (
